@@ -1,0 +1,10 @@
+*.secret
+data/
+__pycache__/
+/events.jsonl*
+approved.json
+decisions.jsonl
+overrides.json
+triage.json
+triage*.html
+/captures/
