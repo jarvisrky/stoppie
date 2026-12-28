@@ -97,7 +97,9 @@ class Desk(unittest.TestCase):
         for f in sorted(FULL.glob("*.jsonl")) + sorted(WATCH.glob("*.jsonl")):
             d = dash.Desk([f], TRAPS)
             for r in d.queue()["rows"]:
-                self.assertTrue(d.full(r["id"])["story"], f.name)
+                steps = [s["ts"] for s in d.full(r["id"])["story"]]
+                self.assertTrue(steps, f.name)
+                self.assertEqual(steps, sorted(steps), f.name)
 
 
 class LikeHome(unittest.TestCase):
@@ -110,6 +112,15 @@ class LikeHome(unittest.TestCase):
             p.write_text(json.dumps({"normal": normal}))
         d = dash.Desk([self.LOG], site=Site(p))
         return d, {r["source"]: d.full(r["id"]) for r in d.queue()["rows"]}
+
+    def test_the_list_carries_each_suspected_mitre_technique_once(self):
+        d = dash.Desk([FULL / "hydra-03.jsonl", FULL / "nikto-02.jsonl"], TRAPS)
+        for r in d.queue()["rows"]:
+            ids = [(m["tactic"], m["id"]) for m in r["mitre"]]
+            self.assertTrue(ids)
+            self.assertEqual(len(ids), len(set(ids)))
+            self.assertEqual({i for _, i in ids}, {t["technique"] or t["attack"] for t in d.full(r["id"])["techniques"]})
+            self.assertTrue(all(m["url"].startswith("https://") and m["name"] for m in r["mitre"]))
 
     def test_a_real_probe_is_never_called_a_false_alarm(self):
         """A challenge page answers 200 to everything, so a browser-like probe can look well behaved."""
