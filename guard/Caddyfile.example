@@ -1,0 +1,36 @@
+# Put Stoppie Guard in front of one site. Change the site name and the 127.0.0.1:3000 address.
+{
+	servers {
+		# Needed behind Cloudflare Tunnel. Without it every visitor looks like one address.
+		# Keep only the proxies you really run in this list.
+		trusted_proxies static 127.0.0.1/32
+		client_ip_headers Cf-Connecting-Ip
+	}
+}
+
+http://example.lan {
+	log {
+		output file /var/log/caddy/access.log {
+			roll_size 50MiB
+			roll_keep 5
+		}
+		format json
+	}
+	route {
+		request_header -X-Stoppie-Action
+		forward_auth 127.0.0.1:9400 {
+			uri /check
+			header_up X-Stoppie-IP {client_ip}
+			copy_headers X-Stoppie-Action
+		}
+		@divert header X-Stoppie-Action divert
+		reverse_proxy @divert 127.0.0.1:8099 {
+			header_up X-Real-IP {client_ip}
+		}
+		reverse_proxy 127.0.0.1:3000
+	}
+	# If the guard is down, the site keeps working without it.
+	handle_errors 502 {
+		reverse_proxy 127.0.0.1:3000
+	}
+}
