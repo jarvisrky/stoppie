@@ -154,7 +154,7 @@ def story(s: list[dict], limit=24) -> list[dict]:
             for k, evs, _ in runs:
                 if k != "tool":
                     by[k] += evs
-            runs = [(k, by[k], None) for k in ("page", "refused", "signin", "secret", "trap", "attack", "held") if by[k]]
+            runs = sorted(((k, evs, None) for k, evs in by.items()), key=lambda r: r[1][0]["ts"])
         for k, evs, text in runs:
             steps.append({"ts": evs[0]["ts"], "kind": k, "text": text or say(k, evs), "n": len(evs),
                           "paths": [] if text else [p for p, _ in Counter(e["path"][:90] for e in evs).most_common(3)]})

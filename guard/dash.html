@@ -3,170 +3,247 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stoppie triage</title>
+<title>Stoppie</title>
 <style nonce="__NONCE__">
-:root{color-scheme:light;--ground:#e6ecee;--sheet:#fbfcfc;--ink:#14242c;--soft:#4a5f69;--rule:#c3cfd4;--mark:#0b5a6b;--mark-soft:#d3e4e8;
---q0:#dfe6e9;--q1:#a9bcc4;--q2:#6f8a95;--q3:#35525f;--hot:#c22f30;--hot-soft:#f7dfdd;--ok:#006c10;--on:#fff;
---text:Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans","Segoe UI",sans-serif;--code:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--ground:#13212a;--sheet:#1b2d37;--ink:#e8f0f2;--soft:#a5b8c0;--rule:#36505c;--mark:#7cc7d6;--mark-soft:#234654;
---q0:#263b46;--q1:#44606d;--q2:#7d99a5;--q3:#c6d8df;--hot:#ff8079;--hot-soft:#4b2a2e;--ok:#6fd07f;--on:#0d1a21}}
+:root{color-scheme:light dark;--page:#fff;--ink:#2a0a18;--soft:#6b525d;--rule:#e6dce0;--wash:#f8f1f4;--claret:#670e36;--sky:#95bfe5;--link:#670e36;--bar:#95bfe5;--edge:#4f7fa9;--done:#e6eff8;--done-edge:#b4c9dc;--pick:#670e36;--flag:#fee505;
+--text:Tahoma,Verdana,"DejaVu Sans Condensed","DejaVu Sans","Segoe UI",sans-serif;--code:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace}
+@media(prefers-color-scheme:dark){:root{--page:#0f1820;--ink:#eaf2f9;--soft:#a5b7c6;--rule:#293a49;--wash:#1a2733;--link:#a9cdec;--edge:#95bfe5;--done:#2b4256;--done-edge:#46627b;--pick:#d6467f}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 var(--text)}
+html{overflow-x:clip}
+body{margin:0;overflow-x:clip;background:var(--page);color:var(--ink);font:16px/1.55 var(--text)}
+main:focus{outline:0}
+main{max-width:58rem;margin:0 auto;padding:0 1.5rem 5rem}
+.band{background:var(--sky);color:#4a0725;padding:1.8rem 0 2.1rem;position:relative;box-shadow:0 0 0 100vmax var(--sky);clip-path:inset(0 -100vmax)}
+.band::after{content:"";position:absolute;left:-100vmax;right:-100vmax;bottom:-1px;height:8px;background:var(--claret)}
+.band :is(.lead,.name,.plain){color:#4a0725}
+.band :focus-visible{outline-color:var(--claret)}
 button,select,textarea{font:inherit;color:inherit}
 h1,h2,h3,p,ol,ul{margin:0;padding:0}
 ol,ul{list-style:none}
-code{font:.86em/1.5 var(--code);overflow-wrap:anywhere}
-:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
-.top{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;align-items:baseline;padding:1rem 1.5rem .9rem}
-.top h1{font-size:1.35rem;font-weight:700}
-.top p{color:var(--soft)}
-.desk{display:grid;grid-template-columns:minmax(19rem,24rem) minmax(0,1fr);gap:1px;background:var(--rule);border-top:1px solid var(--rule);height:calc(100vh - 3.9rem)}
-.left{background:var(--ground);display:flex;flex-direction:column;min-height:0}
-.tabs{display:flex;flex-wrap:wrap;gap:.1rem;padding:.8rem .6rem}
-.tabs button{white-space:nowrap;border:1px solid transparent;background:none;padding:.2rem .5rem;cursor:pointer;border-radius:2px;color:var(--soft)}
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--ground)}
-.queue{overflow:auto;flex:1;min-height:0}
-.row{display:grid;grid-template-columns:1fr auto;gap:.05rem .8rem;width:100%;text-align:left;border:0;border-top:1px solid var(--rule);background:none;padding:.7rem 1rem .75rem;cursor:pointer}
-.row:hover{background:var(--mark-soft)}
-.row[aria-current=true]{background:var(--sheet);box-shadow:inset 5px 0 0 var(--mark)}
+code{font:.88em/1.5 var(--code);overflow-wrap:anywhere}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+[hidden]{display:none!important}
+.name{color:var(--soft)}
+h1{font-size:2.3rem;line-height:1.15;letter-spacing:-.02em;margin:.15rem 0 .3rem;text-wrap:balance}
+.lead{color:var(--soft);max-width:80ch;text-wrap:balance}
+.alert{background:var(--flag);color:#2a0a18;padding:.6rem 1rem;margin-top:1.1rem;font-weight:700}
+.alert .plain{color:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.graph{margin:2.2rem 0 0}
+.bars{display:flex;height:230px;border-bottom:1px solid var(--soft)}
+.bars button{flex:1 1 0;min-width:0;border:0;background:none;padding:0 1px;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.bars button:disabled{cursor:default}
+.bars button:hover:not(:disabled){background:var(--wash)}
+.bars b{font-weight:400;font-size:.9rem;line-height:1.5;color:var(--soft)}
+.bars button[aria-pressed=true] b{color:var(--ink);font-weight:700}
+.bars i{display:block;width:100%;max-width:46px}
+.bars i+i{margin-top:2px}
+.bars i:first-of-type{border-radius:4px 4px 0 0}
+.bars .open{background:var(--bar);box-shadow:inset 0 0 0 1px var(--edge)}.bars .shut{background:var(--done);box-shadow:inset 0 0 0 1px var(--done-edge)}.bars .hot{background:var(--flag);box-shadow:inset 0 0 0 1px var(--soft)}
+.bars button[aria-pressed=true] i{background:var(--pick);box-shadow:none}
+.when{position:relative;height:1.9rem;color:var(--soft);font-size:.9rem}
+.when span{position:absolute;top:.35rem;transform:translateX(-50%);white-space:nowrap}
+.key{display:flex;gap:1.4rem;color:var(--soft);font-size:.9rem}
+.key span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:.45rem;background:var(--bar);box-shadow:inset 0 0 0 1px var(--edge)}
+.key .shut::before{background:var(--done);box-shadow:inset 0 0 0 1px var(--done-edge)}.key .hot::before{background:var(--flag);box-shadow:inset 0 0 0 1px var(--soft)}
+.filters{margin:1.7rem 0 2.2rem}
+.by{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;align-items:baseline;margin-bottom:.7rem;color:var(--soft)}
+.by button{border:0;border-bottom:3px solid transparent;background:none;padding:.1rem 0;cursor:pointer}
+.by button:hover{color:var(--ink)}
+.by button[aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--pick)}
+.kinds{display:flex;flex-wrap:wrap;gap:.5rem}
+.sub{margin-top:.9rem;padding:.8rem 0 .1rem 1rem;border-left:4px solid var(--pick)}
+.sub p{color:var(--soft);font-size:.95rem;margin-bottom:.55rem}
+.sub .kinds button{border-radius:4px;padding:.25rem .75rem}
+.sub code{color:inherit;opacity:.75;margin-left:.45rem}
+.kinds button{border:1px solid var(--rule);border-radius:99px;background:none;padding:.3rem .95rem;cursor:pointer}
+.kinds button:hover{border-color:var(--link)}
+.kinds button[aria-pressed=true]{background:var(--sky);border-color:var(--claret);color:#3a051d}
+.kinds span{opacity:.7;margin-left:.35rem}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem 1rem;margin-bottom:.5rem}
+h2{font-size:1.2rem}
+.head select{border:1px solid var(--rule);background:var(--page);padding:.3rem .5rem;border-radius:4px}
+.plain{border:0;background:none;padding:0;color:var(--link);text-decoration:underline;cursor:pointer}
+.head .plain{margin-left:.8rem;font-weight:400;font-size:1rem}
+.row{display:grid;grid-template-columns:13rem minmax(0,1fr) auto;gap:0 1.2rem;width:100%;text-align:left;border:0;border-top:1px solid var(--rule);background:none;padding:.8rem .4rem;cursor:pointer;align-items:baseline}
+.row:hover{background:var(--wash)}
 .row b{font-weight:700}
-.row .who,.row .why{color:var(--soft);font-size:.9rem}
-.row .why,.row .mini{grid-column:1/-1}
-.row .urgent{grid-column:1/-1;color:var(--hot);font-weight:700;font-size:.92rem}
-.row.done{opacity:.72}
-.row .doubt{grid-column:1/-1;font-style:italic;font-size:.92rem}
-.wrong{border:1px dashed var(--q2);padding:.75rem 1rem;margin-bottom:1.6rem;max-width:80ch}
-.wrong li{margin-top:.4rem}
-.wrong button{margin:.3rem 0 .2rem;display:block}
-.list button{border:0;background:none;padding:0;color:var(--mark);text-decoration:underline;cursor:pointer;font:.9em var(--code)}
-.mini{display:grid;grid-template-columns:repeat(36,1fr);gap:1px;height:12px;margin-top:.45rem;align-items:end}
-.mini i{height:2px;background:var(--q0)}
-.mini .v1{height:5px;background:var(--q1)}.mini .v2{height:8px;background:var(--q2)}.mini .v3{height:12px;background:var(--hot)}.mini .v4{height:12px;border:1px solid var(--ink)}
-.level{font-size:.85rem;white-space:nowrap;color:var(--soft)}
-.level span{display:inline-block;width:7px;height:11px;border:1px solid var(--soft);margin-left:2px;vertical-align:-1px}
-.level span.on{background:var(--ink);border-color:var(--ink)}
-.empty{padding:1.5rem 1rem;color:var(--soft);max-width:36ch}
-.case{background:var(--sheet);overflow:auto;padding:1.6rem 2rem 4rem}
-.case h2{font-size:1.75rem;line-height:1.2;font-weight:700;text-wrap:balance}
-.case h3{font-size:1.05rem;font-weight:700;margin:0 0 .5rem}
-.facts{color:var(--soft);margin:.3rem 0 1.1rem;max-width:75ch}
-.bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.4rem}
-.bar button,.save{border:1px solid var(--mark);color:var(--mark);background:none;border-radius:2px;padding:.32rem .8rem;cursor:pointer}
-.bar button:hover:not(:disabled),.save:hover:not(:disabled){background:var(--mark-soft)}
-.bar button[aria-pressed=true]{background:var(--mark);color:var(--on)}
-.bar button.stop{border-color:var(--hot);color:var(--hot)}
-.bar button:disabled,.save:disabled{border-color:var(--rule);color:var(--soft);cursor:not-allowed}
-.bar .gap{width:1.2rem}
-.first{border-left:5px solid var(--q2);padding:.1rem 0 .1rem 1rem;margin-bottom:1.6rem;max-width:80ch}
-.first.hot{border-color:var(--hot);background:var(--hot-soft);padding:.7rem 1rem}
-.first li+li{margin-top:.35rem}
-.strip{margin:0 0 1.9rem}
-.lane{display:grid;grid-template-columns:9.5rem 1fr 3.6rem;gap:.7rem;align-items:center;margin-top:3px;font-size:.9rem;color:var(--soft)}
-.lane .cells{display:grid;grid-template-columns:repeat(72,1fr);gap:1px;height:18px}
-.lane .cells i{background:var(--q0)}.lane .c1{background:var(--q1)!important}.lane .c2{background:var(--q2)!important}.lane .c3{background:var(--q3)!important}
-.lane.attack .c1,.lane.attack .c2,.lane.attack .c3{background:var(--hot)!important}.lane.attack .c1{opacity:.5}.lane.attack .c2{opacity:.75}
-.lane .n{text-align:right;font-variant-numeric:tabular-nums}
-.axis{display:flex;justify-content:space-between;margin:.25rem 4.3rem 0 10.2rem;font-size:.85rem;color:var(--soft)}
-.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2rem 2.6rem;margin-bottom:2rem}
-.steps li{display:grid;grid-template-columns:4.6rem 1fr;gap:.8rem;padding:.42rem 0;border-top:1px solid var(--rule)}
-.steps time{color:var(--soft);font-variant-numeric:tabular-nums;font-size:.9rem;padding-top:.08rem}
-.steps code{display:block;color:var(--soft)}
-.steps .attack,.steps .signin,.steps .trap,.steps .secret{font-weight:700}
+.row span{color:var(--soft)}
+.row small{display:block;font-weight:400;font-size:.92rem;color:var(--soft)}
+.row .hot{background:var(--flag);color:#2a0a18;font-weight:700;padding:0 .4rem}
+.row .maybe{color:var(--ink);border-bottom:3px solid var(--pick)}
+.row.done b{font-weight:400}
+.empty{color:var(--soft);padding:1.2rem 0;border-top:1px solid var(--rule)}
+.more{margin-top:1rem}
+.nav{display:flex;justify-content:space-between;gap:1rem;margin-bottom:1.4rem}
+.why{font-size:1.25rem;line-height:1.45;margin:1.8rem 0 0;max-width:52ch}
+.box{padding:1rem 1.2rem;margin-top:1.5rem;background:var(--wash);max-width:46rem}
+.box.maybe{border-top:4px solid var(--pick)}
+.box.hot{border-top:4px solid var(--flag)}
+.box li+li{margin-top:.4rem}
+.box .btn{display:block;margin:.5rem 0 .3rem}
+h3{font-size:1rem;margin-bottom:.35rem}
+.ask{margin:1.8rem 0 0}
+.set{display:flex;flex-wrap:wrap;gap:.5rem}
+.btn{border:1px solid var(--soft);border-radius:4px;background:var(--page);padding:.45rem 1rem;cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--link);color:var(--link)}
+.btn[aria-pressed=true]{background:var(--sky);border-color:var(--claret);color:#3a051d}
+.btn:disabled{color:var(--soft);border-color:var(--rule);cursor:not-allowed}
+.part{margin-top:2.2rem}
+.steps li{display:grid;grid-template-columns:5rem 1fr;gap:1rem;padding:.5rem 0;border-top:1px solid var(--rule)}
+.steps time{color:var(--soft);font-variant-numeric:tabular-nums}
+.steps :is(.attack,.signin,.trap,.secret)>div{font-weight:700}
 .steps .quiet{color:var(--soft)}
-.list li{padding:.35rem 0;border-top:1px solid var(--rule)}
-.list small{display:block;color:var(--soft);font-size:.9rem}
-.block+.block{margin-top:1.7rem}
-a{color:var(--mark)}
-.wide{overflow-x:auto;margin-bottom:2rem}
-table{border-collapse:collapse;width:100%;font-size:.93rem}
+.paths{display:flex;flex-wrap:wrap;gap:0 1.1rem;color:var(--soft);font-weight:400}
+.folds{margin-top:2.4rem;border-bottom:1px solid var(--rule)}
+details{border-top:1px solid var(--rule)}
+summary{cursor:pointer;padding:.7rem 0;font-weight:700}
+summary span{font-weight:400;color:var(--soft);margin-left:.4rem}
+summary:hover{color:var(--link)}
+details>:last-child{margin-bottom:1.3rem}
+details .set{margin-top:.7rem}
+.list b a,.list span a{font:inherit}
+.inner>section{margin-top:1.8rem}
+.list li{padding:.35rem 0}
+.list small{display:block;color:var(--soft);font-size:.92rem}
+.lane{display:grid;grid-template-columns:9.5rem 1fr 3rem;gap:.8rem;align-items:center;margin-top:6px}
+.lane .cells{display:grid;grid-template-columns:repeat(72,1fr);gap:1px;height:16px;align-items:end;border-bottom:1px solid var(--rule)}
+.lane .c1{height:6px}.lane .c2{height:11px}.lane .c3{height:16px}
+.lane i{background:var(--bar)}.lane.attack i{background:var(--pick)}
+.lane .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
+.axis{display:flex;justify-content:space-between;margin:.25rem 3.8rem 0 10.3rem;font-size:.9rem;color:var(--soft)}
+.wide{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
 th,td{text-align:left;padding:.35rem .9rem .35rem 0;border-top:1px solid var(--rule);vertical-align:top}
-th{font-weight:700;border-top:0}
+th{border-top:0}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-tr.over td:nth-child(2){font-weight:700;color:var(--hot)}
-.note{color:var(--soft);font-size:.92rem;max-width:80ch;margin-top:.5rem}
-textarea{width:100%;max-width:80ch;min-height:4.5rem;background:var(--ground);border:1px solid var(--rule);border-radius:2px;padding:.5rem .7rem;display:block;margin-bottom:.5rem}
-.back{display:none;margin-bottom:.9rem}
-.say{position:fixed;left:50%;bottom:1.4rem;transform:translateX(-50%);background:var(--ink);color:var(--ground);padding:.55rem 1.1rem;border-radius:2px;max-width:90vw}
+tr.over td:nth-child(2){font-weight:700;color:var(--link)}
+.note{color:var(--soft);font-size:.95rem;max-width:72ch}
+textarea{width:100%;min-height:5rem;background:none;border:1px solid var(--soft);border-radius:4px;padding:.5rem .7rem;display:block;margin-bottom:.5rem}
+.say{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:var(--ink);color:var(--page);padding:.6rem 1.2rem;border-radius:4px;max-width:90vw;z-index:3}
 .say:empty{display:none}
-#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--ground);padding:.25rem .6rem;font-size:.88rem;border-radius:2px;display:none;z-index:2}
-@media(max-width:1100px){.two{grid-template-columns:1fr}}
-@media(max-width:760px){.desk{display:block;height:auto}.left{min-height:70vh}.case{display:none;padding:1rem}.open .left{display:none}.open .case{display:block}.back{display:inline-block}
-.lane{grid-template-columns:6.8rem 1fr 2.8rem;gap:.4rem}.axis{margin-left:7.2rem;margin-right:3.2rem}.case h2{font-size:1.4rem}.tabs button{padding:.4rem .7rem}}
-@media print{.left,.bar,.save{display:none}.desk{display:block;height:auto}.case{overflow:visible}}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--page);padding:.3rem .7rem;font-size:.92rem;border-radius:4px;display:none;z-index:4;max-width:20rem}
+@media(max-width:640px){main{padding:0 1rem 4rem}.band{padding:1.2rem 0 1.6rem}h1{font-size:1.75rem}.bars{height:170px}.row{grid-template-columns:1fr auto}.row>span:nth-child(2){grid-column:1/-1;grid-row:2}
+.lane{grid-template-columns:6.6rem 1fr 2.2rem;gap:.5rem}.axis{margin:.25rem 2.7rem 0 7.1rem}.steps li{grid-template-columns:4.3rem 1fr;gap:.6rem}}
+@media print{.band{background:none;color:#000;box-shadow:none}.band .lead{color:#000}.nav,.ask,.btn{display:none}main{max-width:none;padding:0}}
 </style>
 </head>
 <body>
-<header class="top"><h1 id="title">Stoppie triage</h1><p id="sum" role="status"></p><p id="marks"></p></header>
-<main class="desk" id="desk">
-<section class="left" aria-label="Visits"><div class="tabs" id="tabs"></div><div class="queue" id="queue"></div></section>
-<article class="case" id="case" tabindex="-1"></article>
-</main>
+<main id="main" tabindex="-1"></main>
 <div class="say" id="say" role="status"></div><div id="tip"></div>
 <script nonce="__NONCE__">
 "use strict";
 const BOOT=__BOOT__,$=i=>document.getElementById(i);
-let Q=BOOT.queue||{rows:[],total:0,marked:{}},tab="todo",cur=null,shown=null,typing=false;
+let Q=BOOT.queue||{rows:[],total:0,marked:{}},show="todo",by="type",kind="",tech="",slot=null,shown=null,limit=25,last="";
 // Everything a visitor sent is shown with textContent only, never as HTML.
 function el(tag,cls,...kids){const e=document.createElement(tag);if(cls)e.className=cls;for(const k of kids.flat())if(k!=null&&k!==false)e.append(k.nodeType?k:document.createTextNode(String(k)));return e}
 const num=n=>Number(n).toLocaleString(),day=t=>new Date(t*1000).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}),
 clock=t=>new Date(t*1000).toLocaleTimeString([],{hour:"numeric",minute:"2-digit",second:"2-digit"}).replace(/\s?[AP]M/i,""),
 span=s=>s<1?"under a second":s<90?Math.round(s)+(Math.round(s)===1?" second":" seconds"):s<5400?Math.round(s/60)+" minutes":(s/3600).toFixed(1)+" hours",
-cap=s=>s[0].toUpperCase()+s.slice(1),plural=(n,w)=>num(n)+" "+w+(n===1?"":"s");
-const LEVEL=["Ignore","Watch","Slow","Limit","Block"],TABS=[["todo","To review"],["looking","In progress"],["closed","Closed"],["all","All"]];
-const inTab=r=>tab==="all"||(tab==="todo"?r.level>=2&&r.status==="new":r.status===tab);
+cap=s=>s[0].toUpperCase()+s.slice(1),plural=(n,w)=>num(n)+" "+w+(n===1?"":/s$/.test(w)?"es":"s"),short=k=>cap(k).replace(/ \(.*/,"");
+const LEVEL=["Ignore","Watch","Slow it down","Limit it","Block it"],SHOW=[["todo","To review"],["looking","Still looking"],["closed","Closed"],["all","Every visit"]];
+// Two ways to group: by type, or by suspected MITRE tactic. Techniques are the second step in both.
+const groups=r=>by==="type"?[r.likely]:[...new Set(r.mitre.map(m=>m.tactic))],
+techs=r=>r.mitre.filter(m=>by==="type"||m.tactic===kind),
+picked=r=>!kind||groups(r).includes(kind)&&(!tech||techs(r).some(m=>m.id===tech));
+const flagged=r=>r.level>=2,todo=r=>flagged(r)&&r.status==="new",
+fits=r=>(show==="all"||(show==="todo"?todo(r):r.status===show))&&picked(r)&&(!slot||r.start>=slot[0]&&r.start<slot[1]);
 async function api(path,body){const r=await fetch(path,{method:body?"POST":"GET",headers:{"X-Token":BOOT.token,"Content-Type":"application/json"},body:body&&JSON.stringify(body)});const j=await r.json();if(!r.ok)throw Error(j.error);return j}
 let sayT;function say(t){$("say").textContent=t;clearTimeout(sayT);sayT=setTimeout(()=>$("say").textContent="",4000)}
-function gauge(l){const g=el("span","level",LEVEL[l]);for(let i=1;i<5;i++)g.append(el("span",i<=l?"on":""));g.title="Suggested response: "+LEVEL[l].toLowerCase();return g}
-function drawTop(){const todo=Q.rows.filter(r=>r.level>=2&&r.status==="new").length,m=Q.marked,all=(m.attack||0)+(m.approved||0)+(m.harmless||0);
-$("sum").textContent=todo?`${plural(todo,"visit")} to review out of ${num(Q.total)}`:Q.total?`Nothing to review. ${plural(Q.total,"visit")} seen.`:"Waiting for the first visit";
-$("marks").textContent=all?`You have closed ${all}: ${m.attack} real, ${m.approved} approved tests, ${m.harmless} false alarms`:"";
-$("tabs").replaceChildren(...TABS.map(([k,n])=>{const c=Q.rows.filter(r=>k==="all"||(k==="todo"?r.level>=2&&r.status==="new":r.status===k)).length,b=el("button","",`${n} ${c}`);b.type="button";b.setAttribute("aria-pressed",k===tab);b.onclick=()=>{tab=k;draw()};return b}))}
-const EMPTY={todo:"Nothing is waiting. Visits that need a person appear here on their own.",looking:"Choose \"Looking into it\" on a visit to keep it here.",closed:"Visits you mark as real, approved or harmless move here.",all:"No visits in the log yet. Check that the log path is right and that Caddy writes JSON."};
-function drawQueue(){const rows=Q.rows.filter(inTab);$("queue").replaceChildren(...(rows.length?rows.map(r=>{
-const b=el("button","row"+(r.status==="closed"?" done":""),el("b","",cap(r.likely)),gauge(r.level),el("span","who",r.label||r.source,r.rule?` (you ${r.rule==="allow"?"allowed":"blocked"} it)`:""),el("span","who",day(r.start)),
-r.urgent?el("span","urgent","Something may have worked. Check this first."):null,r.doubt?el("span","doubt","May be a false alarm"):null,el("span","why",r.why[0]?cap(r.why[0]):plural(r.requests,"request"),r.linked?`. Same steps as ${plural(r.linked,"other address").replace(/addresss$/,"addresses")}`:r.alike?`. ${r.alike} more like this in the same hour`:""),
-el("span","mini",r.strip.map(v=>el("i",v?"v"+v:""))));
-b.type="button";b.dataset.id=r.id;b.setAttribute("aria-current",r.id===cur);b.onclick=()=>open(r.id,true);return b}):[el("p","empty",EMPTY[tab])]))}
-function draw(){drawTop();drawQueue()}
-async function open(id,focus){try{const c=BOOT.live?await api("/api/case/"+id):BOOT.cases[id];cur=id;shown=c;typing=false;drawQueue();drawCase(c);if(focus){$("desk").classList.add("open");$("case").scrollTop=0;if(innerWidth<=760){scrollTo(0,0);$("case").focus()}}}catch(e){say(cap(e.message))}}
-async function mark(d,done){try{const c=await api("/api/case/"+cur,d);shown=c;typing=false;Q=await api("/api/queue");draw();drawCase(c);say(done)}catch(e){say(cap(e.message))}}
-async function rule(d,hours,done){try{await api("/api/rule",{do:d,who:shown.source,hours});await open(cur);Q=await api("/api/queue");draw();say(done)}catch(e){say(cap(e.message))}}
-async function normal(p){try{await api("/api/normal",{path:p});Q=await api("/api/queue");draw();await open(cur);say(`${p} no longer counts against visitors`)}catch(e){say(cap(e.message))}}
-async function keep(){try{const r=await api("/api/evidence/"+cur,{});say(r.saved?`Saved ${plural(r.lines,"log line")} to ${r.saved}`:"Already saved, and nothing new since")}catch(e){say(cap(e.message))}}
-function btn(t,on,f,cls){const b=el("button",cls||"",t);b.type="button";if(on!==null)b.setAttribute("aria-pressed",on);b.disabled=!BOOT.live;b.onclick=f;return b}
-function strip(L){const s=el("section","strip",el("h3","","Activity over "+span(L.seconds)));const w=L.seconds/72;
-for(const r of L.rows){const top=Math.max(...r.counts),cells=el("div","cells",r.counts.map((n,i)=>{const c=el("i",n?"c"+(n>top*.5&&top>2?3:n>top*.15&&top>2?2:top<=2?3:1):"");
-c.onpointermove=e=>{const t=$("tip");t.textContent=`${r.name}: ${num(n)} at ${(i*w).toFixed(w<1?1:0)} seconds`;t.style.display="block";t.style.left=Math.min(e.clientX+12,innerWidth-260)+"px";t.style.top=e.clientY-34+"px"};c.onpointerleave=()=>$("tip").style.display="none";return c}));
-cells.setAttribute("role","img");const sum=r.counts.reduce((a,b)=>a+b,0);cells.setAttribute("aria-label",`${r.name}: ${sum} in total, at most ${top} in one slice`);
-s.append(el("div","lane "+(["attack","signin","secret"].includes(r.kind)?"attack":""),el("span","",r.name),cells,el("span","n",num(sum))))}
-s.append(el("div","axis",el("span","","Start"),el("span","",span(L.seconds).replace(/^under/,"Under"))));return s}
-function table(head,rows,cls){const t=el("table","",el("thead","",el("tr","",head.map(h=>{const x=el("th",h[1]?"num":"",h[0]);x.scope="col";return x}))),el("tbody","",rows.map(r=>el("tr",r.cls||"",r.cells.map((c,i)=>el("td",head[i][1]?"num":"",c))))));return el("div","wide "+(cls||""),t)}
-function drawCase(c){const k=$("case"),T=c.techniques.filter((t,i,a)=>a.findIndex(x=>x.technique===t.technique&&x.attack===t.attack)===i),kids=[];
-const back=el("button","save back","Back to the list");back.type="button";back.onclick=()=>$("desk").classList.remove("open");kids.push(back);
-kids.push(el("h2","",cap(c.likely)),el("p","facts",el("code","",c.source),c.label?` in ${c.label}`:"",`. ${plural(c.requests,"request")} ${c.seconds<1?"in":"over"} ${span(c.seconds)}, starting ${day(c.start)}. Suggested response: ${LEVEL[c.level].toLowerCase()}.`,c.acted.length?` The guard's strongest answer was "${c.acted[c.acted.length-1].action}", first acting after ${plural(c.acted[0].after,"request")}.`:""));
-const v=(x,t)=>btn(t,c.status==="closed"&&c.verdict===x,()=>mark({status:"closed",verdict:x},"Closed as: "+t.toLowerCase()));
-kids.push(el("div","bar",btn("Looking into it",c.status==="looking",()=>mark({status:c.status==="looking"?"new":"looking",verdict:""},c.status==="looking"?"Moved back to review":"Moved to In progress")),v("attack","Real attack"),v("approved","Approved test"),v("harmless","False alarm"),btn("Save evidence",null,keep),c.status==="closed"?btn("Reopen",null,()=>mark({status:"new",verdict:""},"Reopened")):null,el("span","gap"),
-c.rule?btn(c.rule==="allow"?"Stop allowing":"Unblock",null,()=>rule("clear",1,"Your rule was removed")):[btn("Allow for a day",null,()=>rule("allow",24,"Allowed for a day")),btn("Block for an hour",null,()=>rule("block",1,"Blocked for an hour"),"stop")]));
-if(c.doubts.length)kids.push(el("section","wrong",el("h3","","This may be a false alarm"),el("ul","",c.doubts.map(x=>{const li=el("li","",x.text);if(x.path){const b=el("button","save",`Treat ${x.path} as normal here`);b.type="button";b.disabled=!BOOT.live;b.onclick=()=>normal(x.path);li.append(b)}return li}))));
-if(c.check.length||c.next.length)kids.push(el("section","first"+(c.urgent?" hot":""),el("h3","",c.urgent?"Check first: something may have worked":"Check first"),el("ul","",c.check.map(x=>el("li","",x.text)),c.next.map(x=>el("li","",x)))));
-kids.push(strip(c.lanes));
-const steps=el("section","",el("h3","","What happened"),el("ol","steps",c.story.map(s=>el("li",s.kind,el("time","",clock(s.ts)),el("div","",s.text,s.paths.length?el("code","",s.paths.join("   ")):null)))));
-const side=el("div","");
-side.append(el("section","block",el("h3","","Why it was flagged"),c.why.length?el("ul","list",c.why.map(w=>el("li","",cap(w)))):el("p","note","It wasn't. Nothing here stood out.")));
-if(T.length)side.append(el("section","block",el("h3","","Suspected techniques"),el("ul","list",T.map(t=>{const a=el("a","",`${t.technique||t.attack} ${t.name||(t.attack==="T1110"?"Brute Force":"")}`);a.href=t.url;a.target="_blank";a.rel="noopener noreferrer";return el("li","",a,el("small","",`${t.tactic}. ${cap(t.confidence)} confidence.`))}))));
-if(c.linked.length)side.append(el("section","block",el("h3","","Same steps from elsewhere"),el("p","note",`These visits opened the same six addresses in the same order. That suggests one tool, and maybe one person.`),el("ul","list",c.linked.map(x=>{const b=el("button","",x.label||x.source);b.type="button";b.onclick=()=>open(x.id,true);return el("li","",b,el("small","",day(x.start)))}))));
-side.append(el("section","block",el("h3","","Signs it reads the answers"),c.clues.length?el("ul","list",c.clues.map(x=>el("li","",x.name,el("small","",x.detail)))):el("p","note","None seen."),el("p","note","Experimental. These hint at an AI agent or a careful person, and don't affect the response.")));
-kids.push(el("div","two",steps,side));
-kids.push(el("section","",el("h3","","Next to published ARTEX runs"),table([["Busiest moment",0],["This visit",1],["ARTEX, default",1],["ARTEX, tuned",1],["Normal browsing",1]],c.compare.map(r=>({cls:r.value>=r.line?"over":"",cells:[r.name,num(r.value),num(r.artex),num(r.artex_careful),num(r.browsing)]}))),el("p","note","Published figures are from Xint's lab: two 20-minute ARTEX runs and one browsing session. Red marks Xint's example threshold, which is for sorting, not proof. A close match doesn't mean this was ARTEX.")));
-kids.push(el("section","block",el("h3","","Names it gave"),el("ul","list",c.tools.map(t=>el("li","",el("code","",t[0]),el("small","",plural(t[1],"request")))))));
-kids.push(el("section","block",el("h3","",c.requests>c.sample.length?"First and last requests":"Requests"),table([["Time",0],["Method",0],["Address",0],["Answer",1]],c.sample.map(s=>({cells:[clock(s.ts),s.method,el("code","",s.path),s.status||"none"]})))));
-const n=el("textarea");n.value=c.note;n.maxLength=2000;n.id="note";n.disabled=!BOOT.live;n.oninput=()=>typing=true;const l=el("h3","",el("label","","Your notes"));l.firstChild.htmlFor="note";
-const sv=el("button","save","Save notes");sv.type="button";sv.disabled=!BOOT.live;sv.onclick=()=>mark({note:n.value},"Notes saved");kids.push(el("section","block",l,n,sv));
-k.replaceChildren(...kids)}
-addEventListener("keydown",e=>{if(e.target.matches("textarea,select")||e.ctrlKey||e.metaKey||e.altKey)return;const rows=Q.rows.filter(inTab),i=rows.findIndex(r=>r.id===cur);
-if(e.key==="j"||e.key==="k"){const r=rows[Math.max(0,Math.min(rows.length-1,i+(e.key==="j"?1:-1)))];if(r)open(r.id).then(()=>document.querySelector('[aria-current=true]')?.scrollIntoView({block:"nearest"}))}});
-async function tick(){try{Q=await api("/api/queue");const top=$("queue").scrollTop;draw();$("queue").scrollTop=top;if(!cur){const f=Q.rows.find(inTab);if(f)open(f.id);else $("case").replaceChildren(el("p","empty","Choose a visit to see what happened."))}}catch(e){$("sum").textContent=e.message==="reload the page"?"The desk restarted. Reload this page.":"Can't reach the desk. Check that dash.py is running."}setTimeout(tick,5000)}
-if(BOOT.live)tick();else{if(BOOT.title)$("title").textContent=BOOT.title;draw();$("sum").textContent+=". Snapshot: buttons are off.";const f=Q.rows.find(inTab)||Q.rows[0];if(f)open(f.id)}
+function btn(t,on,f,cls="btn"){const b=el("button",cls,t);b.type="button";if(on!==null)b.setAttribute("aria-pressed",on);b.disabled=!BOOT.live;b.onclick=f;return b}
+function link(t,f){const b=el("button","plain",t);b.type="button";b.onclick=f;return b}
+function tip(x,y,t){const p=$("tip");p.textContent=t;p.style.display="block";p.style.left=Math.max(4,Math.min(x-p.offsetWidth/2,innerWidth-p.offsetWidth-4))+"px";p.style.top=Math.max(4,y-p.offsetHeight-8)+"px"}
+const untip=()=>$("tip").style.display="none",go=id=>{location.hash=id?"visit-"+id:"overview"};
+
+// ---- overview ----
+const STEPS=[60,300,900,1800,3600,10800,21600];
+function slots(R){let a=Math.min(...R.map(r=>r.start)),b=Math.max(...R.map(r=>r.start));const want=Math.min(innerWidth<640?24:56,Math.max(14,R.length*1.5)),step=STEPS.find(s=>(b-a)/s<want-2),out=[];
+if(step){const off=new Date(a*1000).getTimezoneOffset()*60;let t=Math.floor((a-off)/step)*step+off,n=Math.floor((b-t)/step)+1;if(n<12){t-=Math.floor((12-n)/2)*step;n=12}for(let i=0;i<n;i++)out.push([t+i*step,t+(i+1)*step]);out.step=step}
+else{const n=Math.max(1,Math.ceil((b-a)/86400/want)),d=new Date(a*1000);d.setHours(0,0,0,0);while(d/1000<=b){const s=d/1000;d.setDate(d.getDate()+n);out.push([s,d/1000])}out.step=n*86400}return out}
+const unit=s=>{const[n,w]=s>=86400?[s/86400,"day"]:s>=3600?[s/3600,"hour"]:[s/60,"minute"];return n===1?(w==="hour"?"an ":"one ")+w:`${n} ${w}s`};
+function name([a,b],step){const d=new Date(a*1000),D=d.toLocaleDateString([],{month:"short",day:"numeric"});if(step>86400)return`${D} to ${new Date(b*1000-864e5/2).toLocaleDateString([],{month:"short",day:"numeric"})}`;if(step===86400)return D;
+const h=t=>new Date(t*1000).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});return`${D}, ${h(a)} to ${h(b)}`}
+function graph(){const all=Q.rows.filter(flagged),R=all.filter(picked);if(!all.length)return null;const S=slots(all),box=el("div","bars"),top=Math.max(1,...S.map(s=>R.filter(r=>r.start>=s[0]&&r.start<s[1]).length));
+if(slot&&!S.some(s=>s[0]===slot[0]))slot=null;const few=S.length<=16;let first=true;
+S.forEach((s,i)=>{const V=R.filter(r=>r.start>=s[0]&&r.start<s[1]),n={hot:V.filter(r=>r.urgent&&todo(r)).length,shut:V.filter(r=>!todo(r)).length};n.open=V.length-n.hot-n.shut;const on=!!slot&&slot[0]===s[0],b=el("button","",V.length&&(few||V.length===top&&first||on)?el("b","",num(V.length)):null);
+if(V.length===top)first=false;for(const k of ["hot","open","shut"])if(n[k]){const p=el("i",k);p.style.height=n[k]/top*86+"%";b.append(p)}
+b.type="button";b.disabled=!V.length;b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",`${name(s,S.step)}: ${plural(V.length,"flagged visit")}`);b.tabIndex=-1;
+const t=()=>{const c=b.getBoundingClientRect();tip(c.left+c.width/2,(b.querySelector("i")||b).getBoundingClientRect().top,`${name(s,S.step)}: ${plural(V.length,"visit")}${n.shut&&n.open+n.hot?`, ${n.open+n.hot} to review`:n.shut?", all handled":""}`)};
+b.onpointerenter=()=>V.length&&t();b.onpointerleave=b.onblur=untip;b.onfocus=()=>b.matches(":focus-visible")&&t();
+b.onclick=()=>{slot=on?null:s;limit=25;if(slot&&show==="todo"&&!V.some(todo))show="all";overview();untip();box2(i)};box.append(b)});
+const on=[...box.children].filter(b=>!b.disabled),cur=on.find(b=>b.getAttribute("aria-pressed")==="true")||on[on.length-1];if(cur)cur.tabIndex=0;
+box.onkeydown=e=>{const i=on.indexOf(document.activeElement),d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d||i<0||!on[i+d])return;e.preventDefault();on[i].tabIndex=-1;on[i+d].tabIndex=0;on[i+d].focus()};
+box.setAttribute("role","group");box.setAttribute("aria-label","Flagged visits over time. Use the arrow keys to move between bars.");
+const when=el("div","when"),every=Math.ceil(S.length/(innerWidth<640?4:7));for(let i=Math.floor(every/2);i<S.length;i+=every){const x=el("span","",S.step>=86400?new Date(S[i][0]*1000).toLocaleDateString([],{month:"short",day:"numeric"}):new Date(S[i][0]*1000).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}));x.style.left=(S.step>=86400?i+.5:i)/S.length*100+"%";when.append(x)}
+const has=k=>k==="hot"?R.some(r=>r.urgent&&todo(r)):k==="shut"?R.some(r=>!todo(r)):R.some(r=>todo(r)&&!r.urgent),K=[["hot","May have worked"],["open","To review"],["shut","Handled"]].filter(k=>has(k[0]));
+const sec=el("section","graph",box,when,K.length>1?el("div","key",K.map(([k,t])=>el("span",k,t))):null);sec.step=S.step;return sec}
+const box2=i=>document.querySelectorAll(".bars button")[i]?.focus({preventScroll:true});
+const about=m=>{const a=el("a","plain","About it at MITRE");a.href=m.url;a.target="_blank";a.rel="noopener noreferrer";return a};
+function overview(){const n=Q.rows.filter(todo).length,hot=Q.rows.filter(r=>r.urgent&&todo(r)).sort((a,b)=>b.start-a.start),F=Q.rows.filter(flagged),count=k=>F.filter(r=>groups(r).includes(k)).length,kinds=[...new Set(F.flatMap(groups))].map(k=>[k,count(k)]).sort((a,b)=>b[1]-a[1]);if(kind&&!kinds.some(k=>k[0]===kind))kind=tech="";
+const M=new Map;if(kind)for(const r of F.filter(r=>groups(r).includes(kind)))for(const m of techs(r)){const x=M.get(m.id)||{...m,n:0,seen:new Set};if(!x.seen.has(r.id)){x.seen.add(r.id);x.n++}x.attack=[...new Set([...x.attack,...m.attack])];M.set(m.id,x)}const T=[...M.values()].sort((a,b)=>b.n-a.n);if(tech&&!M.has(tech))tech="";
+const L=Q.rows.filter(fits).sort((a,b)=>b.urgent*todo(b)-a.urgent*todo(a)||b.start-a.start),g=graph(),S=g&&slot?name(slot,slot[1]-slot[0]>90000?172800:slot[1]-slot[0]>80000?86400:1):"";
+const sel=el("select","",SHOW.map(([k,t])=>{const o=el("option","",t);o.value=k;return o}));sel.value=show;sel.setAttribute("aria-label","Which visits to list");sel.onchange=()=>{show=sel.value;limit=25;overview()};
+const press=(on,f,...k)=>{const b=el("button","",...k);b.type="button";b.setAttribute("aria-pressed",on);b.onclick=()=>{f();limit=25;overview()};return b},
+chip=(k,t,c)=>press(kind===k,()=>{kind=k;tech=""},t,el("span","",num(c))),way=(k,t)=>press(by===k,()=>{if(by!==k){by=k;kind=tech=""}},t);
+$("main").replaceChildren(...[el("header","band",el("p","name",BOOT.title||"Stoppie"),el("h1","",n?`${plural(n,"visit")} ${n===1?"needs":"need"} a look`:Q.total?"Nothing needs a look":"Waiting for the first visit"),
+el("p","lead",Q.total?`${plural(Q.total,"visit")} in all. ${F.length?`The bars show the suspicious ones. Each bar is ${unit(g.step)}. Click one to see who came by.`:"None looked like an attack."}${BOOT.live?"":" This is a saved copy, so its buttons are off."}`:"No visits in the log yet. Check that the log path is right and that Caddy writes JSON."),
+hot.length?el("p","alert",hot.length===1?"One of them may have worked. ":`${num(hot.length)} of them may have worked. `,link(hot.length===1?"Open it first":"Start with the latest",()=>go(hot[0].id))):null),g,
+F.length?el("section","filters",el("div","by",el("span","","Group by"),way("type","Type"),way("mitre","MITRE tactic")),el("div","kinds",chip("","All",F.length),kinds.map(([k,c])=>chip(k,short(k),c))),
+T.length?el("div","sub",el("p","",by==="type"?`MITRE techniques suspected in ${short(kind).toLowerCase()} visits`:`Techniques under ${kind}`,T.length>1?". One visit can show several.":"."),el("div","kinds",T.map(m=>{const b=press(tech===m.id,()=>{tech=tech===m.id?"":m.id},m.name,el("code","",m.id),el("span","",num(m.n)));if(m.attack.length)b.title="ATT&CK "+m.attack.join(", ");return b}))):null):null,
+Q.total?el("div","head",el("h2","",S||(tech?M.get(tech).name:kind?short(kind):"Latest"),tech?about(M.get(tech)):null,S?link("Show all times",()=>{slot=null;overview()}):null),sel):null,
+Q.total?el("div","",L.length?L.slice(0,limit).map(r=>{const b=el("button","row"+(r.status==="closed"?" done":""),el("b","",short(r.likely),el("small","",r.label||r.source)),el("span","",r.why[0]?cap(r.why[0]):plural(r.requests,"request"),
+r.urgent&&todo(r)?el("small","",el("span","hot","May have worked")):r.doubt?el("small","",el("span","maybe","May be a false alarm")):null,by==="mitre"&&r.mitre.length?el("small","",[...new Set(r.mitre.map(m=>m.name))].join(", ")):null),el("span","",day(r.start)));b.type="button";b.onclick=()=>go(r.id);return b}):el("p","empty",show==="todo"?"Nothing here is waiting for you.":"No visits here.")):null,
+L.length>limit?el("p","more",link(`Show ${num(Math.min(50,L.length-limit))} more of ${num(L.length)}`,()=>{limit+=50;overview()})):null].filter(Boolean))}
+
+// ---- one visit ----
+async function mark(d,done){try{shown=await api("/api/case/"+shown.id,d);Q=await api("/api/queue");visit(shown);say(done)}catch(e){say(cap(e.message))}}
+async function rule(d,hours,done){try{await api("/api/rule",{do:d,who:shown.source,hours});await open(shown.id);say(done)}catch(e){say(cap(e.message))}}
+async function normal(p){try{await api("/api/normal",{path:p});Q=await api("/api/queue");await open(shown.id);say(`${p} no longer counts against visitors`)}catch(e){say(cap(e.message))}}
+async function lookUp(b){b.disabled=true;b.textContent="Checking";try{shown=await api("/api/reputation/"+shown.id,{});visit(shown);say("Reputation checked")}catch(e){b.disabled=false;b.textContent="Check this address";say(cap(e.message))}}
+// Optional, and only when asked: what others say about a flagged address.
+function repute(c){const r=c.reputation;if(!c.lookup&&!r)return null;const go=btn(r?"Check again":"Check this address",null,()=>lookUp(go)),d=fold("Check its reputation",r?`checked ${day(r.at)}`:"optional",
+r?el("ul","list",r.items.map(x=>{const n=x.url?el("a","",x.name):x.name;if(x.url){n.href=x.url;n.target="_blank";n.rel="noopener noreferrer"}return el("li","",el(x.hit?"b":"span","",n),el("small","",x.text))})):null,
+el("p","note",r?"A record isn't proof, since addresses are shared and change hands. No record doesn't make it safe.":c.lookup==="abuseipdb"?"Sends this one address to AbuseIPDB, and compares it with the Spamhaus and Tor lists here.":"Compares it with the Spamhaus and Tor lists. The address isn't sent anywhere. Add a free AbuseIPDB key to see reports from other sites."),c.lookup?el("div","set",go):null);d.open=!!r;return d}
+async function keep(){try{const r=await api("/api/evidence/"+shown.id,{});say(r.saved?`Saved ${plural(r.lines,"log line")} to ${r.saved}`:"Already saved, and nothing new since")}catch(e){say(cap(e.message))}}
+async function open(id,top){try{const c=BOOT.live?await api("/api/case/"+id):BOOT.cases[id];if(!c)throw Error("that visit isn't in this copy");shown=c;visit(c);if(top){scrollTo(0,0);$("main").focus({preventScroll:true})}}catch(e){say(cap(e.message));go("")}}
+function activity(L){const w=L.seconds/72,s=el("div","");for(const r of L.rows){const top=Math.max(...r.counts),sum=r.counts.reduce((a,b)=>a+b,0),cells=el("div","cells",r.counts.map((n,i)=>{const c=el("i",n?"c"+(top<=2||n>top*.5?3:n>top*.15?2:1):"");
+if(n){c.onpointerenter=()=>{const b=c.getBoundingClientRect();tip(b.left,b.top,`${num(n)} at ${(i*w).toFixed(w<1?1:0)} seconds`)};c.onpointerleave=untip}return c}));cells.setAttribute("role","img");cells.setAttribute("aria-label",`${r.name}: ${sum} in total, at most ${top} in one slice`);
+s.append(el("div","lane"+(["attack","signin","secret"].includes(r.kind)?" attack":""),el("span","",r.name),cells,el("span","n",num(sum))))}s.append(el("div","axis",el("span","","Start"),el("span","",cap(span(L.seconds)))));return s}
+function table(head,rows){return el("div","wide",el("table","",el("thead","",el("tr","",head.map(h=>{const x=el("th",h[1]?"num":"",h[0]);x.scope="col";return x}))),el("tbody","",rows.map(r=>el("tr",r.cls||"",r.cells.map((c,i)=>el("td",head[i][1]?"num":"",c)))))))}
+function fold(name,hint,...kids){return el("details","",el("summary","",name,hint!==""?el("span","",hint):null),...kids)}
+const part=(t,...k)=>el("section","",el("h3","",t),...k);
+function steps(c){const S=c.story,ol=el("ol","steps"),fill=n=>ol.replaceChildren(...S.slice(0,n).map(s=>el("li",s.kind,el("time","",clock(s.ts)),el("div","",s.text,s.paths.length?el("div","paths",s.paths.map(p=>el("code","",p))):null))));fill(S.length>7?6:S.length);
+const more=S.length>7?el("p","more",link(`Show all ${S.length} steps`,()=>{fill(S.length);more.remove()})):null;return el("section","part",el("h2","","What happened"),ol,more)}
+function visit(c){const T=c.techniques.filter((t,i,a)=>a.findIndex(x=>x.technique===t.technique&&x.attack===t.attack)===i),next=Q.rows.filter(r=>todo(r)&&r.id!==c.id).sort((a,b)=>b.urgent-a.urgent||b.start-a.start),closed=c.status==="closed",
+v=(x,t)=>btn(t,closed&&c.verdict===x,()=>closed&&c.verdict===x?mark({status:"new",verdict:""},"Moved back to review"):mark({status:"closed",verdict:x},"Closed as: "+t.toLowerCase())),after=next.find(r=>r.start<=c.start)||next[0];
+const n=el("textarea");n.value=c.note;n.maxLength=2000;n.disabled=!BOOT.live;n.setAttribute("aria-label","Your notes");
+$("main").replaceChildren(...[el("header","band",el("div","nav",link("Back to overview",()=>go("")),after?link("Next to review",()=>go(after.id)):null),
+el("h1","",cap(c.likely)),el("p","lead",el("code","",c.source),c.label?` in ${c.label}`:"",`, ${day(c.start)}. ${plural(c.requests,"request")} ${c.seconds<1?"in":"over"} ${span(c.seconds)}.`)),
+el("p","why",c.why.length?c.why.map(w=>cap(w)+". ").join(""):"Nothing here stood out."),
+c.doubts.length?el("section","box maybe",el("h3","","This may be a false alarm"),el("ul","",c.doubts.map(x=>el("li","",x.text,x.path?btn(`Treat ${x.path} as normal here`,null,()=>normal(x.path)):null)))):null,
+c.check.length||c.next.length?el("section","box"+(c.urgent?" hot":""),el("h3","",c.urgent?"Check first: something may have worked":"Check first"),el("ul","",c.check.map(x=>el("li","",x.text)),c.next.map(x=>el("li","",x)))):null,
+el("section","ask",el("h3","","What was it?"),el("div","set",v("attack","Real attack"),v("harmless","False alarm"),v("approved","A test I approved"),btn("Still looking",c.status==="looking",()=>mark({status:c.status==="looking"?"new":"looking",verdict:""},c.status==="looking"?"Moved back to review":"Kept under Still looking")))),
+steps(c),
+el("div","folds",
+fold("Block, allow or save",c.rule?(c.rule==="allow"?"You allowed it":"You blocked it"):flagged(c)?`Suggested: ${LEVEL[c.level].toLowerCase()}`:"",el("div","set",c.rule?btn(c.rule==="allow"?"Stop allowing":"Unblock",null,()=>rule("clear",1,"Your rule was removed")):[btn("Block for an hour",null,()=>rule("block",1,"Blocked for an hour")),btn("Allow for a day",null,()=>rule("allow",24,"Allowed for a day"))],btn("Save evidence",null,keep)),
+c.acted.length?el("p","note",`The guard's strongest answer was "${c.acted[c.acted.length-1].action}", first acting after ${plural(c.acted[0].after,"request")}.`):null),
+repute(c),
+c.linked.length?fold("Same steps from elsewhere",plural(c.linked.length,"visit"),el("p","note","These opened the same six addresses in the same order. That suggests one tool, and maybe one person."),el("ul","list",c.linked.map(x=>el("li","",link(x.label||x.source,()=>go(x.id)),el("small","",day(x.start)))))):null,
+fold("Your notes",c.note?"saved":"none yet",n,btn("Save notes",null,()=>mark({note:n.value},"Notes saved"))),
+fold("Technical details","timing, techniques and raw requests",el("div","inner",...[el("h3","","Activity"),activity(c.lanes),T.length?part("Suspected techniques",el("ul","list",T.map(t=>{const a=el("a","",`${t.technique||t.attack} ${t.name||(t.attack==="T1110"?"Brute Force":"")}`);a.href=t.url;a.target="_blank";a.rel="noopener noreferrer";return el("li","",a,el("small","",`${t.tactic}. ${cap(t.confidence)} confidence.`))}))):null,
+part("Signs of an AI agent",c.clues.length?el("ul","list",c.clues.map(x=>el("li","",x.name,el("small","",x.detail)))):el("p","","None seen."),el("p","note","Experimental. These hint at an AI agent or a careful person, and don't affect the response.")),
+part("Next to published ARTEX runs",table([["Busiest moment",0],["This visit",1],["ARTEX, default",1],["ARTEX, tuned",1],["Normal browsing",1]],c.compare.map(r=>({cls:r.value>=r.line?"over":"",cells:[r.name,num(r.value),num(r.artex),num(r.artex_careful),num(r.browsing)]}))),el("p","note","Published figures are from Xint's lab: two 20-minute ARTEX runs and one browsing session. Red marks Xint's example threshold, which is for sorting, not proof. A close match doesn't mean this was ARTEX.")),
+part("Names it gave",el("ul","list",c.tools.map(t=>el("li","",el("code","",t[0]),el("small","",plural(t[1],"request")))))),part(c.requests>c.sample.length?"First and last requests":"Requests",table([["Time",0],["Method",0],["Address",0],["Answer",1]],c.sample.map(s=>({cells:[clock(s.ts),s.method,el("code","",s.path),s.status||"none"]}))))].filter(Boolean))))].filter(Boolean))}
+
+// ---- moving around ----
+let back=0;const here=()=>(location.hash.match(/^#visit-(\w+)$/)||[])[1];
+function route(){untip();const id=here();if(id){if(!shown)back=scrollY;open(id,true)}else{const was=shown;shown=null;overview();if(was)scrollTo(0,back)}}
+addEventListener("hashchange",route);
+let rz,wide=innerWidth;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth!==wide){wide=innerWidth;if(!shown)overview()}},150)});
+addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));
+addEventListener("keydown",e=>{if(e.key==="Escape"&&shown&&!e.target.matches("textarea"))go("")});
+async function tick(){try{const q=await api("/api/queue"),now=JSON.stringify([q.rows,q.total]);Q=q;if(now!==last){last=now;if(!here()&&!document.activeElement?.matches("select"))overview()}}catch(e){say(e.message==="reload the page"?"The desk restarted. Reload this page.":"Can't reach the desk. Check that dash.py is running.")}setTimeout(tick,5000)}
+if(BOOT.live){tick();if(here())route()}else route();
 </script>
 </body>
 </html>

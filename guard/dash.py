@@ -27,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import behavior  # noqa: E402
 import evidence  # noqa: E402
 from normal import Site  # noqa: E402
+import reputation  # noqa: E402
 import rules  # noqa: E402
 import story  # noqa: E402
 
@@ -36,7 +37,8 @@ STATUSES, VERDICTS = ("new", "looking", "closed"), ("", "attack", "approved", "h
 
 
 class Desk:
-    def __init__(self, logs, traps=(), decisions=None, state=None, overrides=None, site=None, evidence_dir=None):
+    def __init__(self, logs, traps=(), decisions=None, state=None, overrides=None, site=None, evidence_dir=None, rep=None):
+        self.rep = rep
         self.site, self.evidence_dir = site or Site(), evidence_dir
         self.usual, self.sizes, self.groups, self.recheck, self.normal_was = {}, {}, {}, 0.0, ()
         self.logs = [{"path": Path(p), "at": None, "inode": None, "part": b"", "label": Path(p).stem if len(logs) > 1 else ""} for p in logs]
@@ -182,7 +184,19 @@ class Desk:
                              if ipaddress.ip_address(c["source"]) in ipaddress.ip_network(n)), "")
             except ValueError:
                 rule = ""
-            return {**c, "rule": rule, "linked": self.linked(i)}
+            look = self.rep.offer() if self.rep and c["level"] >= 2 and reputation.public(c["source"]) else ""
+            return {**c, "rule": rule, "linked": self.linked(i), "lookup": look}
+
+    def look_up(self, i) -> dict:
+        """Ask others about a flagged address. Only when the person clicks, and the desk keeps working meanwhile."""
+        c = self.full(i)
+        if not c["lookup"]:
+            raise ValueError("only flagged visits from public addresses can be looked up")
+        found = self.rep.check(c["source"])
+        with self.lock:
+            self.notes[i] = {**self.notes.get(i, {"status": "new", "verdict": "", "note": ""}), "reputation": found}
+            self.keep_notes()
+            return self.full(i)
 
     def queue(self) -> dict:
         self.refresh()
@@ -194,7 +208,7 @@ class Desk:
             for i in list(self.visits):
                 c = self.full(i, over)
                 rows.append({k: c[k] for k in ("id", "source", "label", "likely", "level", "requests", "seconds", "start", "end", "urgent", "status", "verdict", "rule")}
-                            | {"why": c["why"][:1], "clues": len(c["clues"]), "doubt": bool(c["doubts"]), "linked": len({x["source"] for x in c["linked"]} - {c["source"]}), "strip": strip(c["lanes"])})
+                            | {"why": c["why"][:1], "mitre": mitre(c["techniques"]), "clues": len(c["clues"]), "doubt": bool(c["doubts"]), "linked": len({x["source"] for x in c["linked"]} - {c["source"]}), "strip": strip(c["lanes"])})
             rows.sort(key=lambda r: (not r["urgent"], -r["level"], -r["end"]))
             alike = Counter((r["likely"], r["start"] // 3600) for r in rows if r["level"] >= 2)
             for r in rows:
@@ -214,11 +228,14 @@ class Desk:
                 n["note"] = str(d["note"])[:2000]
             n["at"] = time.time()
             self.notes[i] = n
-            if self.state_path:
-                tmp = Path(self.state_path).with_suffix(".tmp")
-                tmp.write_text(json.dumps(self.notes, indent=1))
-                os.replace(tmp, self.state_path)
+            self.keep_notes()
             return self.full(i)
+
+    def keep_notes(self):
+        if self.state_path:
+            tmp = Path(self.state_path).with_suffix(".tmp")
+            tmp.write_text(json.dumps(self.notes, indent=1))
+            os.replace(tmp, self.state_path)
 
 
 def marked(v, acts) -> list:
@@ -235,6 +252,18 @@ def marked(v, acts) -> list:
                 e["held"] = True
         out.append(e)
     return out
+
+
+def mitre(techniques) -> list:
+    """Suspected techniques, one line each. ATLAS first; ATT&CK where ATLAS has no match."""
+    out = {}
+    for t in techniques:
+        k = t["technique"] or t["attack"]
+        if k:
+            m = out.setdefault((t["tactic"], k), {"tactic": t["tactic"], "id": k, "name": t["name"] or ("Brute Force" if k == "T1110" else k), "attack": [], "url": t["url"]})
+            if t["attack"] and t["attack"] != k and t["attack"] not in m["attack"]:
+                m["attack"].append(t["attack"])
+    return list(out.values())
 
 
 def strip(lanes, bins=36) -> list:
@@ -310,6 +339,9 @@ class Web(BaseHTTPRequestHandler):
             if m:
                 new = evidence.save([f["path"] for f in d.logs], Path(d.evidence_dir), d.traps, d.site, only=m[1])
                 return self.send(200, {"saved": new[0]["file"] if new else "", "lines": new[0]["lines"] if new else 0})
+            m = re.fullmatch(r"/api/reputation/([0-9a-f]{12})", self.path)
+            if m:
+                return self.send(200, d.look_up(m[1]))
             if self.path == "/api/rule":
                 rules.change(d.over, b["do"], str(ipaddress.ip_address(b["who"])), float(b.get("hours", 1)))
                 return self.send(200, {"ok": True})
@@ -327,6 +359,7 @@ def main():
     p.add_argument("--state", type=Path, default=Path("triage.json"), help="where your notes are kept")
     p.add_argument("--site", type=Path, default=Path("site.json"), help="addresses that are normal on this site")
     p.add_argument("--evidence", type=Path, default=Path("evidence"), help="folder for saved visits")
+    p.add_argument("--abuseipdb-key", type=Path, default=Path("abuseipdb.secret"), help="file holding your AbuseIPDB key (optional)")
     p.add_argument("--port", type=int, default=9401)
     p.add_argument("--export", type=Path, help="write one HTML file instead of running")
     p.add_argument("--title", default="")
@@ -339,7 +372,7 @@ def main():
         return
     srv = ThreadingHTTPServer(("127.0.0.1", a.port), Web)
     srv.daemon_threads, srv.token = True, secrets.token_urlsafe(24)
-    srv.desk = Desk(a.log, a.trap, a.decisions, a.state, a.overrides, Site(a.site), a.evidence)
+    srv.desk = Desk(a.log, a.trap, a.decisions, a.state, a.overrides, Site(a.site), a.evidence, reputation.Reputation(key_file=a.abuseipdb_key))
     print(f"triage desk on http://127.0.0.1:{a.port}", flush=True)
     try:
         srv.serve_forever()
