@@ -1,0 +1,35 @@
+# Decoy only:            mkdir -p data && docker compose up -d
+# Decoy behind Anubis:   docker compose --profile anubis up -d
+# LISTEN is the lab address to listen on. The default is this computer only.
+services:
+  decoy:
+    image: python:3.13-slim
+    user: "1000:1000"
+    command: python3 /app/honeypot.py --bind 0.0.0.0 --port 8099 --log /data/events.jsonl --secret-file /data/stoppie.secret --trusted-proxy 172.30.9.2/32
+    volumes: ["./honeypot.py:/app/honeypot.py:ro", "./data:/data"]
+    ports: ["${LISTEN:-127.0.0.1}:8099:8099"]
+    networks: {lab: {ipv4_address: 172.30.9.3}}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 128
+    restart: unless-stopped
+  anubis:
+    profiles: [anubis]
+    image: ghcr.io/techarohq/anubis:latest
+    environment:
+      BIND: ":8923"
+      TARGET: http://172.30.9.3:8099
+      USE_REMOTE_ADDRESS: "true"
+      # Plain-HTTP lab settings. With HTTPS, delete these two lines.
+      COOKIE_SECURE: "false"
+      COOKIE_PARTITIONED: "false"
+    ports: ["${LISTEN:-127.0.0.1}:8923:8923"]
+    networks: {lab: {ipv4_address: 172.30.9.2}}
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+networks:
+  lab:
+    ipam: {config: [{subnet: 172.30.9.0/24}]}

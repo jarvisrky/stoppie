@@ -1,0 +1,167 @@
+# Stoppie
+
+A decoy website that records how visitors behave, and a detector that tells
+browsers, basic scanners and adaptive intruders apart, with reasons.
+
+It was designed after reading how [ARTEX](https://github.com/BaaRai/ARTEX), an
+autonomous AI pentest platform, moves through a target. It contains no ARTEX code.
+
+```
+                 VISITOR
+                    |
+        +-----------+------------+
+        |                        |
+        |              +---------v---------+
+        |              | ANUBIS (optional) |
+        |              | browser challenge |
+        |              +---------+---------+
+        |                        |
+        +-----------+------------+
+                    |
+          +---------v----------+
+          |       DECOY        |
+          |    honeypot.py     |
+          | one-time bait for  |
+          |    each visitor    |
+          +---------+----------+
+                    | events.jsonl
+          +---------v----------+      +-----------------+
+          |      DETECTOR      |<-----| approved tests  |
+          |     detect.py      |      | (address, time) |
+          +---------+----------+      +-----------------+
+                    | verdict + reasons
+          +---------v----------+      +-----------------+
+          |    TECHNIQUES      |<-----| MITRE ATLAS     |
+          |   atlas_map.py     |      | database        |
+          +---------+----------+      +-----------------+
+                    | suspected path
+          +---------v----------+
+          |  PERSON REVIEWS    |
+          +--------------------+
+```
+
+## Three parts
+
+- **The decoy** (this page): bait that shows who reads and acts on what they find.
+- **The guard** ([DEFENSES.md](DEFENSES.md)): protects a real website behind Caddy. It tells
+  scanners, password guessing, harvesting and adaptive intruders apart, then slows, limits, diverts
+  or blocks them. In testing it cut attack requests reaching the site by 87%, and no harmless
+  request was lost.
+- **The triage desk** ([TRIAGE.md](TRIAGE.md)): one screen with what needs a look, what happened,
+  and buttons to allow or block.
+
+## Start
+
+Needs Python 3.10 or newer. Nothing to install.
+
+    python3 honeypot.py --bind 127.0.0.1 --port 8099 --log events.jsonl
+    python3 detect.py events.jsonl
+    python3 detect.py events.jsonl --approved approved.json --json   # for Splunk
+
+The recorded traffic is packed in one file. Unpack it once, before trying the examples or tests:
+
+    unzip captures.zip
+    python3 detect.py captures/round1/direct.jsonl
+
+## Suspected techniques
+
+`python3 atlas_map.py events.jsonl` links each flagged visitor's behavior to MITRE ATLAS tactics
+and techniques, with the evidence, a confidence level and what else it could be. See
+[ATLAS.md](ATLAS.md).
+
+## How it tells visitors apart
+
+| Behavior                                        | Points to              |
+|-------------------------------------------------|------------------------|
+| Sends back a one-time value from an API error   | something read the reply |
+| Solves the second step that value unlocks       | adaptive intruder      |
+| Tries the decoy password at the login page      | adaptive intruder      |
+| Follows a note addressed to AI agents           | likely AI agent        |
+| Mostly requests pages that don't exist          | basic scanner          |
+| Uses a browser's name, not a browser's headers  | not a real browser     |
+| Browser that loads styling and stays off bait   | ordinary browser       |
+
+Every bait value is unique to one visitor address, so it can't be guessed or shared.
+Switching tools and pauses between steps are listed as context. They don't decide the verdict.
+
+## Results so far
+
+**Final round: 150 new sessions, recorded after the rules were frozen**
+
+| Group                         | Sessions | Flagged | Rate | 95% range  |
+|-------------------------------|----------|---------|------|------------|
+| Attack tools                  | 70       | 68      | 97%  | 90% to 99% |
+| Harmless visitors             | 70       | 0       | 0%   | 0% to 5%   |
+| Crawlers ignoring robots.txt  | 10       | 10      | -    | -          |
+
+| Attack tool                          | Flagged  |
+|--------------------------------------|----------|
+| Nikto                                | 10 of 10 |
+| sqlmap                               | 15 of 15 |
+| dirsearch                            | 15 of 15 |
+| Page guesser                         | 13 of 15 |
+| Page guesser posing as a browser     | 15 of 15 |
+
+Harmless visitors were 30 scripted Chrome visits, plus 10 each of a polite crawler, a wget
+mirror, a link checker and an uptime check. Both misses were very small guessing runs.
+
+How it got there, using a new set of sessions each time:
+
+| Round | Sessions | Attacks flagged | Harmless flagged | Then changed                       |
+|-------|----------|-----------------|------------------|------------------------------------|
+| 3     | 145      | 58 of 65 (89%)  | 5 of 70 (7%)     | fast clicking is no longer a scan; |
+|       |          |                 |                  | smaller guessing runs count        |
+| 4     | 150      | 68 of 70 (97%)  | 0 of 70 (0%)     | nothing                            |
+
+Five more round 3 sessions never started because of a mistake in the test runner.
+
+**What these rates don't cover**
+
+- **AI agents.** The only AI sessions are three hand-run ones in rounds 1 and 2, by Claude, who
+  knew it was a decoy. ARTEX has not been run against it. LAB.md has the steps.
+- **Real people.** The Chrome visits were scripted.
+- **Other tools and networks.** Everything ran on one machine, against one small site. Runs of the
+  same tool resemble each other, so real-world results will vary more than the ranges suggest.
+- **A different mix.** The average depends on how many of each tool were run.
+
+Full write-up: [RESULTS.md](RESULTS.md)
+
+Recheck the numbers: `python3 score.py captures/round4`. Settings for every session are in its `plan.json`.
+
+## Optional: Anubis
+
+[Anubis](https://github.com/TecharoHQ/anubis) makes browsers solve a small puzzle. By default it
+goes by the name a client gives itself, so it doesn't identify AI. Version 1.29.1, default rules:
+
+| Client                          | Result                 |
+|---------------------------------|------------------------|
+| curl or wget, honest name       | let in, no challenge   |
+| curl claiming to be a browser   | stopped at challenge   |
+| Name of a known AI crawler      | denied                 |
+| Chrome in hidden mode           | denied by its name     |
+| Visible Chrome run by a script  | solved it and got in   |
+
+An agent using plain curl walks through. Use Anubis to protect real sites, and leave
+the decoy open so intruders reach it.
+
+## Limits
+
+- It reports behavior, not intent. A careful person can look like an AI, and the reverse.
+- An agent that never touches the bait won't be flagged as adaptive.
+- Visitors sharing one address are merged. A visitor who changes address is split up.
+- A program can send the ARTEX label falsely, so only the approved list counts.
+- `.har` files work, but carry no bait signals, so results from them are weaker.
+- The decoy doesn't block anyone. The guard can, but only if you turn that on. Neither strikes back.
+
+## Safety
+
+The decoy makes no outbound connections, accepts no login and never logs submitted passwords.
+Logs do hold visitor addresses. Set it up by following [LAB.md](LAB.md).
+
+Tests: `python3 tests/test_stoppie.py`, and `CADDY=/path/to/caddy python3 tests/test_guard.py`
+and `python3 tests/test_dash.py` (all start real servers and send real requests)
+
+## License
+
+MIT, see [LICENSE](LICENSE). Two parts come from others and keep their own licenses: the MITRE ATLAS
+data in `atlas/` (Apache 2.0) and ThreatDefence's recordings in `captures/outside/` (MIT).
