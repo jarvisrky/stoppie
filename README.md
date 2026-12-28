@@ -81,6 +81,11 @@ Press Ctrl+C to stop the desk. `access.log` holds visitor addresses and keeps gr
 private and delete it when you're done. To slow or block visitors too, follow
 [DEFENSES.md](DEFENSES.md). To run the decoy, see [Start the decoy](#start-the-decoy).
 
+## Fake areas (test branch)
+
+Answer scanners with a fake WordPress, `/.env` and AI settings, each holding a password that shows who
+read it. See [TRAPS.md](TRAPS.md).
+
 ## What it looks like
 
 The triage desk, showing recorded test sessions. No real visitors appear in these pictures.
