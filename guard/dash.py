@@ -25,16 +25,20 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import behavior  # noqa: E402
+import evidence  # noqa: E402
+from normal import Site  # noqa: E402
 import rules  # noqa: E402
 import story  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-KEEP_EVENTS, KEEP_CASES, KEEP_DAYS, FIRST_READ = 1500, 3000, 14, 80_000_000
+KEEP_EVENTS, KEEP_CASES, KEEP_DAYS, FIRST_READ = 1500, 10_000, 90, 150_000_000
 STATUSES, VERDICTS = ("new", "looking", "closed"), ("", "attack", "approved", "harmless")
 
 
 class Desk:
-    def __init__(self, logs, traps=(), decisions=None, state=None, overrides=None):
+    def __init__(self, logs, traps=(), decisions=None, state=None, overrides=None, site=None, evidence_dir=None):
+        self.site, self.evidence_dir = site or Site(), evidence_dir
+        self.usual, self.sizes, self.groups, self.recheck, self.normal_was = {}, {}, {}, 0.0, ()
         self.logs = [{"path": Path(p), "at": None, "inode": None, "part": b"", "label": Path(p).stem if len(logs) > 1 else ""} for p in logs]
         self.traps, self.decisions, self.state_path, self.over = traps, decisions, state, overrides
         self.visits, self.open, self.cache, self.links = {}, {}, {}, {}
@@ -75,15 +79,28 @@ class Desk:
                 v = self.visits.get(self.open.get(who))
                 if not v or e["ts"] - v["events"][-1]["ts"] > behavior.detect.IDLE_GAP:
                     i = hashlib.sha256(f"{label}|{e['src']}|{e['ts']:.3f}".encode()).hexdigest()[:12]
-                    v = self.visits[i] = {"id": i, "label": label, "start": e["ts"], "events": [], "total": 0}
+                    v = self.visits[i] = {"id": i, "label": label, "start": e["ts"], "events": [], "total": 0, "trail": []}
                     self.open[who] = i
                 v["events"].append(e)
                 v["total"] += 1
+                plain = "asset" not in e["signals"] and not e["path"].startswith("/.within.website/")
+                if plain and len(v["trail"]) < 6:
+                    v["trail"].append(e["path"])
+                if plain and e["status"] == 200 and e["size"]:
+                    pages = self.sizes.setdefault(e["size"] // 64, set())
+                    if len(pages) < 50:
+                        pages.add(e["path"])
                 if len(v["events"]) > KEEP_EVENTS:
                     del v["events"][:len(v["events"]) - KEEP_EVENTS]
                 self.cache.pop(v["id"], None)
-            if len(self.visits) > KEEP_CASES or fresh:
+            if self.site.load() != self.normal_was:
+                self.normal_was = self.site.paths
+                self.cache.clear()
+                self.recheck = 0
+            if fresh:
                 self.tidy()
+                if time.time() - self.recheck > 60:  # what is usual here changes slowly
+                    self.learn_usual()
 
     def tidy(self):
         newest = max((v["events"][-1]["ts"] for v in self.visits.values()), default=0)
@@ -92,6 +109,40 @@ class Desk:
             if n >= KEEP_CASES or newest - self.visits[i]["events"][-1]["ts"] > KEEP_DAYS * 86400:
                 self.visits.pop(i)
                 self.cache.pop(i, None)
+
+    def learn_usual(self):
+        """Which addresses do visitors who behave like real browsers use? Judged by how they load the site, not by verdict."""
+        by = {}
+        for v in self.visits.values():
+            s = v["events"]
+            if any("asset" in e["signals"] for e in s) and "accept-language" in {h.lower() for h in s[-1]["header_names"]} \
+                    and len({e["path"] for e in s if e["status"] >= 400}) < 5 \
+                    and not any(story.kind_of(e) == "attack" and not e["path"].startswith("/.within.website/") for e in s):
+                for p in {e["path"] for e in s if e["status"] < 400}:
+                    by.setdefault(p, set()).add((v["label"], s[0]["src"]))
+        self.usual, self.recheck = {p: len(x) for p, x in by.items()}, time.time()
+        for i in [i for i, c in self.cache.items() if isinstance(c, dict) and c["level"] >= 2]:
+            del self.cache[i]
+
+    def same_page(self, e) -> bool:
+        """True if many unrelated addresses gave an answer of this size, as a challenge or error page does."""
+        n = e.get("size", 0) // 64
+        return len(set().union(*(self.sizes.get(k, set()) for k in range(n - 2, n + 3)))) >= 8
+
+    def link(self):
+        """Group flagged visits that opened the same six addresses in the same order."""
+        self.groups = {}
+        for i, v in self.visits.items():
+            t = tuple(v["trail"])
+            if len(t) == 6 and self.cache.get(i, {}).get("level", 0) >= 2 and sum(self.usual.get(p, 0) < 3 for p in set(t)) >= 3:
+                self.groups.setdefault(t, []).append(i)
+
+    def linked(self, i) -> list:
+        g = [k for k in self.groups.get(tuple(self.visits[i]["trail"]), []) if k != i and k in self.visits]
+        if i not in self.groups.get(tuple(self.visits[i]["trail"]), []):
+            return []
+        return [{"id": k, "source": self.visits[k]["events"][0]["src"], "label": self.visits[k]["label"], "start": self.visits[k]["start"]}
+                for k in sorted(g, key=lambda k: -self.visits[k]["start"])[:50]]
 
     def acts(self, v) -> list:
         """What the guard did to this visitor, from its own decision log."""
@@ -110,35 +161,40 @@ class Desk:
         return out
 
     # ---- answering ----
-    def full(self, i) -> dict:
+    def full(self, i, over=None) -> dict:
         with self.lock:
             v = self.visits[i]
             if i not in self.cache:
                 acts = self.acts(v)
-                c = story.case(marked(v, acts), self.links, v["label"], acts, v["start"])
+                evs = marked(v, acts)
+                judged = [e for e in evs if not self.site.normal(e)]
+                c = story.case(evs, self.links, v["label"], acts, v["start"], judged, self.usual, self.same_page)
                 # A visit can calm down after the guard flags it. Never let it drop off the list for that.
                 top = max(acts, key=lambda a: a["level"], default=None)
-                if top and top["level"] > c["level"]:
+                if top and top["level"] > c["level"] and len(judged) == len(evs):
                     c.update(level=top["level"], likely=top["likely"], why=top["why"], techniques=story.with_links(top["techniques"]), next=story.NEXT.get(top["likely"], []))
                     c["urgent"] = any(x["urgent"] for x in c["check"])
                 c.update(id=i, requests=v["total"], shown=len(v["events"]), seconds=round(v["events"][-1]["ts"] - v["start"], 1))
                 self.cache[i] = c
             c = {**self.cache[i], **{"status": "new", "verdict": "", "note": ""}, **self.notes.get(i, {})}
             try:
-                rule = next((r["do"] for n, r in (rules.load(self.over) if self.over else {}).items()
+                rule = next((r["do"] for n, r in (over if over is not None else rules.load(self.over) if self.over else {}).items()
                              if ipaddress.ip_address(c["source"]) in ipaddress.ip_network(n)), "")
             except ValueError:
                 rule = ""
-            return {**c, "rule": rule}
+            return {**c, "rule": rule, "linked": self.linked(i)}
 
     def queue(self) -> dict:
         self.refresh()
         with self.lock:
-            rows = []
+            rows, over = [], rules.load(self.over) if self.over else {}
             for i in list(self.visits):
-                c = self.full(i)
+                self.full(i, over)
+            self.link()
+            for i in list(self.visits):
+                c = self.full(i, over)
                 rows.append({k: c[k] for k in ("id", "source", "label", "likely", "level", "requests", "seconds", "start", "end", "urgent", "status", "verdict", "rule")}
-                            | {"why": c["why"][:1], "clues": len(c["clues"]), "strip": strip(c["lanes"])})
+                            | {"why": c["why"][:1], "clues": len(c["clues"]), "doubt": bool(c["doubts"]), "linked": len({x["source"] for x in c["linked"]} - {c["source"]}), "strip": strip(c["lanes"])})
             rows.sort(key=lambda r: (not r["urgent"], -r["level"], -r["end"]))
             alike = Counter((r["likely"], r["start"] // 3600) for r in rows if r["level"] >= 2)
             for r in rows:
@@ -247,10 +303,17 @@ class Web(BaseHTTPRequestHandler):
             m = re.fullmatch(r"/api/case/([0-9a-f]{12})", self.path)
             if m:
                 return self.send(200, d.mark(m[1], b))
+            if self.path == "/api/normal":
+                d.site.add(b["path"])
+                return self.send(200, {"ok": True})
+            m = re.fullmatch(r"/api/evidence/([0-9a-f]{12})", self.path)
+            if m:
+                new = evidence.save([f["path"] for f in d.logs], Path(d.evidence_dir), d.traps, d.site, only=m[1])
+                return self.send(200, {"saved": new[0]["file"] if new else "", "lines": new[0]["lines"] if new else 0})
             if self.path == "/api/rule":
                 rules.change(d.over, b["do"], str(ipaddress.ip_address(b["who"])), float(b.get("hours", 1)))
                 return self.send(200, {"ok": True})
-        except (ValueError, KeyError, TypeError, AttributeError) as e:
+        except (ValueError, KeyError, TypeError, AttributeError, OSError) as e:
             return self.send(400, {"error": f"not saved: {e}"})
         self.send(404, {"error": "not found"})
 
@@ -262,19 +325,21 @@ def main():
     p.add_argument("--decisions", type=Path, default=Path("decisions.jsonl"))
     p.add_argument("--overrides", type=Path, default=Path("overrides.json"))
     p.add_argument("--state", type=Path, default=Path("triage.json"), help="where your notes are kept")
+    p.add_argument("--site", type=Path, default=Path("site.json"), help="addresses that are normal on this site")
+    p.add_argument("--evidence", type=Path, default=Path("evidence"), help="folder for saved visits")
     p.add_argument("--port", type=int, default=9401)
     p.add_argument("--export", type=Path, help="write one HTML file instead of running")
     p.add_argument("--title", default="")
     a = p.parse_args()
     if a.export:
-        d = Desk(a.log, a.trap, a.decisions)
+        d = Desk(a.log, a.trap, a.decisions, site=Site(a.site))
         q = d.queue()
         a.export.write_bytes(page({"live": False, "title": a.title, "queue": q, "cases": {r["id"]: d.full(r["id"]) for r in q["rows"]}}, "snapshot"))
         print(f"wrote {a.export}: {q['total']} visits")
         return
     srv = ThreadingHTTPServer(("127.0.0.1", a.port), Web)
     srv.daemon_threads, srv.token = True, secrets.token_urlsafe(24)
-    srv.desk = Desk(a.log, a.trap, a.decisions, a.state, a.overrides)
+    srv.desk = Desk(a.log, a.trap, a.decisions, a.state, a.overrides, Site(a.site), a.evidence)
     print(f"triage desk on http://127.0.0.1:{a.port}", flush=True)
     try:
         srv.serve_forever()

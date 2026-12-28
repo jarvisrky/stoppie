@@ -116,7 +116,7 @@ SAY = {"held": "Held back by the guard", "attack": "Sent {n} shaped like attacks
 def say(kind, evs) -> str:
     n = len(evs)
     noun = {"attack": "request", "page": "page", "refused": "page", "secret": "file"}.get(kind, "request")
-    t = SAY[kind].format(n=f"{n:,} {noun}{'s' * (n != 1)}", times="once" if n == 1 else f"{n:,} times")
+    t = SAY[kind].replace("often hold", "often holds" if n == 1 else "often hold").format(n=f"{n:,} {noun}{'s' * (n != 1)}", times="once" if n == 1 else f"{n:,} times")
     if kind in ("attack", "refused"):
         top = Counter(e["status"] for e in evs).most_common(1)[0]
         if kind == "attack":
@@ -177,16 +177,23 @@ def story(s: list[dict], limit=24) -> list[dict]:
     return out
 
 
-def check_first(s) -> list[dict]:
+def check_first(s, same_page=None, usual=None) -> list[dict]:
     """Did anything work? 'urgent' items may mean the site gave something away."""
     out = []
-    got = sorted({e["path"] for e in s if kind_of(e) == "secret" and e["status"] == 200})
+    hit = [e for e in s if kind_of(e) == "secret" and e["status"] == 200 and e["method"] != "HEAD" and e.get("size", 1)
+           and (atlas_map.SECRET_FILE.search(e["path"]) or (usual or {}).get(e["path"], 0) < 3)]
+    stock = [e for e in hit if same_page and same_page(e)]
+    got = sorted({e["path"] for e in hit if e not in stock})
+    if stock:
+        out.append({"urgent": False, "text": f"{len(stock)} requests for sensitive files got the same page the site gives for many other addresses, so it is probably a challenge or error page. Open {stock[0]['path'][:60]} yourself to be sure."})
     if got:
         out.append({"urgent": True, "text": f"The site answered a request for a sensitive file: {', '.join(got[:3])}. Open it yourself and see what it shows."})
     tries = [e for e in s if "login_try" in e["signals"] and not e.get("held")]
     if len(tries) >= 5:
-        usual = Counter((e["status"], e.get("size", 0) // 50) for e in tries).most_common(1)[0][0]
-        odd = [e for e in tries if (e["status"], e.get("size", 0) // 50) != usual and e["status"] < 400]
+        usual = Counter(e["status"] for e in tries).most_common(1)[0][0]
+        sizes = sorted(e.get("size", 0) for e in tries if e["status"] == usual)
+        mid = sizes[len(sizes) // 2]  # compressed pages vary by a few bytes, so only a clear difference counts
+        odd = [e for e in tries if e["status"] < 400 and (e["status"] != usual or abs(e.get("size", 0) - mid) > max(200, mid * 0.2))]
         if odd:
             out.append({"urgent": True, "text": f"{len(odd)} of {len(tries)} sign-in attempts got a different answer from the rest. One may have worked. Check that account."})
     hits = [e for e in s if kind_of(e) == "attack" and e["status"] == 200]
@@ -207,7 +214,7 @@ NEXT = {
     "password guessing": ["Which account was it trying? The guard can't see names, so check the application log.", "Does that account use a second sign-in step?"],
     "data harvesting": ["Should those records need a sign-in?", "Is this a partner or search engine you recognize?"],
     "adaptive intruder (AI agent or person)": ["Read the steps below in order. What was it after?", "Look for the same address in your firewall and other site logs.", "Save the log before it rotates."],
-    "snooping": ["Did it open anything besides the trap page?", "Has this address been here before?"],
+    "snooping": ["Did it open anything it shouldn't have?", "Has this address been here before?"],
 }
 
 
@@ -227,11 +234,37 @@ def with_links(techniques) -> list[dict]:
              else f"https://attack.mitre.org/techniques/{(t['attack'] or '').replace('.', '/')}/"} for t in techniques]
 
 
-def case(s, links, label="", acted=(), start=None) -> dict:
-    p = behavior.profile(s)
-    first = check_first(s)
+def doubts(s, p, usual) -> list[dict]:
+    """Reasons this flag may be wrong. 'path' is set when marking that address as normal would settle it."""
+    out = []
+    if p["level"] < 2:
+        return out
+    seen = atlas_map.observe(s)
+    probes = {k: {e["path"] for e in seen[k]} for k in ("ai_service_probe", "agent_config_probe") if k in seen}
+    for path in sorted(set().union(*probes.values())):
+        if usual.get(path, 0) >= 3:
+            out.append({"path": path, "text": f"{usual[path]} ordinary visitors also used {path}. It looks like a normal part of this site."})
+    hostile = [e for e in s if kind_of(e) == "attack"]
+    if hostile and all(e["path"].startswith("/.within.website/") for e in hostile):
+        out.append({"path": "/.within.website/", "text": "The attack-shaped text is only in addresses Anubis uses for its own check. The visitor may just be stuck on that page."})
+    if p["likely"] == "data harvesting":
+        top, n = Counter(e["path"] for e in s).most_common(1)[0]
+        if n >= len(s) * 0.4 and usual.get(top, 0) >= 3:
+            out.append({"path": top, "text": f"Most requests are to {top}, which ordinary visitors also load. It may be a page refreshing itself."})
+    real = any("asset" in e["signals"] for e in s) and "accept-language" in {h.lower() for e in s for h in e.get("header_names", [])}
+    if real and not hostile and not any(e["status"] >= 400 for e in s):
+        out.append({"path": "", "text": "It loaded the site the way a real browser does, and nothing it asked for was refused."})
+    return out
+
+
+def case(s, links, label="", acted=(), start=None, judged=None, usual=None, same_page=None) -> dict:
+    judged = s if judged is None else judged
+    p = behavior.profile(judged or s)
+    if not judged:  # everything it did is normal on this site
+        p.update(level=0, likely="ordinary use of this site", why=[], techniques=[])
+    first = check_first(judged or s, same_page, usual) if judged else []
     return {"source": p["source"], "label": label, "likely": p["likely"], "level": p["level"], "requests": p["requests"], "seconds": p["seconds"],
-            "start": start or s[0]["ts"], "end": s[-1]["ts"], "why": [re.sub(r"\b1 requests\b", "1 request", w) for w in p["why"]], "techniques": with_links(p["techniques"]), "clues": agent_clues(s, links),
+            "start": start or s[0]["ts"], "end": s[-1]["ts"], "doubts": doubts(judged, p, usual or {}) if judged else [], "why": [re.sub(r"\b1 requests\b", "1 request", w) for w in p["why"]], "techniques": with_links(p["techniques"]), "clues": agent_clues(s, links),
             "check": first, "urgent": any(c["urgent"] for c in first) and p["level"] >= 2, "next": NEXT.get(p["likely"], []), "story": story(s),
             "compare": compare(s), "lanes": lanes(s), "tools": sorted(Counter(e["ua"][:160] or "(no name given)" for e in s).items(), key=lambda x: -x[1])[:5],
             "sample": [{"ts": e["ts"], "method": e["method"], "path": (e["path"] + ("?" + e["query"] if e["query"] else ""))[:200], "status": e["status"], "kind": kind_of(e)}

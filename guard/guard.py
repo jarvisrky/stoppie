@@ -21,6 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import behavior  # noqa: E402
+from normal import Site  # noqa: E402
 
 IDLE, KEEP, MAX_VISITORS = 30 * 60, 1500, 20_000
 HOLD = 15 * 60           # a response lasts this long after the last bad sign
@@ -35,7 +36,8 @@ class Visitor:
 
 
 class Guard:
-    def __init__(self, mode="watch", decoy=False, private=False, out=None, overrides=None, clock=time.time):
+    def __init__(self, mode="watch", decoy=False, private=False, out=None, overrides=None, clock=time.time, site=None):
+        self.site = site or Site()
         self.mode, self.decoy, self.private, self.out, self.clock = mode, decoy, private, out, clock
         self.people, self.lock = OrderedDict(), threading.RLock()
         self.over_path, self.over, self.over_time = overrides, {}, 0.0
@@ -53,6 +55,9 @@ class Guard:
     # ---- what happened (from the log) ----
     def learn(self, e: dict):
         with self.lock:
+            self.site.load()
+            if self.site.normal(e):
+                return
             v = self.visitor(e["src"])
             if v.events and e["ts"] - v.events[-1]["ts"] > IDLE:
                 v.events.clear()
@@ -200,12 +205,14 @@ def follow(path: Path, stop: threading.Event, start_at_end=True):
         time.sleep(0.05)
 
 
-def look_back(files, traps):
+def look_back(files, traps, site=None):
     evs = []
     for f in files:
         with open(f, encoding="utf-8", errors="replace") as lines:
             evs += [e for line in lines if (e := behavior.from_caddy(line, traps))]
-    return [behavior.profile(s) for s in behavior.detect.sessions(evs)]
+    site = site or Site()
+    site.load()
+    return [behavior.profile(s) for s in behavior.detect.sessions([e for e in evs if not site.normal(e)])]
 
 
 def main():
@@ -220,10 +227,11 @@ def main():
     p.add_argument("--delay", type=float, default=2.0)
     p.add_argument("--out", type=Path, default=Path("decisions.jsonl"))
     p.add_argument("--overrides", type=Path, default=Path("overrides.json"))
+    p.add_argument("--site", type=Path, default=Path("site.json"), help="addresses that are normal on this site")
     p.add_argument("--include-private", action="store_true", help="also act on private addresses (lab only)")
     a = p.parse_args()
     if a.read:
-        for r in sorted(look_back(a.read, a.trap), key=lambda r: -r["level"]):
+        for r in sorted(look_back(a.read, a.trap, Site(a.site)), key=lambda r: -r["level"]):
             if a.json:
                 print(json.dumps(r))
             else:
@@ -235,7 +243,7 @@ def main():
         return
     if not a.log:
         p.error("give --log to watch live, or --read to look back")
-    g = Guard(a.mode, a.decoy, a.include_private, a.out, a.overrides)
+    g = Guard(a.mode, a.decoy, a.include_private, a.out, a.overrides, site=Site(a.site))
     srv = ThreadingHTTPServer(("127.0.0.1", a.port), Ask)  # this computer only
     srv.daemon_threads, srv.guard, srv.delay = True, g, a.delay
     threading.Thread(target=srv.serve_forever, daemon=True).start()

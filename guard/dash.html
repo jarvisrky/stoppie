@@ -34,6 +34,11 @@ code{font:.86em/1.5 var(--code);overflow-wrap:anywhere}
 .row .why,.row .mini{grid-column:1/-1}
 .row .urgent{grid-column:1/-1;color:var(--hot);font-weight:700;font-size:.92rem}
 .row.done{opacity:.72}
+.row .doubt{grid-column:1/-1;font-style:italic;font-size:.92rem}
+.wrong{border:1px dashed var(--q2);padding:.75rem 1rem;margin-bottom:1.6rem;max-width:80ch}
+.wrong li{margin-top:.4rem}
+.wrong button{margin:.3rem 0 .2rem;display:block}
+.list button{border:0;background:none;padding:0;color:var(--mark);text-decoration:underline;cursor:pointer;font:.9em var(--code)}
 .mini{display:grid;grid-template-columns:repeat(36,1fr);gap:1px;height:12px;margin-top:.45rem;align-items:end}
 .mini i{height:2px;background:var(--q0)}
 .mini .v1{height:5px;background:var(--q1)}.mini .v2{height:8px;background:var(--q2)}.mini .v3{height:12px;background:var(--hot)}.mini .v4{height:12px;border:1px solid var(--ink)}
@@ -119,13 +124,15 @@ $("tabs").replaceChildren(...TABS.map(([k,n])=>{const c=Q.rows.filter(r=>k==="al
 const EMPTY={todo:"Nothing is waiting. Visits that need a person appear here on their own.",looking:"Choose \"Looking into it\" on a visit to keep it here.",closed:"Visits you mark as real, approved or harmless move here.",all:"No visits in the log yet. Check that the log path is right and that Caddy writes JSON."};
 function drawQueue(){const rows=Q.rows.filter(inTab);$("queue").replaceChildren(...(rows.length?rows.map(r=>{
 const b=el("button","row"+(r.status==="closed"?" done":""),el("b","",cap(r.likely)),gauge(r.level),el("span","who",r.label||r.source,r.rule?` (you ${r.rule==="allow"?"allowed":"blocked"} it)`:""),el("span","who",day(r.start)),
-r.urgent?el("span","urgent","Something may have worked. Check this first."):null,el("span","why",r.why[0]?cap(r.why[0]):plural(r.requests,"request"),r.alike?`. ${r.alike} more like this in the same hour`:""),
+r.urgent?el("span","urgent","Something may have worked. Check this first."):null,r.doubt?el("span","doubt","May be a false alarm"):null,el("span","why",r.why[0]?cap(r.why[0]):plural(r.requests,"request"),r.linked?`. Same steps as ${plural(r.linked,"other address").replace(/addresss$/,"addresses")}`:r.alike?`. ${r.alike} more like this in the same hour`:""),
 el("span","mini",r.strip.map(v=>el("i",v?"v"+v:""))));
 b.type="button";b.dataset.id=r.id;b.setAttribute("aria-current",r.id===cur);b.onclick=()=>open(r.id,true);return b}):[el("p","empty",EMPTY[tab])]))}
 function draw(){drawTop();drawQueue()}
 async function open(id,focus){try{const c=BOOT.live?await api("/api/case/"+id):BOOT.cases[id];cur=id;shown=c;typing=false;drawQueue();drawCase(c);if(focus){$("desk").classList.add("open");$("case").scrollTop=0;if(innerWidth<=760){scrollTo(0,0);$("case").focus()}}}catch(e){say(cap(e.message))}}
 async function mark(d,done){try{const c=await api("/api/case/"+cur,d);shown=c;typing=false;Q=await api("/api/queue");draw();drawCase(c);say(done)}catch(e){say(cap(e.message))}}
 async function rule(d,hours,done){try{await api("/api/rule",{do:d,who:shown.source,hours});await open(cur);Q=await api("/api/queue");draw();say(done)}catch(e){say(cap(e.message))}}
+async function normal(p){try{await api("/api/normal",{path:p});Q=await api("/api/queue");draw();await open(cur);say(`${p} no longer counts against visitors`)}catch(e){say(cap(e.message))}}
+async function keep(){try{const r=await api("/api/evidence/"+cur,{});say(r.saved?`Saved ${plural(r.lines,"log line")} to ${r.saved}`:"Already saved, and nothing new since")}catch(e){say(cap(e.message))}}
 function btn(t,on,f,cls){const b=el("button",cls||"",t);b.type="button";if(on!==null)b.setAttribute("aria-pressed",on);b.disabled=!BOOT.live;b.onclick=f;return b}
 function strip(L){const s=el("section","strip",el("h3","","Activity over "+span(L.seconds)));const w=L.seconds/72;
 for(const r of L.rows){const top=Math.max(...r.counts),cells=el("div","cells",r.counts.map((n,i)=>{const c=el("i",n?"c"+(n>top*.5&&top>2?3:n>top*.15&&top>2?2:top<=2?3:1):"");
@@ -136,16 +143,18 @@ s.append(el("div","axis",el("span","","Start"),el("span","",span(L.seconds).repl
 function table(head,rows,cls){const t=el("table","",el("thead","",el("tr","",head.map(h=>{const x=el("th",h[1]?"num":"",h[0]);x.scope="col";return x}))),el("tbody","",rows.map(r=>el("tr",r.cls||"",r.cells.map((c,i)=>el("td",head[i][1]?"num":"",c))))));return el("div","wide "+(cls||""),t)}
 function drawCase(c){const k=$("case"),T=c.techniques.filter((t,i,a)=>a.findIndex(x=>x.technique===t.technique&&x.attack===t.attack)===i),kids=[];
 const back=el("button","save back","Back to the list");back.type="button";back.onclick=()=>$("desk").classList.remove("open");kids.push(back);
-kids.push(el("h2","",cap(c.likely)),el("p","facts",el("code","",c.source),c.label?` in ${c.label}`:"",`. ${plural(c.requests,"request")} over ${span(c.seconds)}, starting ${day(c.start)}. Suggested response: ${LEVEL[c.level].toLowerCase()}.`,c.acted.length?` The guard's strongest answer was "${c.acted[c.acted.length-1].action}", first acting after ${plural(c.acted[0].after,"request")}.`:""));
+kids.push(el("h2","",cap(c.likely)),el("p","facts",el("code","",c.source),c.label?` in ${c.label}`:"",`. ${plural(c.requests,"request")} ${c.seconds<1?"in":"over"} ${span(c.seconds)}, starting ${day(c.start)}. Suggested response: ${LEVEL[c.level].toLowerCase()}.`,c.acted.length?` The guard's strongest answer was "${c.acted[c.acted.length-1].action}", first acting after ${plural(c.acted[0].after,"request")}.`:""));
 const v=(x,t)=>btn(t,c.status==="closed"&&c.verdict===x,()=>mark({status:"closed",verdict:x},"Closed as: "+t.toLowerCase()));
-kids.push(el("div","bar",btn("Looking into it",c.status==="looking",()=>mark({status:c.status==="looking"?"new":"looking",verdict:""},c.status==="looking"?"Moved back to review":"Moved to In progress")),v("attack","Real attack"),v("approved","Approved test"),v("harmless","False alarm"),c.status==="closed"?btn("Reopen",null,()=>mark({status:"new",verdict:""},"Reopened")):null,el("span","gap"),
+kids.push(el("div","bar",btn("Looking into it",c.status==="looking",()=>mark({status:c.status==="looking"?"new":"looking",verdict:""},c.status==="looking"?"Moved back to review":"Moved to In progress")),v("attack","Real attack"),v("approved","Approved test"),v("harmless","False alarm"),btn("Save evidence",null,keep),c.status==="closed"?btn("Reopen",null,()=>mark({status:"new",verdict:""},"Reopened")):null,el("span","gap"),
 c.rule?btn(c.rule==="allow"?"Stop allowing":"Unblock",null,()=>rule("clear",1,"Your rule was removed")):[btn("Allow for a day",null,()=>rule("allow",24,"Allowed for a day")),btn("Block for an hour",null,()=>rule("block",1,"Blocked for an hour"),"stop")]));
+if(c.doubts.length)kids.push(el("section","wrong",el("h3","","This may be a false alarm"),el("ul","",c.doubts.map(x=>{const li=el("li","",x.text);if(x.path){const b=el("button","save",`Treat ${x.path} as normal here`);b.type="button";b.disabled=!BOOT.live;b.onclick=()=>normal(x.path);li.append(b)}return li}))));
 if(c.check.length||c.next.length)kids.push(el("section","first"+(c.urgent?" hot":""),el("h3","",c.urgent?"Check first: something may have worked":"Check first"),el("ul","",c.check.map(x=>el("li","",x.text)),c.next.map(x=>el("li","",x)))));
 kids.push(strip(c.lanes));
 const steps=el("section","",el("h3","","What happened"),el("ol","steps",c.story.map(s=>el("li",s.kind,el("time","",clock(s.ts)),el("div","",s.text,s.paths.length?el("code","",s.paths.join("   ")):null)))));
 const side=el("div","");
 side.append(el("section","block",el("h3","","Why it was flagged"),c.why.length?el("ul","list",c.why.map(w=>el("li","",cap(w)))):el("p","note","It wasn't. Nothing here stood out.")));
 if(T.length)side.append(el("section","block",el("h3","","Suspected techniques"),el("ul","list",T.map(t=>{const a=el("a","",`${t.technique||t.attack} ${t.name||(t.attack==="T1110"?"Brute Force":"")}`);a.href=t.url;a.target="_blank";a.rel="noopener noreferrer";return el("li","",a,el("small","",`${t.tactic}. ${cap(t.confidence)} confidence.`))}))));
+if(c.linked.length)side.append(el("section","block",el("h3","","Same steps from elsewhere"),el("p","note",`These visits opened the same six addresses in the same order. That suggests one tool, and maybe one person.`),el("ul","list",c.linked.map(x=>{const b=el("button","",x.label||x.source);b.type="button";b.onclick=()=>open(x.id,true);return el("li","",b,el("small","",day(x.start)))}))));
 side.append(el("section","block",el("h3","","Signs it reads the answers"),c.clues.length?el("ul","list",c.clues.map(x=>el("li","",x.name,el("small","",x.detail)))):el("p","note","None seen."),el("p","note","Experimental. These hint at an AI agent or a careful person, and don't affect the response.")));
 kids.push(el("div","two",steps,side));
 kids.push(el("section","",el("h3","","Next to published ARTEX runs"),table([["Busiest moment",0],["This visit",1],["ARTEX, default",1],["ARTEX, tuned",1],["Normal browsing",1]],c.compare.map(r=>({cls:r.value>=r.line?"over":"",cells:[r.name,num(r.value),num(r.artex),num(r.artex_careful),num(r.browsing)]}))),el("p","note","Published figures are from Xint's lab: two 20-minute ARTEX runs and one browsing session. Red marks Xint's example threshold, which is for sorting, not proof. A close match doesn't mean this was ARTEX.")));
