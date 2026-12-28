@@ -47,28 +47,63 @@ autonomous AI pentest platform, moves through a target. It contains no ARTEX cod
   scanners, password guessing, harvesting and adaptive intruders apart, then slows, limits, diverts
   or blocks them. In testing it cut attack requests reaching the site by 87%, and no harmless
   request was lost. A first look at a live site did find false alarms, now explained in the guide.
-- **The triage desk** ([TRIAGE.md](TRIAGE.md)): one screen with what needs a look, what happened,
-  and buttons to allow or block.
+- **The triage desk** ([TRIAGE.md](TRIAGE.md)): an overview graph, what each visitor did,
+  MITRE techniques, and buttons to allow or block.
+
+## Quick setup
+
+This only reads your log. It changes nothing on your site and blocks no one. It needs Python 3.10 or
+newer, and a site behind [Caddy](https://caddyserver.com) with JSON access logs (`log { format json }`).
+
+**1. Get it**
+
+    git clone https://github.com/jarvisrky/stoppie && cd stoppie
+
+**2. Give it your log.** If Caddy runs in Docker as `caddy`, this copies the log so far and keeps following it:
+
+    (umask 077; docker logs -f caddy 2>&1 | grep --line-buffered http.log.access > access.log) &
+
+If Caddy writes a log file, skip this and use that file's path in step 3.
+
+**3. Open the desk**
+
+    python3 guard/dash.py --log access.log
+
+Then open http://127.0.0.1:9401. It answers that computer only. From another computer, run
+`ssh -L 9401:127.0.0.1:9401 you@server` first, then open the same address there.
+
+**4. Tell it what's normal.** Copy `site.example.json` to `site.json` and list addresses your own site
+uses, such as a chatbot. This is the best way to cut false alarms.
+
+**5. Optional: reputation checks.** Add a free AbuseIPDB key, as shown in [TRIAGE.md](TRIAGE.md).
+
+Press Ctrl+C to stop the desk. `access.log` holds visitor addresses and keeps growing, so keep it
+private and delete it when you're done. To slow or block visitors too, follow
+[DEFENSES.md](DEFENSES.md). To run the decoy, see [Start the decoy](#start-the-decoy).
 
 ## What it looks like
 
 The triage desk, showing recorded test sessions. No real visitors appear in these pictures.
 
-**What needs a look, and what happened.** A password-guessing tool, slowed down by the guard:
+**Overview.** One graph of suspicious visits. Click a bar to see who came by:
 
-![Triage desk showing a password guessing visit](docs/1-review.png)
+![Overview with one bar graph and a list of visits](docs/1-review.png)
 
-**A visitor that thinks between steps.** An AI agent, driven by hand, labeled as "AI agent or person":
+**Grouped by suspected MITRE tactic,** with the techniques under it:
 
-![Triage desk showing an adaptive intruder](docs/2-ai-agent.png)
+![Overview grouped by MITRE tactic](docs/5-mitre.png)
+
+**One visit.** An AI agent, driven by hand, labeled as "AI agent or person":
+
+![One visit, with what it did and what to check](docs/2-ai-agent.png)
 
 **When the flag may be wrong.** A visitor who only used the site's chatbot:
 
-![Triage desk explaining a possible false alarm](docs/3-false-alarm.png)
+![A visit explained as a possible false alarm](docs/3-false-alarm.png)
 
-**Linked visits and saved evidence.** Three addresses that took the same steps:
+**Linked visits.** Three addresses that took the same steps:
 
-![Triage desk showing linked visits](docs/4-linked-and-saved.png)
+![A visit linked to two others](docs/4-linked-and-saved.png)
 
 ## Results in short
 
@@ -81,7 +116,7 @@ With responses on, 87% fewer attack requests reached the test site. On a live si
 some visitors by mistake, mostly people using a chatbot. AI agents have no measured rate yet.
 Details: [RESULTS.md](RESULTS.md) and [DEFENSES.md](DEFENSES.md).
 
-## Start
+## Start the decoy
 
 Needs Python 3.10 or newer. Nothing to install.
 
@@ -190,7 +225,7 @@ The decoy makes no outbound connections, accepts no login and never logs submitt
 Logs do hold visitor addresses. Set it up by following [LAB.md](LAB.md).
 
 Tests: `python3 tests/test_stoppie.py`, and `CADDY=/path/to/caddy python3 tests/test_guard.py`
-and `python3 tests/test_dash.py` (all start real servers and send real requests)
+`python3 tests/test_dash.py` and `python3 tests/test_reputation.py` (all start real servers and send real requests)
 
 ## License
 

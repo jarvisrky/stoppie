@@ -3,21 +3,20 @@
 One screen for the question that matters: **what needs a person right now, and did anything work?**
 
 ```
-  +------------------------+------------------------------------------------+
-  | TO REVIEW  IN PROGRESS |  Password guessing                             |
-  |                        |  [Looking into it] [Real] [Approved] [False]   |
-  | Something may have     |                        [Allow] [Block]         |
-  | worked. Check first.   |                                                |
-  |                        |  CHECK FIRST   did a sign-in get a different   |
-  | Password guessing      |                answer from the rest?           |
-  | |||..|...|...|         |                                                |
-  |                        |  ACTIVITY      opened, missing, sign-ins,      |
-  | Scanner                |                attack text, held back          |
-  | ..||||||||||||         |                                                |
-  |                        |  WHAT HAPPENED        WHY IT WAS FLAGGED       |
-  | Data harvesting        |  step by step         SUSPECTED TECHNIQUES     |
-  | ::::::::::::           |  in plain words       SIGNS IT READS ANSWERS   |
-  +------------------------+------------------------------------------------+
+  OVERVIEW                              ONE VISIT
+  +--------------------------------+    +--------------------------------+
+  | 11 visits need a look          |    | Password guessing              |
+  |                                |    | Tried to sign in 16 times      |
+  |        |       |  |            |    |                                |
+  |  |     |    |  |  |            |    | Check first                    |
+  | -+-----+----+--+--+-- time     | -> | What was it?                   |
+  |                                |    |  [Real] [False alarm] [Test]   |
+  | Group by: Type | MITRE tactic  |    | What happened, step by step    |
+  |  Scanner 4   Snooping 3  ...   |    |                                |
+  |                                |    | > Block, allow or save         |
+  | Latest visits                  |    | > Check its reputation         |
+  |  ...                           |    | > Notes, technical details     |
+  +--------------------------------+    +--------------------------------+
 ```
 
     python3 guard/dash.py --log /var/log/caddy/access.log --trap /staff-archive/
@@ -25,11 +24,14 @@ One screen for the question that matters: **what needs a person right now, and d
 Open http://127.0.0.1:9401. It listens on that computer only. From another computer:
 `ssh -L 9401:127.0.0.1:9401 you@server`, then open the same address.
 
-Press `j` and `k` to move through the list.
+Click a bar to see that stretch of time, then a visit to open it. **Group by** switches between plain
+types and suspected MITRE tactics; pick one to see the techniques under it. One visit can show several,
+so those counts can add up to more than the total. Left and right arrows move between bars, and Escape
+goes back.
 
 ## How to use it
 
-1. Start at the top. Visits where **something may have worked** come first.
+1. If a yellow line says **something may have worked**, start there.
 2. Do what "Check first" says. The desk sees web traffic only, so the application's own log settles it.
 3. Allow or block if you need to. The guard obeys within a second, even in `watch` mode.
 4. Close it as a real attack, an approved test, or a false alarm.
@@ -73,6 +75,27 @@ person. Two people running one popular scanner will also match.
 Matching browser names and headers was tried on a real site and dropped: it linked 64% of flagged
 visits but also 70% of ordinary ones.
 
+## Checking an address's reputation (optional)
+
+Open a flagged visit and choose **Check its reputation**. Nothing is looked up until you click, and
+only flagged visits from public addresses can be checked.
+
+| Source | What it tells you | What leaves your computer |
+|---|---|---|
+| Spamhaus DROP | The network is run or hijacked by criminals | Nothing: the list is downloaded, at most daily |
+| Tor exit list | Many people share this address | Nothing: same |
+| AbuseIPDB, if you add a key | Reports from other site owners | That one address |
+
+For AbuseIPDB, make a free account, then put the key in a file next to where you start the desk:
+
+    printf %s 'YOUR_KEY' > abuseipdb.secret && chmod 600 abuseipdb.secret
+
+**It never changes what gets flagged, blocked or counted in the results.** A record isn't proof:
+VPNs, phone networks and offices share addresses, and addresses change hands. No record isn't safe
+either, because a freshly rented server has no history. Use it to decide what to look at first.
+
+DROP data is (c) The Spamhaus Project, https://www.spamhaus.org/drop/
+
 ## Saving evidence
 
 **Save evidence** copies the visit's original log lines into `evidence/`, exactly as written. To save
@@ -102,7 +125,7 @@ agent or a careful person. Whether they catch ARTEX is unknown until it is run i
 ## Is it safe to open?
 
 It shows text written by attackers, so everything they sent is displayed as plain text, and the page
-may load nothing from outside. Other websites can't use it through your browser. This was tested with
+may load nothing from outside. A reputation check is made by the desk itself, only when you click. Other websites can't use it through your browser. This was tested with
 hostile addresses and names in a real browser. There is no sign-in, so don't expose it to a network.
 
 ## Limits
