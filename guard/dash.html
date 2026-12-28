@@ -71,6 +71,7 @@ h2{font-size:1.2rem}
 .row span{color:var(--soft)}
 .row small{display:block;font-weight:400;font-size:.92rem;color:var(--soft)}
 .row .hot{background:var(--flag);color:#2a0a18;font-weight:700;padding:0 .4rem}
+.row .took{background:var(--claret);color:#fff;padding:0 .4rem}
 .row .maybe{color:var(--ink);border-bottom:3px solid var(--pick)}
 .row.done b{font-weight:400}
 .empty{color:var(--soft);padding:1.2rem 0;border-top:1px solid var(--rule)}
@@ -92,7 +93,7 @@ h3{font-size:1rem;margin-bottom:.35rem}
 .part{margin-top:2.2rem}
 .steps li{display:grid;grid-template-columns:5rem 1fr;gap:1rem;padding:.5rem 0;border-top:1px solid var(--rule)}
 .steps time{color:var(--soft);font-variant-numeric:tabular-nums}
-.steps :is(.attack,.signin,.trap,.secret)>div{font-weight:700}
+.steps :is(.attack,.signin,.trap,.secret,.bait)>div{font-weight:700}
 .steps .quiet{color:var(--soft)}
 .paths{display:flex;flex-wrap:wrap;gap:0 1.1rem;color:var(--soft);font-weight:400}
 .folds{margin-top:2.4rem;border-bottom:1px solid var(--rule)}
@@ -181,7 +182,7 @@ const box2=i=>document.querySelectorAll(".bars button")[i]?.focus({preventScroll
 const about=m=>{const a=el("a","plain","About it at MITRE");a.href=m.url;a.target="_blank";a.rel="noopener noreferrer";return a};
 function overview(){const n=Q.rows.filter(todo).length,hot=Q.rows.filter(r=>r.urgent&&todo(r)).sort((a,b)=>b.start-a.start),F=Q.rows.filter(flagged),count=k=>F.filter(r=>groups(r).includes(k)).length,kinds=[...new Set(F.flatMap(groups))].map(k=>[k,count(k)]).sort((a,b)=>b[1]-a[1]);if(kind&&!kinds.some(k=>k[0]===kind))kind=tech="";
 const M=new Map;if(kind)for(const r of F.filter(r=>groups(r).includes(kind)))for(const m of techs(r)){const x=M.get(m.id)||{...m,n:0,seen:new Set};if(!x.seen.has(r.id)){x.seen.add(r.id);x.n++}x.attack=[...new Set([...x.attack,...m.attack])];M.set(m.id,x)}const T=[...M.values()].sort((a,b)=>b.n-a.n);if(tech&&!M.has(tech))tech="";
-const L=Q.rows.filter(fits).sort((a,b)=>b.urgent*todo(b)-a.urgent*todo(a)||b.start-a.start),g=graph(),S=g&&slot?name(slot,slot[1]-slot[0]>90000?172800:slot[1]-slot[0]>80000?86400:1):"";
+const L=Q.rows.filter(fits).sort((a,b)=>b.urgent*todo(b)-a.urgent*todo(a)||b.bait*todo(b)-a.bait*todo(a)||b.start-a.start),g=graph(),S=g&&slot?name(slot,slot[1]-slot[0]>90000?172800:slot[1]-slot[0]>80000?86400:1):"";
 const sel=el("select","",SHOW.map(([k,t])=>{const o=el("option","",t);o.value=k;return o}));sel.value=show;sel.setAttribute("aria-label","Which visits to list");sel.onchange=()=>{show=sel.value;limit=25;overview()};
 const press=(on,f,...k)=>{const b=el("button","",...k);b.type="button";b.setAttribute("aria-pressed",on);b.onclick=()=>{f();limit=25;overview()};return b},
 chip=(k,t,c)=>press(kind===k,()=>{kind=k;tech=""},t,el("span","",num(c))),way=(k,t)=>press(by===k,()=>{if(by!==k){by=k;kind=tech=""}},t);
@@ -192,7 +193,7 @@ F.length?el("section","filters",el("div","by",el("span","","Group by"),way("type
 T.length?el("div","sub",el("p","",by==="type"?`MITRE techniques suspected in ${short(kind).toLowerCase()} visits`:`Techniques under ${kind}`,T.length>1?". One visit can show several.":"."),el("div","kinds",T.map(m=>{const b=press(tech===m.id,()=>{tech=tech===m.id?"":m.id},m.name,el("code","",m.id),el("span","",num(m.n)));if(m.attack.length)b.title="ATT&CK "+m.attack.join(", ");return b}))):null):null,
 Q.total?el("div","head",el("h2","",S||(tech?M.get(tech).name:kind?short(kind):"Latest"),tech?about(M.get(tech)):null,S?link("Show all times",()=>{slot=null;overview()}):null),sel):null,
 Q.total?el("div","",L.length?L.slice(0,limit).map(r=>{const b=el("button","row"+(r.status==="closed"?" done":""),el("b","",short(r.likely),el("small","",r.label||r.source)),el("span","",r.why[0]?cap(r.why[0]):plural(r.requests,"request"),
-r.urgent&&todo(r)?el("small","",el("span","hot","May have worked")):r.doubt?el("small","",el("span","maybe","May be a false alarm")):null,by==="mitre"&&r.mitre.length?el("small","",[...new Set(r.mitre.map(m=>m.name))].join(", ")):null),el("span","",day(r.start)));b.type="button";b.onclick=()=>go(r.id);return b}):el("p","empty",show==="todo"?"Nothing here is waiting for you.":"No visits here.")):null,
+r.urgent&&todo(r)?el("small","",el("span","hot","May have worked")):r.bait?el("small","",el("span","took","Used a planted password")):null,r.doubt?el("small","",el("span","maybe","May be a false alarm")):null,by==="mitre"&&r.mitre.length?el("small","",[...new Set(r.mitre.map(m=>m.name))].join(", ")):null),el("span","",day(r.start)));b.type="button";b.onclick=()=>go(r.id);return b}):el("p","empty",show==="todo"?"Nothing here is waiting for you.":"No visits here.")):null,
 L.length>limit?el("p","more",link(`Show ${num(Math.min(50,L.length-limit))} more of ${num(L.length)}`,()=>{limit+=50;overview()})):null].filter(Boolean))}
 
 // ---- one visit ----

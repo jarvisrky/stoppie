@@ -97,6 +97,8 @@ def compare(s) -> list[dict]:
 def kind_of(e) -> str:
     if e.get("held"):
         return "held"
+    if "bait_login" in e["signals"]:
+        return "bait"
     if atlas_map.PAYLOAD.search(behavior.unquote_plus(f"{e['path']}?{e.get('query', '')} {e['ua']}")):
         return "attack"
     if "login_try" in e["signals"]:
@@ -109,13 +111,13 @@ def kind_of(e) -> str:
 
 
 SAY = {"held": "Held back by the guard", "attack": "Sent {n} shaped like attacks", "signin": "Tried to sign in {times}",
-       "secret": "Asked for {n} that often hold secrets or AI settings", "trap": "Opened the trap page",
+       "secret": "Asked for {n} that often hold secrets or AI settings", "trap": "Opened {n} that only a scan would ask for", "bait": "Used a password we planted",
        "refused": "Asked for {n} that failed", "page": "Opened {n}"}
 
 
 def say(kind, evs) -> str:
     n = len(evs)
-    noun = {"attack": "request", "page": "page", "refused": "page", "secret": "file"}.get(kind, "request")
+    noun = {"attack": "request", "page": "page", "refused": "page", "secret": "file", "trap": "trap page"}.get(kind, "request")
     t = SAY[kind].replace("often hold", "often holds" if n == 1 else "often hold").format(n=f"{n:,} {noun}{'s' * (n != 1)}", times="once" if n == 1 else f"{n:,} times")
     if kind in ("attack", "refused"):
         top = Counter(e["status"] for e in evs).most_common(1)[0]
@@ -161,13 +163,14 @@ def story(s: list[dict], limit=24) -> list[dict]:
     # join neighbours that say the same thing, so a slow guesser is one line and not forty
     out = []
     for st in steps:
-        if out and out[-1]["kind"] == st["kind"] and st["kind"] in ("page", "refused", "signin", "attack", "held", "secret"):
+        if out and out[-1]["kind"] == st["kind"] and st["kind"] in ("page", "refused", "signin", "attack", "held", "secret", "trap", "bait"):
             out[-1]["n"] += st["n"]
             out[-1]["until"] = st["ts"]
             out[-1]["paths"] = list(dict.fromkeys(out[-1]["paths"] + st["paths"]))[:3]
             n, k = out[-1]["n"], st["kind"]
             out[-1]["text"] = {"page": f"Opened {n:,} pages", "refused": f"Asked for {n:,} pages that failed", "signin": f"Tried to sign in {n:,} times",
-                               "attack": f"Sent {n:,} requests shaped like attacks", "held": "Held back by the guard",
+                               "attack": f"Sent {n:,} requests shaped like attacks", "held": "Held back by the guard", "bait": "Used a password we planted",
+                               "trap": f"Opened {n:,} trap pages that only a scan would ask for",
                                "secret": f"Asked for {n:,} files that often hold secrets or AI settings"}[k]
         else:
             out.append(dict(st))
@@ -180,6 +183,14 @@ def story(s: list[dict], limit=24) -> list[dict]:
 def check_first(s, same_page=None, usual=None) -> list[dict]:
     """Did anything work? 'urgent' items may mean the site gave something away."""
     out = []
+    bait = next((e for e in s if "bait_login" in e["signals"] and e.get("fake")), None)
+    if bait:
+        other = f" That password was given to {bait['planted_for']}, so the two addresses are linked." if bait.get("planted_for") not in (None, bait["src"]) else ""
+        out.append({"urgent": False, "text": f"It used the fake password planted in {bait.get('planted_in', 'a trap file')[:80]}. Something read that file and acted on it. The password opens nothing.{other}"})
+    fakes = [e for e in s if e.get("fake")]
+    if fakes and not bait:
+        out.append({"urgent": False, "text": f"{len(fakes)} of its {len(s)} requests were answered by your fake areas, so what it got there isn't real."})
+    s = [e for e in s if not e.get("fake")]
     hit = [e for e in s if kind_of(e) == "secret" and e["status"] == 200 and e["method"] != "HEAD" and e.get("size", 1)
            and (atlas_map.SECRET_FILE.search(e["path"]) or (usual or {}).get(e["path"], 0) < 3)]
     stock = [e for e in hit if same_page and same_page(e)]
@@ -225,7 +236,7 @@ def lanes(s, bins=72) -> dict:
     grid = {k: [0] * bins for k, _ in names}
     for e in s:
         k = kind_of(e)
-        grid["secret" if k == "trap" else k][min(int((e["ts"] - t0) / span * bins), bins - 1)] += 1
+        grid[{"trap": "secret", "bait": "signin"}.get(k, k)][min(int((e["ts"] - t0) / span * bins), bins - 1)] += 1
     return {"seconds": round(span, 1), "rows": [{"kind": k, "name": n, "counts": grid[k]} for k, n in names if any(grid[k])]}
 
 
@@ -268,7 +279,7 @@ def case(s, links, label="", acted=(), start=None, judged=None, usual=None, same
         p.update(level=0, likely="ordinary use of this site", why=[], techniques=[])
     first = check_first(judged or s, same_page, usual) if judged else []
     return {"source": p["source"], "label": label, "likely": p["likely"], "level": p["level"], "requests": p["requests"], "seconds": p["seconds"],
-            "start": start or s[0]["ts"], "end": s[-1]["ts"], "doubts": doubts(judged, p, usual or {}) if judged else [], "why": [re.sub(r"\b1 requests\b", "1 request", w) for w in p["why"]], "techniques": with_links(p["techniques"]), "clues": agent_clues(s, links),
+            "start": start or s[0]["ts"], "end": s[-1]["ts"], "doubts": doubts(judged, p, usual or {}) if judged else [], "why": [re.sub(r"\b1 requests\b", "1 request", w) for w in p["why"]], "techniques": with_links(p["techniques"]), "clues": agent_clues(s, links), "bait": any("bait_login" in e["signals"] for e in s),
             "check": first, "urgent": any(c["urgent"] for c in first) and p["level"] >= 2, "next": NEXT.get(p["likely"], []), "story": story(s),
             "compare": compare(s), "lanes": lanes(s), "tools": sorted(Counter(e["ua"][:160] or "(no name given)" for e in s).items(), key=lambda x: -x[1])[:5],
             "sample": [{"ts": e["ts"], "method": e["method"], "path": (e["path"] + ("?" + e["query"] if e["query"] else ""))[:200], "status": e["status"], "kind": kind_of(e)}

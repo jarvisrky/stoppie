@@ -19,7 +19,7 @@ import secrets
 import sys
 import threading
 import time
-from collections import Counter
+from collections import Counter, deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -37,8 +37,9 @@ STATUSES, VERDICTS = ("new", "looking", "closed"), ("", "attack", "approved", "h
 
 
 class Desk:
-    def __init__(self, logs, traps=(), decisions=None, state=None, overrides=None, site=None, evidence_dir=None, rep=None):
+    def __init__(self, logs, traps=(), decisions=None, state=None, overrides=None, site=None, evidence_dir=None, rep=None, trap_log=None):
         self.rep = rep
+        self.trap_log, self.trap_hits = {"path": Path(trap_log), "at": 0, "inode": None, "part": b""} if trap_log else None, {}
         self.site, self.evidence_dir = site or Site(), evidence_dir
         self.usual, self.sizes, self.groups, self.recheck, self.normal_was = {}, {}, {}, 0.0, ()
         self.logs = [{"path": Path(p), "at": None, "inode": None, "part": b"", "label": Path(p).stem if len(logs) > 1 else ""} for p in logs]
@@ -73,6 +74,12 @@ class Desk:
                             fresh.append((f["label"], e))
                         else:
                             self.unread += 1
+            if fresh and self.trap_log:
+                self.read_traps()
+                for _, e in fresh:
+                    self.match_trap(e)
+                old = max(e["ts"] for _, e in fresh) - 300
+                self.trap_hits = {k: q for k, q in self.trap_hits.items() if q and q[-1]["ts"] > old}
             for page, to in story.link_map(e for _, e in fresh).items():
                 if len(self.links) < 5000:
                     self.links.setdefault(page, set()).update(list(to)[:200])
@@ -88,7 +95,7 @@ class Desk:
                 plain = "asset" not in e["signals"] and not e["path"].startswith("/.within.website/")
                 if plain and len(v["trail"]) < 6:
                     v["trail"].append(e["path"])
-                if plain and e["status"] == 200 and e["size"]:
+                if plain and e["status"] == 200 and e["size"] and not e.get("fake"):
                     pages = self.sizes.setdefault(e["size"] // 64, set())
                     if len(pages) < 50:
                         pages.add(e["path"])
@@ -103,6 +110,39 @@ class Desk:
                 self.tidy()
                 if time.time() - self.recheck > 60:  # what is usual here changes slowly
                     self.learn_usual()
+
+    def read_traps(self):
+        """What the fake areas answered. They write their line before replying, so it is always here before Caddy's."""
+        f = self.trap_log
+        try:
+            st = os.stat(f["path"])
+            if f["inode"] != st.st_ino or f["at"] > st.st_size:
+                f.update(inode=st.st_ino, at=max(0, st.st_size - FIRST_READ), part=b"")
+            with open(f["path"], "rb") as h:
+                h.seek(f["at"])
+                data = h.read()
+                f["at"] = h.tell()
+        except OSError:
+            return
+        *lines, f["part"] = (f["part"] + data).split(b"\n")
+        for line in lines:
+            try:
+                t = json.loads(line)
+                self.trap_hits.setdefault((t["src"], t["path"]), deque(maxlen=5000)).append(t)
+            except (ValueError, KeyError, TypeError):
+                continue
+
+    def match_trap(self, e):
+        """Pair one request in Caddy's log with the fake area that answered it."""
+        q = self.trap_hits.get((e["src"], e["path"]))
+        while q and q[0]["ts"] < e["ts"] - 60:
+            q.popleft()
+        if q and q[0]["ts"] <= e["ts"] + 2:
+            t = q.popleft()
+            e["fake"] = str(t.get("trap", ""))
+            e["signals"] = e["signals"] + [x for x in t.get("signals", []) if x not in e["signals"]]
+            if t.get("planted_for"):
+                e["planted_for"], e["planted_in"] = str(t["planted_for"]), str(t.get("planted_in", ""))
 
     def tidy(self):
         newest = max((v["events"][-1]["ts"] for v in self.visits.values()), default=0)
@@ -120,7 +160,7 @@ class Desk:
             if any("asset" in e["signals"] for e in s) and "accept-language" in {h.lower() for h in s[-1]["header_names"]} \
                     and len({e["path"] for e in s if e["status"] >= 400}) < 5 \
                     and not any(story.kind_of(e) == "attack" and not e["path"].startswith("/.within.website/") for e in s):
-                for p in {e["path"] for e in s if e["status"] < 400}:
+                for p in {e["path"] for e in s if e["status"] < 400 and not e.get("fake")}:
                     by.setdefault(p, set()).add((v["label"], s[0]["src"]))
         self.usual, self.recheck = {p: len(x) for p, x in by.items()}, time.time()
         for i in [i for i, c in self.cache.items() if isinstance(c, dict) and c["level"] >= 2]:
@@ -171,6 +211,8 @@ class Desk:
                 evs = marked(v, acts)
                 judged = [e for e in evs if not self.site.normal(e)]
                 c = story.case(evs, self.links, v["label"], acts, v["start"], judged, self.usual, self.same_page)
+                if c["bait"] and c["level"] < 3:  # using a password we planted is never background noise
+                    c["level"] = 3
                 # A visit can calm down after the guard flags it. Never let it drop off the list for that.
                 top = max(acts, key=lambda a: a["level"], default=None)
                 if top and top["level"] > c["level"] and len(judged) == len(evs):
@@ -208,8 +250,8 @@ class Desk:
             for i in list(self.visits):
                 c = self.full(i, over)
                 rows.append({k: c[k] for k in ("id", "source", "label", "likely", "level", "requests", "seconds", "start", "end", "urgent", "status", "verdict", "rule")}
-                            | {"why": c["why"][:1], "mitre": mitre(c["techniques"]), "clues": len(c["clues"]), "doubt": bool(c["doubts"]), "linked": len({x["source"] for x in c["linked"]} - {c["source"]}), "strip": strip(c["lanes"])})
-            rows.sort(key=lambda r: (not r["urgent"], -r["level"], -r["end"]))
+                            | {"why": c["why"][:1], "mitre": mitre(c["techniques"]), "clues": len(c["clues"]), "doubt": bool(c["doubts"]), "bait": c["bait"], "linked": len({x["source"] for x in c["linked"]} - {c["source"]}), "strip": strip(c["lanes"])})
+            rows.sort(key=lambda r: (not r["urgent"], not r["bait"], -r["level"], -r["end"]))
             alike = Counter((r["likely"], r["start"] // 3600) for r in rows if r["level"] >= 2)
             for r in rows:
                 r["alike"] = alike[(r["likely"], r["start"] // 3600)] - 1 if r["level"] >= 2 else 0
@@ -354,6 +396,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--log", nargs="+", type=Path, required=True, help="Caddy JSON access log; several files are shown separately")
     p.add_argument("--trap", action="append", default=[], metavar="/PATH")
+    p.add_argument("--trap-log", type=Path, help="log of the fake areas, if you run traps/traps.py")
     p.add_argument("--decisions", type=Path, default=Path("decisions.jsonl"))
     p.add_argument("--overrides", type=Path, default=Path("overrides.json"))
     p.add_argument("--state", type=Path, default=Path("triage.json"), help="where your notes are kept")
@@ -365,14 +408,14 @@ def main():
     p.add_argument("--title", default="")
     a = p.parse_args()
     if a.export:
-        d = Desk(a.log, a.trap, a.decisions, site=Site(a.site))
+        d = Desk(a.log, a.trap, a.decisions, site=Site(a.site), trap_log=a.trap_log)
         q = d.queue()
         a.export.write_bytes(page({"live": False, "title": a.title, "queue": q, "cases": {r["id"]: d.full(r["id"]) for r in q["rows"]}}, "snapshot"))
         print(f"wrote {a.export}: {q['total']} visits")
         return
     srv = ThreadingHTTPServer(("127.0.0.1", a.port), Web)
     srv.daemon_threads, srv.token = True, secrets.token_urlsafe(24)
-    srv.desk = Desk(a.log, a.trap, a.decisions, a.state, a.overrides, Site(a.site), a.evidence, reputation.Reputation(key_file=a.abuseipdb_key))
+    srv.desk = Desk(a.log, a.trap, a.decisions, a.state, a.overrides, Site(a.site), a.evidence, reputation.Reputation(key_file=a.abuseipdb_key), a.trap_log)
     print(f"triage desk on http://127.0.0.1:{a.port}", flush=True)
     try:
         srv.serve_forever()
