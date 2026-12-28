@@ -88,7 +88,9 @@ The typical first response came after 0.4 seconds and 8 or 9 requests.
 - **A real site gave more false alarms than the lab.** On a live personal site, 170 of 4,097 visits
   over 53 days were flagged, and at least 36 of those (21%) were false alarms. 35 came from visitors
   using a chatbot at `/api/chat`, an address attackers also look for. The lab had no chatbot. List
-  your own addresses in `site.json` before using `soft` or `full`.
+  your own addresses in `site.json` before using `soft` or `full`. With that done, the same log gave
+  35 fewer flags. All 35 visits had used the chatbot, and none had asked for a secret file. The list
+  was written after reading this log, so expect less from it on new traffic.
 - **AI agents are not in these rates.** One hand-run session by Claude was labeled correctly. It was
   recorded before the freeze and by the tool's author, so it proves little.
 - Practice rounds came first and are not counted. The first `full` run was thrown away and repeated,

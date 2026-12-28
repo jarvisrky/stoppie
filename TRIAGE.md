@@ -55,6 +55,9 @@ The desk says so when it has a reason, and gives the reason:
 - Most requests go to one address that ordinary visitors also load, like a page refreshing itself.
 - The visitor loaded the site as a real browser does, and nothing was refused.
 
+A visit that asked for a secret file or a trap page gets none of the first or last notes, even if
+every answer was 200. Challenge pages answer 200 to everything.
+
 These are notes. They never hide a visit or change the guard's response.
 
 **Treat as normal here** settles it for good. It adds the address to `site.json`, which the guard
