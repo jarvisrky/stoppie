@@ -9,5 +9,6 @@ triage.json
 triage*.html
 site.json
 evidence/
+reputation/
 access.log
 /captures/
