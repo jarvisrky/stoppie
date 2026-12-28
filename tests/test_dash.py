@@ -111,6 +111,19 @@ class LikeHome(unittest.TestCase):
         d = dash.Desk([self.LOG], site=Site(p))
         return d, {r["source"]: d.full(r["id"]) for r in d.queue()["rows"]}
 
+    def test_a_real_probe_is_never_called_a_false_alarm(self):
+        """A challenge page answers 200 to everything, so a browser-like probe can look well behaved."""
+        t, asset = time.time(), "/assets/a.css"
+        people = [line(t + n * 9 + k, p, ip=f"198.51.100.{n + 1}", Accept_Language="en") for n in range(5) for k, p in enumerate(["/", asset, "/api/chat"])]
+        probe = [line(t + 60 + k, p, Accept_Language="en") for k, p in enumerate(["/", asset, "/api/chat", "/.env", "/.git/config"])]
+        log = Path(tempfile.mkdtemp()) / "a.log"
+        log.write_text("".join(people + probe))
+        d = dash.Desk([log])
+        rows = {r["source"]: r for r in d.queue()["rows"]}
+        self.assertGreaterEqual(rows["203.0.113.9"]["level"], 2)
+        self.assertFalse(rows["203.0.113.9"]["doubt"])
+        self.assertTrue(rows["198.51.100.1"]["doubt"])
+
     def test_chat_visitors_are_marked_as_doubtful(self):
         c = self.desk()[1]
         for n in range(1, 6):
