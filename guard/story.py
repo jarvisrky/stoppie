@@ -239,7 +239,11 @@ def doubts(s, p, usual) -> list[dict]:
     out = []
     if p["level"] < 2:
         return out
-    seen = atlas_map.observe(s)
+    # Asking for a secret file, a trap page or an unusual AI address is a real reason, whatever else the visit did.
+    # Status is no comfort here: a challenge page answers 200 to everything.
+    snooped = any("trap" in e["signals"] or atlas_map.SECRET_FILE.search(e["path"]) or atlas_map.AGENT_FILE.search(e["path"])
+                  or (atlas_map.AI_SERVICE.search(e["path"]) and usual.get(e["path"], 0) < 3) for e in s)
+    seen = {} if snooped else atlas_map.observe(s)
     probes = {k: {e["path"] for e in seen[k]} for k in ("ai_service_probe", "agent_config_probe") if k in seen}
     for path in sorted(set().union(*probes.values())):
         if usual.get(path, 0) >= 3:
@@ -252,7 +256,7 @@ def doubts(s, p, usual) -> list[dict]:
         if n >= len(s) * 0.4 and usual.get(top, 0) >= 3:
             out.append({"path": top, "text": f"Most requests are to {top}, which ordinary visitors also load. It may be a page refreshing itself."})
     real = any("asset" in e["signals"] for e in s) and "accept-language" in {h.lower() for e in s for h in e.get("header_names", [])}
-    if real and not hostile and not any(e["status"] >= 400 for e in s):
+    if real and not hostile and not snooped and not any(e["status"] >= 400 for e in s):
         out.append({"path": "", "text": "It loaded the site the way a real browser does, and nothing it asked for was refused."})
     return out
 
