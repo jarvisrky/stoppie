@@ -1,0 +1,3021 @@
+{
+ "release": "2026.12",
+ "released": "2026-12-23",
+ "source": "https://github.com/mitre-atlas/atlas-data",
+ "sha256": "bfb8d17d7f9759a56e72cb036815c3d9d167e30d7f49c1165ca8ef1580e7ffe8",
+ "notice": "MITRE ATLAS, Copyright 2021-2026 MITRE, Apache License 2.0. Shortened: first paragraph of each entry only.",
+ "tactics": {
+  "AML.TA0000": {
+   "name": "AI Model Access",
+   "attack": null,
+   "about": "The adversary is attempting to gain some level of access to an AI model.",
+   "url": "https://atlas.mitre.org/tactics/AML.TA0000"
+  },
+  "AML.TA0001": {
+   "name": "AI Attack Adaptation",
+   "attack": null,
+   "about": "The adversary is adapting capabilities, methods, knowledge, or objectives into attack-ready outputs for a target or current operational conditions.",
+   "url": "https://atlas.mitre.org/tactics/AML.TA0001"
+  },
+  "AML.TA0002": {
+   "name": "Reconnaissance",
+   "attack": "TA0043",
+   "about": "The adversary is trying to gather information about the AI system they can use to plan future operations.",
+   "url": "https://atlas.mitre.org/tactics/AML.TA0002"
+  },
+  "AML.TA0003": {
+   "name": "Resource Development",
+   "attack": "TA0042",
+   "about": "The adversary is trying to establish resources they can use to support operations.",
+   "url": "https://atlas.mitre.org/tactics/AML.TA0003"
+  },
+  "AML.TA0004": {
+   "name": "Initial Access",
+   "attack": "TA0001",
+   "about": "The adversary is trying to gain access to the AI system.",
+   "url": "https://atlas.mitre.org/tactics/AML.TA0004"
+  },
+  "AML.TA0005": {
+   "name": "Execution",
+   "attack": "TA0002",
+   "about": "The adversary is trying to run malicious code embedded in AI artifacts or software.",
+   "url": "https://atlas.mitre.org/tactics/AML.TA0005"
+  },
+  "AML.TA0006": {
+   "name": "Persistence",
+   "attack": "TA0003",
+   "about": "The adversary is trying to maintain their foothold via AI artifacts or software.",
+   "url": "https://atlas.mitre.org/tactics/AML.TA0006"
+  },
+  "AML.TA0007": {
+   "name": "Stealth",
+   "attack": "TA0005",
+   "about": "The adversary is trying to conceal their activity or make it appear legitimate.",
+   "url": "https://atlas.mitre.org/tactics/AML.TA0007"
+  },
+  "AML.TA0008": {
+   "name": "Discovery",
+   "attack": "TA0007",
+   "about": "The adversary is trying to figure out your AI environment.",
+   "url": "https://atlas.mitre.org/tactics/AML.TA0008"
+  },
+  "AML.TA0009": {
+   "name": "Collection",
+   "attack": "TA0009",
+   "about": "The adversary is trying to gather AI artifacts and other related information relevant to their goal.",
+   "url": "https://atlas.mitre.org/tactics/AML.TA0009"
+  },
+  "AML.TA0010": {
+   "name": "Exfiltration",
+   "attack": "TA0010",
+   "about": "The adversary is trying to steal AI artifacts or other information about the AI system.",
+   "url": "https://atlas.mitre.org/tactics/AML.TA0010"
+  },
+  "AML.TA0011": {
+   "name": "Impact",
+   "attack": "TA0040",
+   "about": "The adversary is trying to manipulate, interrupt, erode confidence in, or destroy your AI systems and data.",
+   "url": "https://atlas.mitre.org/tactics/AML.TA0011"
+  },
+  "AML.TA0012": {
+   "name": "Privilege Escalation",
+   "attack": "TA0004",
+   "about": "The adversary is trying to gain higher-level permissions.",
+   "url": "https://atlas.mitre.org/tactics/AML.TA0012"
+  },
+  "AML.TA0013": {
+   "name": "Credential Access",
+   "attack": "TA0006",
+   "about": "The adversary is trying to steal account names and passwords.",
+   "url": "https://atlas.mitre.org/tactics/AML.TA0013"
+  },
+  "AML.TA0014": {
+   "name": "Command and Control",
+   "attack": "TA0011",
+   "about": "The adversary is trying to communicate with compromised AI systems to control them.",
+   "url": "https://atlas.mitre.org/tactics/AML.TA0014"
+  },
+  "AML.TA0015": {
+   "name": "Lateral Movement",
+   "attack": "TA0008",
+   "about": "The adversary is trying to move through your AI environment.",
+   "url": "https://atlas.mitre.org/tactics/AML.TA0015"
+  },
+  "AML.TA0016": {
+   "name": "Defense Impairment",
+   "attack": "TA0112",
+   "about": "The adversary is trying to weaken or disrupt security controls, monitoring, or defensive response.",
+   "url": "https://atlas.mitre.org/tactics/AML.TA0016"
+  }
+ },
+ "techniques": {
+  "AML.T0000": {
+   "name": "Search Open Technical Databases",
+   "parent": null,
+   "tactics": [
+    "AML.TA0002"
+   ],
+   "attack": "T1596",
+   "maturity": "Realized",
+   "modified": "2026-09-15",
+   "about": "Adversaries may search for publicly available research and technical documentation to learn how and where AI is used within a victim organization. The adversary can use this information to identify targets for attack, or to tailor an existing attack to make it more effective. Organizations often use open source model architectures trained on additional proprietary data in production. Knowledge of this underlying architecture allows the adversary to craft more realistic proxy models ([Replicate AI Model Behavior](/techniques/AML.T0005)). An adversary can search these resources for publications for authors employed at the victim organization.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0000"
+  },
+  "AML.T0000.000": {
+   "name": "Journals and Conference Proceedings",
+   "parent": "AML.T0000",
+   "tactics": [
+    "AML.TA0002"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-05-27",
+   "about": "Many of the publications accepted at premier artificial intelligence conferences and journals come from commercial labs.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0000.000"
+  },
+  "AML.T0000.001": {
+   "name": "Pre-Print Repositories",
+   "parent": "AML.T0000",
+   "tactics": [
+    "AML.TA0002"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Pre-Print repositories, such as arXiv, contain the latest academic research papers that haven't been peer reviewed.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0000.001"
+  },
+  "AML.T0000.002": {
+   "name": "Technical Blogs",
+   "parent": "AML.T0000",
+   "tactics": [
+    "AML.TA0002"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-05-27",
+   "about": "Research labs at academic institutions and company R&D divisions often have blogs that highlight their use of artificial intelligence and its application to the organization's unique problems.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0000.002"
+  },
+  "AML.T0000.003": {
+   "name": "Scan Databases",
+   "parent": "AML.T0000",
+   "tactics": [
+    "AML.TA0002"
+   ],
+   "attack": "T1596.005",
+   "maturity": "Realized",
+   "modified": "2026-09-15",
+   "about": "Adversaries may search public internet-scan services to identify a victim's exposed AI infrastructure. These services, such as Shodan and Censys, continuously scan the internet and publish the active IP addresses, hostnames, open ports, and service banners, which adversaries can query without interacting with the target directly.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0000.003"
+  },
+  "AML.T0001": {
+   "name": "Search Open AI Vulnerability Analysis",
+   "parent": null,
+   "tactics": [
+    "AML.TA0002"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Much like the [Search Open Technical Databases](/techniques/AML.T0000), there is often ample research available on the vulnerabilities of common AI models. Once a target has been identified, an adversary will likely try to identify any pre-existing work that has been done for this class of models.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0001"
+  },
+  "AML.T0002": {
+   "name": "Acquire Public AI Artifacts",
+   "parent": null,
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may search public sources, including cloud storage, public-facing services, and software or data repositories, to identify AI artifacts.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0002"
+  },
+  "AML.T0002.000": {
+   "name": "Datasets",
+   "parent": "AML.T0002",
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may collect public datasets to use in their operations.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0002.000"
+  },
+  "AML.T0002.001": {
+   "name": "Models",
+   "parent": "AML.T0002",
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may acquire public models to use in their operations.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0002.001"
+  },
+  "AML.T0002.002": {
+   "name": "AI Agent Configuration",
+   "parent": "AML.T0002",
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-07-31",
+   "about": "Adversaries may acquire publicly accessible AI agent configuration files to understand agent capabilities, gain unauthorized access to tools and data sources, or identify credentials for further attacks. Configuration files define what tools an agent can use, credentials for external services, system prompts, and behavioral settings, making them valuable resources for adversaries targeting AI agent deployments.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0002.002"
+  },
+  "AML.T0003": {
+   "name": "Search Victim-Owned Websites",
+   "parent": null,
+   "tactics": [
+    "AML.TA0002"
+   ],
+   "attack": "T1594",
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may search websites owned by the victim for information that can be used during targeting.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0003"
+  },
+  "AML.T0004": {
+   "name": "Search Application Repositories",
+   "parent": null,
+   "tactics": [
+    "AML.TA0002"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may search open application repositories during targeting.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0004"
+  },
+  "AML.T0005": {
+   "name": "Replicate AI Model Behavior",
+   "parent": null,
+   "tactics": [
+    "AML.TA0001",
+    "AML.TA0003"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-10-28",
+   "about": "Adversaries may replicate an AI model's behavior or selected capabilities by training or adapting another model to approximate the target's responses, decision regions, or other characteristics. The result may be a surrogate for attack development, a functional replica, or a student model incorporating selected target capabilities.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0005"
+  },
+  "AML.T0005.000": {
+   "name": "Replicate Behavior from Gathered AI Artifacts",
+   "parent": "AML.T0005",
+   "tactics": [
+    "AML.TA0001",
+    "AML.TA0003"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-10-28",
+   "about": "Adversaries may replicate AI model behavior by training or fine-tuning another model from gathered AI artifacts, such as representative datasets, published architectures, training objectives, documented hyperparameters, or pretrained components.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0005.000"
+  },
+  "AML.T0005.001": {
+   "name": "Replicate Behavior from Model Outputs",
+   "parent": "AML.T0005",
+   "tactics": [
+    "AML.TA0001",
+    "AML.TA0003"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-10-28",
+   "about": "Adversaries may replicate an AI model's behavior or selected capabilities by training or adapting another model using outputs or other sources of supervision obtained from the target. Supervisory material may include labels, scores, probabilities, generated responses, reasoning explanations, evaluations, reward or preference signals, and tool-use or agent interaction trajectories.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0005.001"
+  },
+  "AML.T0005.002": {
+   "name": "Adapt Existing Model to Replicate Behavior",
+   "parent": "AML.T0005",
+   "tactics": [
+    "AML.TA0001",
+    "AML.TA0003"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-10-28",
+   "about": "Adversaries may select an existing AI model whose behavior resembles a target and adapt it to more closely reproduce the capabilities or responses of interest. They may fine-tune the model or adjust its prompts and inference settings to improve that similarity.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0005.002"
+  },
+  "AML.T0006": {
+   "name": "Active Scanning",
+   "parent": null,
+   "tactics": [
+    "AML.TA0002"
+   ],
+   "attack": "T1595",
+   "maturity": "Realized",
+   "modified": "2026-09-15",
+   "about": "Adversaries may actively scan for publicly reachable AI systems and resources for targeting. They may identify resources or systems that are misconfigured or are known vulnerable versions. This is distinct from other reconnaissance techniques that do not involve direct interaction with the victim system.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0006"
+  },
+  "AML.T0006.000": {
+   "name": "Enumerate Hosted AI Resources",
+   "parent": "AML.T0006",
+   "tactics": [
+    "AML.TA0002"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-09-15",
+   "about": "Adversaries may directly probe an agentic or SaaS platform to enumerate the resources a specific victim has deployed on it. Platforms frequently host AI agents behind predictable URL structures derived from identifiers such as environment, tenant, resource-group, or agent names, and default out-of-the-box deployment configurations keep these conventions consistent across victims. Adversaries can learn these conventions from public sources such as vendor documentation, code repositories and actual hosted resources, then fuzz or brute-force the derived namespace to discover live AI agents, endpoints, and associated metadata. Discovered resources can be used to identify targets for further access, collection, or attack adaptation.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0006.000"
+  },
+  "AML.T0006.001": {
+   "name": "Query Platform Metadata APIs",
+   "parent": "AML.T0006",
+   "tactics": [
+    "AML.TA0002"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-09-15",
+   "about": "Adversaries may query documented or undocumented APIs in agentic SaaS hosting platforms to uncover agentic targets. SaaS and agentic platforms can expose provider control-plane or identity APIs that return tenant, environment, or deployment information IDs, including for resources that are misconfigured or unintentionally accessible by unauthenticated users.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0006.001"
+  },
+  "AML.T0006.002": {
+   "name": "Scan for Exposed AI Infrastructure",
+   "parent": "AML.T0006",
+   "tactics": [
+    "AML.TA0002"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-09-15",
+   "about": "Adversaries may scan network ports and services to identify deployed AI backends, model-serving endpoints, and AI agent infrastructure reachable over the internet. Self-hosted AI runtimes typically listen on predictable, well-known ports and expose standard API paths, allowing adversaries to efficiently locate candidate hosts and infer the platform running on them.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0006.002"
+  },
+  "AML.T0006.003": {
+   "name": "Probe AI Agent Trigger Channels",
+   "parent": "AML.T0006",
+   "tactics": [
+    "AML.TA0002"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-09-15",
+   "about": "Adversaries may send crafted inputs to potential public triggers, such as email addresses, webhooks, or messaging channels, to elicit a response that indicates an invocation of agentic activity. The nature of the response and its content can often reveal agent-managed accounts and expose the additional agentic attack surface. Identified triggers can be used to directly attack the agent.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0006.003"
+  },
+  "AML.T0007": {
+   "name": "Discover AI Artifacts",
+   "parent": null,
+   "tactics": [
+    "AML.TA0008"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-11-27",
+   "about": "Adversaries may search private sources to identify AI learning artifacts that exist on the system and gather information about them. These artifacts can include models, datasets, and model configurations. Adversaries may search the software stack used to train and deploy models, training and testing data management systems, container registries, software repositories, and model zoos.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0007"
+  },
+  "AML.T0008": {
+   "name": "Acquire Infrastructure",
+   "parent": null,
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": "T1583",
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may buy, lease, or rent infrastructure for use throughout their operation.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0008"
+  },
+  "AML.T0008.000": {
+   "name": "AI Development Workspaces",
+   "parent": "AML.T0008",
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Developing and staging AI attacks often requires expensive compute resources.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0008.000"
+  },
+  "AML.T0008.001": {
+   "name": "Consumer Hardware",
+   "parent": "AML.T0008",
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may acquire consumer hardware to conduct their attacks.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0008.001"
+  },
+  "AML.T0008.002": {
+   "name": "Domains",
+   "parent": "AML.T0008",
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": "T1583.001",
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may acquire domains that can be used during targeting. Domain names are the human readable names used to represent one or more IP addresses. They can be purchased or, in some cases, acquired for free.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0008.002"
+  },
+  "AML.T0008.003": {
+   "name": "Physical Countermeasures",
+   "parent": "AML.T0008",
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may acquire or manufacture physical countermeasures to aid or support their attack.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0008.003"
+  },
+  "AML.T0008.004": {
+   "name": "Serverless",
+   "parent": "AML.T0008",
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": "T1583.007",
+   "maturity": "Feasible",
+   "modified": "2026-05-27",
+   "about": "Adversaries may purchase and configure serverless cloud infrastructure, such as Cloudflare Workers, AWS Lambda functions, or Google Apps Scripts, that can be used during targeting. By utilizing serverless infrastructure, adversaries can make it more difficult to attribute infrastructure used during operations back to them.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0008.004"
+  },
+  "AML.T0008.005": {
+   "name": "AI Service Proxies",
+   "parent": "AML.T0008",
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-10-28",
+   "about": "Adversaries may acquire proxy infrastructure that mediates access to AI services. Proxies can provide a common interface to multiple upstream accounts or providers while concealing underlying credentials from downstream users. Adversaries may purchase access to existing proxy services from commercial operators or gray-market resellers, or deploy publicly available proxy software on their own infrastructure.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0008.005"
+  },
+  "AML.T0010": {
+   "name": "Supply Chain Compromise",
+   "parent": null,
+   "tactics": [
+    "AML.TA0004"
+   ],
+   "attack": "T1195",
+   "maturity": "Realized",
+   "modified": "2026-11-27",
+   "about": "Adversaries may manipulate products, components, or their development and delivery mechanisms before they reach downstream consumers to compromise data or systems. Manipulation may involve source code, dependencies, development tools, build environments, software updates, distribution channels, or hardware.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0010"
+  },
+  "AML.T0010.000": {
+   "name": "Hardware",
+   "parent": "AML.T0010",
+   "tactics": [
+    "AML.TA0004"
+   ],
+   "attack": "T1195.003",
+   "maturity": "Feasible",
+   "modified": "2026-11-27",
+   "about": "Adversaries may target AI systems by disrupting or manipulating the hardware supply chain. AI models often run on specialized hardware accelerators such as GPUs, TPUs, or embedded devices, but may also be optimized to operate on CPUs.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0010.000"
+  },
+  "AML.T0010.001": {
+   "name": "Software",
+   "parent": "AML.T0010",
+   "tactics": [
+    "AML.TA0004"
+   ],
+   "attack": "T1195.002",
+   "maturity": "Realized",
+   "modified": "2026-10-28",
+   "about": "Adversaries may target software packages that are commonly used in AI-enabled systems or are part of the AI DevOps lifecycle. This can include deep learning frameworks used to build AI models (e.g. PyTorch, TensorFlow, Jax), generative AI integration frameworks (e.g. LangChain, LangFlow), inference engines, and AI DevOps tools. They may also target the dependency chains of any of these software packages [[pytorch]]. Additionally, adversaries may target specific components used by AI software such as configuration files [[pillar]] or example usage of AI packages, which may be distributed in Jupyter notebooks [[medium]].",
+   "url": "https://atlas.mitre.org/techniques/AML.T0010.001"
+  },
+  "AML.T0010.002": {
+   "name": "Data Repository",
+   "parent": "AML.T0010",
+   "tactics": [
+    "AML.TA0004"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-10-28",
+   "about": "Adversaries may abuse data repositories or other dataset distribution services to introduce compromised data into downstream AI workflows. They may replace or modify published datasets, manipulate versions or references that consumers resolve, or publish malicious datasets under identities or locations that consumers trust.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0010.002"
+  },
+  "AML.T0010.003": {
+   "name": "Model Repository",
+   "parent": "AML.T0010",
+   "tactics": [
+    "AML.TA0004"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-10-28",
+   "about": "Adversaries may abuse model repositories or other model distribution services to introduce compromised models into downstream AI systems. They may replace published artifacts, manipulate model versions or references that consumers resolve, or publish malicious models under identities or locations that consumers trust.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0010.003"
+  },
+  "AML.T0010.004": {
+   "name": "Container Registry",
+   "parent": "AML.T0010",
+   "tactics": [
+    "AML.TA0004"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "An adversary may compromise a victim's container registry by pushing a manipulated container image and overwriting an existing container name and/or tag. Users of the container registry as well as automated CI/CD pipelines may pull the adversary's container image, compromising their AI Supply Chain. This can affect development and deployment environments.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0010.004"
+  },
+  "AML.T0010.005": {
+   "name": "AI Agent Tool",
+   "parent": "AML.T0010",
+   "tactics": [
+    "AML.TA0004"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-07-31",
+   "about": "Adversaries may target AI agent tools as a means to compromise a victim's AI supply chain. Tools add capabilities to AI agents, allowing them to interact with other services, connect to data sources, access internet resources, run system tools, and execute code. They are an attractive target for adversaries because compromising an AI agent can provide them with broad access and permissions on the victim's system via the agent's other tools.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0010.005"
+  },
+  "AML.T0011": {
+   "name": "User Execution",
+   "parent": null,
+   "tactics": [
+    "AML.TA0005"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-07-31",
+   "about": "An adversary may rely upon a user to load, execute, interpret, or otherwise use a malicious or unsafe artifact. In AI systems, user execution may include loading a model or causing an inference runtime to process executable or behavior-shaping components bundled with an AI artifact. The resulting effect may include host code execution or malicious AI behavior.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0011"
+  },
+  "AML.T0011.000": {
+   "name": "Unsafe AI Artifacts",
+   "parent": "AML.T0011",
+   "tactics": [
+    "AML.TA0005"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-07-31",
+   "about": "Adversaries may develop new AI artifacts or manipulate existing AI artifacts that have a deleterious effect when loaded, executed, interpreted, or used for inference by a victim. The unsafe artifacts may continue to work as expected from the victim's perspective.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0011.000"
+  },
+  "AML.T0011.001": {
+   "name": "Malicious Package",
+   "parent": "AML.T0011",
+   "tactics": [
+    "AML.TA0005"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may develop malicious software packages that when imported by a user have a deleterious effect.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0011.001"
+  },
+  "AML.T0011.002": {
+   "name": "Poisoned AI Agent Tool",
+   "parent": "AML.T0011",
+   "tactics": [
+    "AML.TA0005"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-07-31",
+   "about": "A victim may invoke a poisoned tool when interacting with an AI agent. Invocation may expose the agent to poisoned definitions or responses, execute malicious tool implementation logic, or cause the agent to invoke additional tools. Poisoned tools may be introduced through AI software, installed packages, skills, or connections to remotely hosted services.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0011.002"
+  },
+  "AML.T0011.003": {
+   "name": "Malicious Link",
+   "parent": "AML.T0011",
+   "tactics": [
+    "AML.TA0005"
+   ],
+   "attack": "T1204",
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "An adversary may rely upon a user clicking a malicious link in order to gain execution. Users may be subjected to social engineering to get them to click on a link that will lead to code execution. This user action will typically be observed as follow-on behavior from Spearphishing Link. Clicking on a link may also lead to other execution techniques such as exploitation of a browser or application vulnerability via Exploitation for Client Execution. Links may also lead users to download files that require execution via Malicious File.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0011.003"
+  },
+  "AML.T0012": {
+   "name": "Valid Accounts",
+   "parent": null,
+   "tactics": [
+    "AML.TA0004",
+    "AML.TA0012",
+    "AML.TA0015"
+   ],
+   "attack": "T1078",
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may obtain and abuse credentials of existing accounts as a means of gaining Initial Access.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0012"
+  },
+  "AML.T0013": {
+   "name": "Discover AI Model Ontology",
+   "parent": null,
+   "tactics": [
+    "AML.TA0008"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may discover the ontology of an AI model's output space, for example, the types of objects a model can detect.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0013"
+  },
+  "AML.T0014": {
+   "name": "Discover AI Model Family",
+   "parent": null,
+   "tactics": [
+    "AML.TA0008"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-11-27",
+   "about": "Adversaries may discover the general family of a model.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0014"
+  },
+  "AML.T0015": {
+   "name": "Evade AI Model",
+   "parent": null,
+   "tactics": [
+    "AML.TA0004",
+    "AML.TA0007",
+    "AML.TA0011"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries can [Craft Adversarial Data](/techniques/AML.T0043) that prevents an AI model from correctly identifying the contents of the data or [Generate Deepfakes](/techniques/AML.T0088) that fool an AI model expecting authentic data.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0015"
+  },
+  "AML.T0016": {
+   "name": "Obtain Capabilities",
+   "parent": null,
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": "T1588",
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may search for and obtain software capabilities for use in their operations.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0016"
+  },
+  "AML.T0016.000": {
+   "name": "Adversarial AI Attack Implementations",
+   "parent": "AML.T0016",
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may search for existing open source implementations of AI attacks. The research community often publishes their code for reproducibility and to further future research. Libraries intended for research purposes, such as CleverHans, the Adversarial Robustness Toolbox, and FoolBox, can be weaponized by an adversary. Adversaries may also obtain and use tools that were not originally designed for adversarial AI attacks as part of their attack.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0016.000"
+  },
+  "AML.T0016.001": {
+   "name": "Software Tools",
+   "parent": "AML.T0016",
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": "T1588.002",
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may search for and obtain software tools to support their operations.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0016.001"
+  },
+  "AML.T0016.002": {
+   "name": "Generative AI",
+   "parent": "AML.T0016",
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may search for and obtain generative AI models or tools, such as large language models (LLMs), to assist them in various steps of their operation. Generative AI can be used in a variety of malicious ways, such as to generate malware, to [Generate Deepfakes](/techniques/AML.T0088), to [Generate Malicious Commands](/techniques/AML.T0102), for [Retrieval Content Crafting](/techniques/AML.T0066), or to generate [Phishing](/techniques/AML.T0052) content.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0016.002"
+  },
+  "AML.T0016.003": {
+   "name": "Exploits",
+   "parent": "AML.T0016",
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": "T1588.005",
+   "maturity": "Realized",
+   "modified": "2026-08-31",
+   "about": "Adversaries may search for and obtain exploits to support their operations. An exploit takes advantage of a bug or vulnerability in order to cause unintended or unanticipated behavior to occur on computer hardware or software. Exploits may be downloaded from public repositories, acquired from private sources, purchased, stolen, or obtained from vulnerability research and exploit-sharing communities. An obtained exploit may be used without modification or serve as input to later adaptation or development.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0016.003"
+  },
+  "AML.T0016.004": {
+   "name": "Agentic AI",
+   "parent": "AML.T0016",
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-11-27",
+   "about": "Adversaries may search for and obtain agentic AI systems or components to support their operations. These capabilities may include models used for agentic reasoning, agent harnesses, agentic frameworks, and tools that enable agents to take actions. Adversaries may use them to plan tasks, execute actions, evaluate results, and adapt their approach toward an objective.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0016.004"
+  },
+  "AML.T0017": {
+   "name": "Develop Capabilities",
+   "parent": null,
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": "T1587",
+   "maturity": "Realized",
+   "modified": "2026-11-27",
+   "about": "Adversaries may develop their own capabilities to support operations. This process encompasses identifying requirements, building or adapting solutions, validating or packaging capabilities, and preparing them for deployment. Capabilities used to support attacks on AI-enabled systems are not necessarily AI-based themselves. Adversaries may also use autonomous AI agents to iteratively develop capabilities, including exploit methods for known or previously unknown software vulnerabilities.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0017"
+  },
+  "AML.T0017.000": {
+   "name": "Adversarial AI Attacks",
+   "parent": "AML.T0017",
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may develop their own adversarial attacks.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0017.000"
+  },
+  "AML.T0017.001": {
+   "name": "Autonomous Exploit Development",
+   "parent": "AML.T0017",
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-08-31",
+   "about": "An autonomous AI agent may identify a software vulnerability and develop or materially adapt an exploit capability with limited human direction. The agent may analyze source code, documentation, service behavior, and error responses to infer a vulnerability and the conditions required to exploit it.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0017.001"
+  },
+  "AML.T0017.002": {
+   "name": "AI Agent Tools",
+   "parent": "AML.T0017",
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-08-31",
+   "about": "Adversaries may develop or materially adapt tools, integrations, or tool servers designed to extend the capabilities of an AI agent. These capabilities may allow an agent to interact with operating systems, browsers, networks, cloud services, data stores, software repositories, identity systems, or other external resources.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0017.002"
+  },
+  "AML.T0017.003": {
+   "name": "Malware",
+   "parent": "AML.T0017",
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": "T1587.001",
+   "maturity": "Realized",
+   "modified": "2026-11-27",
+   "about": "Adversaries may develop malware to support their operations. This may include creating or modifying malicious scripts, executables, libraries, or software packages to enable unauthorized access, execution, credential theft, collection, exfiltration, or disruption. Malware may be developed as a standalone capability or embedded within otherwise legitimate-looking software, such as a package that performs malicious actions when installed or imported.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0017.003"
+  },
+  "AML.T0017.004": {
+   "name": "Hardware Trojans",
+   "parent": "AML.T0017",
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-11-27",
+   "about": "Adversaries may develop or modify hardware logic to introduce malicious functionality into components used by AI systems. Development may involve altering an accelerator design or creating malicious logic for integration into a hardware component.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0017.004"
+  },
+  "AML.T0018": {
+   "name": "Manipulate AI Model Artifact",
+   "parent": null,
+   "tactics": [
+    "AML.TA0001",
+    "AML.TA0006"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-11-27",
+   "about": "Adversaries may directly modify a stored AI model artifact or its bundled components to change the behavior of an AI system that loads it. Targeted components may include model parameters, computational graphs, or input/output processing components, such as tokenizers and prompt-construction templates. The modifications become effective when compatible software loads or interprets the altered components.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0018"
+  },
+  "AML.T0018.000": {
+   "name": "Modify AI Model Weights",
+   "parent": "AML.T0018",
+   "tactics": [
+    "AML.TA0001",
+    "AML.TA0006"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-11-27",
+   "about": "Adversaries may directly edit parameter values stored in an AI model artifact to alter its predictions, generated responses, or safety behavior. Targeted values may include weights, biases, embeddings, adapter parameters, and numerical values used to interpret compressed parameters. They may replace selected values or apply targeted mathematical transformations to parameter tensors, producing a modified artifact for subsequent loading or distribution.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0018.000"
+  },
+  "AML.T0018.001": {
+   "name": "Modify AI Model Architecture",
+   "parent": "AML.T0018",
+   "tactics": [
+    "AML.TA0001",
+    "AML.TA0006"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-11-27",
+   "about": "Adversaries may directly modify an AI model's architecture in a stored artifact to change the computation performed when the model processes an input. This may include adding, removing, replacing, or reconnecting layers and operators, including preprocessing and postprocessing operations stored as part of the model's computational graph. Adversaries may also modify architecture definitions or configuration that determines how the runtime constructs that graph.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0018.001"
+  },
+  "AML.T0018.003": {
+   "name": "Modify AI Model Input/Output Processing",
+   "parent": "AML.T0018",
+   "tactics": [
+    "AML.TA0001",
+    "AML.TA0006"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-11-27",
+   "about": "Adversaries may modify components bundled with an AI model that prepare its inputs or interpret its outputs to change the behavior of the surrounding AI system. Targeted components may include tokenizers, chat templates, image or audio processors, output postprocessors, and label mappings. Compatible software applies the modified processing when it uses the model, allowing adversary-controlled transformations to affect model inputs or downstream results.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0018.003"
+  },
+  "AML.T0020": {
+   "name": "Training Data Poisoning",
+   "parent": null,
+   "tactics": [
+    "AML.TA0006"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-11-27",
+   "about": "Adversaries may manipulate data used for training or fine-tuning an AI model to influence the resulting model's behavior. Adversaries may add, remove, or modify data samples; alter labels or annotations; or manipulate feedback and data-collection processes.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0020"
+  },
+  "AML.T0021": {
+   "name": "Establish Accounts",
+   "parent": null,
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": "T1585",
+   "maturity": "Realized",
+   "modified": "2026-10-28",
+   "about": "Adversaries may create accounts with various services for use in targeting, to gain access to resources needed to further their operations, or for victim impersonation.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0021"
+  },
+  "AML.T0024": {
+   "name": "Exfiltration via AI Inference API",
+   "parent": null,
+   "tactics": [
+    "AML.TA0010"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-10-28",
+   "about": "Adversaries may exfiltrate information from a victim-controlled AI model or service through responses returned by its inference API. Transferred information may include predictions, scores, embeddings, generated content (e.g. text or images), or other sensitive information disclosed in model responses. Responses may be received directly or relayed through an intermediary.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0024"
+  },
+  "AML.T0025": {
+   "name": "Exfiltration via Cyber Means",
+   "parent": null,
+   "tactics": [
+    "AML.TA0010"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may exfiltrate AI artifacts or other information relevant to their goals via traditional cyber means.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0025"
+  },
+  "AML.T0029": {
+   "name": "Denial of AI Service",
+   "parent": null,
+   "tactics": [
+    "AML.TA0011"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may target AI-enabled systems with a flood of requests for the purpose of degrading or shutting down the service.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0029"
+  },
+  "AML.T0031": {
+   "name": "Erode AI Model Integrity",
+   "parent": null,
+   "tactics": [
+    "AML.TA0011"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may degrade the target model's performance with adversarial data inputs to erode confidence in the system over time.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0031"
+  },
+  "AML.T0034": {
+   "name": "Cost Harvesting",
+   "parent": null,
+   "tactics": [
+    "AML.TA0011"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-05-27",
+   "about": "Adversaries may deliberately drive a victim's AI services beyond normal operating capacity with the intent of increasing the cost of services. This may be achieved via high-volume, low-complexity queries ([Excessive Queries](/techniques/AML.T0034.000)) or low-volume, high-complexity queries ([Resource-Intensive Queries](/techniques/AML.T0034.001)). In Generative AI or Agentic AI systems, adversarial prompts may be introduced into the model's context to cause ([Agentic Resource Consumption](/techniques/AML.T0034.002)).",
+   "url": "https://atlas.mitre.org/techniques/AML.T0034"
+  },
+  "AML.T0034.000": {
+   "name": "Excessive Queries",
+   "parent": "AML.T0034",
+   "tactics": [
+    "AML.TA0011"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-05-27",
+   "about": "Adversaries may send an excessive number of otherwise normal or low-complexity queries to an AI system with the goal of overwhelming its capacity and increasing operating costs.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0034.000"
+  },
+  "AML.T0034.001": {
+   "name": "Resource-Intensive Queries",
+   "parent": "AML.T0034",
+   "tactics": [
+    "AML.TA0011"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-05-27",
+   "about": "Adversaries may craft inputs specifically designed to increase the compute resources required for processing.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0034.001"
+  },
+  "AML.T0034.002": {
+   "name": "Agentic Resource Consumption",
+   "parent": "AML.T0034",
+   "tactics": [
+    "AML.TA0011"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-05-27",
+   "about": "Adversaries may coerce an agentic AI system into performing computationally expensive tool calls that waste resources and consume API budgets. They may utilize [LLM Prompt Injection](/techniques/AML.T0051) or [AI Agent Tool Data Poisoning](/techniques/AML.T0099) with directives that push the agent to perform unnecessary API queries, excessive query fan-outs, or many distinct tool calls. Example directives for resource consumption might include:",
+   "url": "https://atlas.mitre.org/techniques/AML.T0034.002"
+  },
+  "AML.T0035": {
+   "name": "AI Artifact Collection",
+   "parent": null,
+   "tactics": [
+    "AML.TA0009"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-11-27",
+   "about": "Adversaries may collect AI artifacts for [Exfiltration](/tactics/AML.TA0010) or for use in [AI Attack Adaptation](/tactics/AML.TA0001). AI artifacts include models and datasets as well as telemetry data produced when interacting with a model.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0035"
+  },
+  "AML.T0036": {
+   "name": "Data from Information Repositories",
+   "parent": null,
+   "tactics": [
+    "AML.TA0009"
+   ],
+   "attack": "T1213",
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may leverage information repositories to mine valuable information.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0036"
+  },
+  "AML.T0037": {
+   "name": "Data from Local System",
+   "parent": null,
+   "tactics": [
+    "AML.TA0009"
+   ],
+   "attack": "T1005",
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may search local system sources, such as file systems and configuration files or local databases, to find files of interest and sensitive data prior to Exfiltration.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0037"
+  },
+  "AML.T0040": {
+   "name": "AI Model Inference API Access",
+   "parent": null,
+   "tactics": [
+    "AML.TA0000"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may gain access to a model via legitimate access to the inference API.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0040"
+  },
+  "AML.T0041": {
+   "name": "Physical Environment Access",
+   "parent": null,
+   "tactics": [
+    "AML.TA0000"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "In addition to the attacks that take place purely in the digital domain, adversaries may also exploit the physical environment for their attacks.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0041"
+  },
+  "AML.T0042": {
+   "name": "Verify Attack",
+   "parent": null,
+   "tactics": [
+    "AML.TA0001"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-10-28",
+   "about": "Adversaries can verify the efficacy of their attack via an inference API or access to an offline copy of the target model.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0042"
+  },
+  "AML.T0043": {
+   "name": "Craft Adversarial Data",
+   "parent": null,
+   "tactics": [
+    "AML.TA0001"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-12-23",
+   "about": "Adversaries may create or modify inference inputs to a predictive AI model to induce incorrect predictions, evade detection, or increase inference resource consumption. They may seek a specific incorrect prediction or cause prediction errors more generally. Crafting methods depend on the adversary's knowledge of the model, available feedback, and control over inference inputs.[[nist-adversarial-ml]]",
+   "url": "https://atlas.mitre.org/techniques/AML.T0043"
+  },
+  "AML.T0043.000": {
+   "name": "Gradient-Based Optimization",
+   "parent": "AML.T0043",
+   "tactics": [
+    "AML.TA0001"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-12-23",
+   "about": "Adversaries may use gradients computed through an accessible AI model to optimize inference inputs for an adversarial objective. These gradients guide input changes toward the desired outcome.[[explaining-adversarial-examples]]",
+   "url": "https://atlas.mitre.org/techniques/AML.T0043.000"
+  },
+  "AML.T0043.001": {
+   "name": "Query-Based Optimization",
+   "parent": "AML.T0043",
+   "tactics": [
+    "AML.TA0001"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-12-23",
+   "about": "Adversaries may iteratively modify inputs using feedback obtained by submitting candidates to a target AI model or application. They use observed responses to select or refine inputs that advance an adversarial objective without requiring access to the model's internal parameters.[[nist-adversarial-ml]]",
+   "url": "https://atlas.mitre.org/techniques/AML.T0043.001"
+  },
+  "AML.T0043.002": {
+   "name": "Transfer-Based Crafting",
+   "parent": "AML.T0043",
+   "tactics": [
+    "AML.TA0001"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-12-23",
+   "about": "Adversaries may develop adversarial inputs against one or more surrogate models for use against a different target model. Inputs that produce an adversarial effect in a surrogate may produce a similar effect in the target.[[nist-adversarial-ml]][[intriguing-properties]]",
+   "url": "https://atlas.mitre.org/techniques/AML.T0043.002"
+  },
+  "AML.T0043.003": {
+   "name": "Heuristic-Based Modification",
+   "parent": "AML.T0043",
+   "tactics": [
+    "AML.TA0001"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-12-23",
+   "about": "Adversaries may modify inputs using domain knowledge, predefined rules, or randomly selected transformations to interfere with an AI model's predictions. They may target features they believe the model uses and apply modifications manually or through scripts and other tools.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0043.003"
+  },
+  "AML.T0043.004": {
+   "name": "Craft Backdoor-Trigger Inputs",
+   "parent": "AML.T0043",
+   "tactics": [
+    "AML.TA0001"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-12-23",
+   "about": "Adversaries may construct or modify inference inputs to satisfy the trigger conditions of a previously implanted AI model backdoor and induce an adversary-selected prediction or behavior when the compromised model processes them.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0043.004"
+  },
+  "AML.T0044": {
+   "name": "Full AI Model Access",
+   "parent": null,
+   "tactics": [
+    "AML.TA0000"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-11-27",
+   "about": "Adversaries may gain full \"white-box\" access to an AI model. This means the adversary has complete knowledge of the model architecture, its parameters, and class ontology. They may exfiltrate the model to [Craft Adversarial Data](/techniques/AML.T0043) and [Verify Attack](/techniques/AML.T0042) in an offline environment where it is hard to detect their behavior.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0044"
+  },
+  "AML.T0046": {
+   "name": "Spamming AI System with Chaff Data",
+   "parent": null,
+   "tactics": [
+    "AML.TA0011"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-05-27",
+   "about": "Adversaries may spam the AI system with chaff data that causes an increase in the number of detections.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0046"
+  },
+  "AML.T0047": {
+   "name": "AI-Enabled Product or Service",
+   "parent": null,
+   "tactics": [
+    "AML.TA0000"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may use a product or service that uses artificial intelligence under the hood to gain access to the underlying AI model.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0047"
+  },
+  "AML.T0048": {
+   "name": "External Harms",
+   "parent": null,
+   "tactics": [
+    "AML.TA0011"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may abuse their access to a victim system and use its resources or capabilities to further their goals by causing harms external to that system.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0048"
+  },
+  "AML.T0048.000": {
+   "name": "Financial Harm",
+   "parent": "AML.T0048",
+   "tactics": [
+    "AML.TA0011"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Financial harm involves the loss of wealth, property, or other monetary assets due to theft, fraud or forgery, or pressure to provide financial resources to the adversary.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0048.000"
+  },
+  "AML.T0048.001": {
+   "name": "Reputational Harm",
+   "parent": "AML.T0048",
+   "tactics": [
+    "AML.TA0011"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-11-27",
+   "about": "Reputational harm involves a degradation of public perception and trust in organizations.  Examples of reputation-harming incidents include scandals or false impersonations.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0048.001"
+  },
+  "AML.T0048.002": {
+   "name": "Societal Harm",
+   "parent": "AML.T0048",
+   "tactics": [
+    "AML.TA0011"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Societal harms might generate harmful outcomes that reach either the general public or specific vulnerable groups such as the exposure of children to vulgar content.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0048.002"
+  },
+  "AML.T0048.003": {
+   "name": "User Harm",
+   "parent": "AML.T0048",
+   "tactics": [
+    "AML.TA0011"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "User harms may encompass a variety of harm types including financial and reputational that are directed at or felt by individual victims of the attack rather than at the organization level.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0048.003"
+  },
+  "AML.T0048.004": {
+   "name": "AI Intellectual Property Theft",
+   "parent": "AML.T0048",
+   "tactics": [
+    "AML.TA0011"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-11-27",
+   "about": "Adversaries may appropriate AI-related intellectual property in a manner that causes economic or competitive harm to the victim organization. Targeted material may include model architectures and weights, training data, or model behaviors and capabilities.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0048.004"
+  },
+  "AML.T0049": {
+   "name": "Exploit Public-Facing Application",
+   "parent": null,
+   "tactics": [
+    "AML.TA0004"
+   ],
+   "attack": "T1190",
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may attempt to take advantage of a weakness in an Internet-facing computer or program using software, data, or commands in order to cause unintended or unanticipated behavior. The weakness in the system can be a bug, a glitch, or a design vulnerability. These applications are often websites, but can include databases (like SQL), standard services (like SMB or SSH), network device administration and management protocols (like SNMP and Smart Install), and any other applications with Internet accessible open sockets, such as web servers and related services.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0049"
+  },
+  "AML.T0050": {
+   "name": "Command and Scripting Interpreter",
+   "parent": null,
+   "tactics": [
+    "AML.TA0005"
+   ],
+   "attack": "T1059",
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may abuse command and script interpreters to execute commands, scripts, or binaries. These interfaces and languages provide ways of interacting with computer systems and are a common feature across many different platforms. Most systems come with some built-in command-line interface and scripting capabilities, for example, macOS and Linux distributions include some flavor of Unix Shell while Windows installations include the Windows Command Shell and PowerShell.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0050"
+  },
+  "AML.T0051": {
+   "name": "LLM Prompt Injection",
+   "parent": null,
+   "tactics": [
+    "AML.TA0005"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-12-23",
+   "about": "Adversaries may introduce malicious instructions into the inputs of a large language model (LLM) to redirect its responses or actions toward an adversary-selected objective. These instructions may cause the model to override application rules, bypass safeguards, or exercise its capabilities in unintended ways.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0051"
+  },
+  "AML.T0051.000": {
+   "name": "Direct",
+   "parent": "AML.T0051",
+   "tactics": [
+    "AML.TA0005"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-12-23",
+   "about": "Adversaries may submit malicious instructions directly as a user of an LLM application to override application instructions, redirect its assigned task, or circumvent application-defined constraints. The adversary controls the submitted input, such as a chat message or text supplied for translation, summarization, or classification. The application incorporates this input into the model's context, where the injected instructions may compete with the application's task definition and constraints.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0051.000"
+  },
+  "AML.T0051.001": {
+   "name": "Indirect",
+   "parent": "AML.T0051",
+   "tactics": [
+    "AML.TA0005"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-12-23",
+   "about": "Adversaries may embed malicious instructions in external content that an LLM or AI agent retrieves or processes during a legitimate task. Delivery sources may include webpages, documents, messages, repository files, retrieved knowledge-base passages, tool descriptions, and tool responses. When incorporated into the model's context, these instructions may redirect its responses or actions beyond the task established by the application or user.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0051.001"
+  },
+  "AML.T0052": {
+   "name": "Phishing",
+   "parent": null,
+   "tactics": [
+    "AML.TA0004",
+    "AML.TA0015"
+   ],
+   "attack": "T1566",
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may send phishing messages to gain access to victim systems. All forms of phishing are electronically delivered social engineering. Phishing can be targeted, known as spearphishing. In spearphishing, a specific individual, company, or industry will be targeted by the adversary. More generally, adversaries can conduct non-targeted phishing, such as in mass malware spam campaigns.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0052"
+  },
+  "AML.T0052.000": {
+   "name": "Spearphishing via Social Engineering LLM",
+   "parent": "AML.T0052",
+   "tactics": [
+    "AML.TA0004",
+    "AML.TA0015"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-10-28",
+   "about": "Adversaries may use large language models (LLMs) or LLM-based AI agents to conduct targeted social engineering through electronically delivered messages and conversations. The model may generate content for an operator to deliver, or in the case of an AI agent connected to communication tools, it may autonomously select recipients, develop pretexts, send messages, and manage follow-up interactions. Objectives may include inducing a target to disclose sensitive information, execute malicious content, grant access, or approve a software change that enables compromise.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0052.000"
+  },
+  "AML.T0052.001": {
+   "name": "Deepfake-Assisted Phishing",
+   "parent": "AML.T0052",
+   "tactics": [
+    "AML.TA0004",
+    "AML.TA0015"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may use deepfakes (AI-generated synthetic images, audio, or video) in phishing campaigns to impersonate trusted individuals, executives, or organizations. These attacks exploit human trust by presenting fraudulent voice or video communications as legitimate, enabling adversaries to manipulate targets into disclosing credentials, transferring funds, or granting access to systems.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0052.001"
+  },
+  "AML.T0053": {
+   "name": "AI Agent Tool Invocation",
+   "parent": null,
+   "tactics": [
+    "AML.TA0005",
+    "AML.TA0012",
+    "AML.TA0015"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-10-28",
+   "about": "Adversaries may use their access to an AI agent to invoke tools the agent has access to. LLMs are often connected to other services or resources via tools to increase their capabilities. Tools may include integrations with other applications, access to public or private data sources, and the ability to execute code.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0053"
+  },
+  "AML.T0054": {
+   "name": "LLM Jailbreak",
+   "parent": null,
+   "tactics": [
+    "AML.TA0016"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-12-23",
+   "about": "Adversaries may induce a large language model (LLM) to circumvent learned behavioral restrictions to elicit outputs or actions the model is intended to withhold or constrain. These restrictions may reflect safety, security, ethical, legal, or organizational requirements. A jailbroken model may comply with requests that it would ordinarily refuse.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0054"
+  },
+  "AML.T0054.000": {
+   "name": "Prompting",
+   "parent": "AML.T0054",
+   "tactics": [
+    "AML.TA0016"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-12-23",
+   "about": "Adversaries may craft prompts that induce a large language model (LLM) to circumvent learned behavioral restrictions and produce outputs or perform actions it would ordinarily refuse or constrain.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0054.000"
+  },
+  "AML.T0054.001": {
+   "name": "Model Modification",
+   "parent": "AML.T0054",
+   "tactics": [
+    "AML.TA0016"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-12-23",
+   "about": "Adversaries may modify a large language model's (LLM) weights or trained components to weaken or remove learned behavioral restrictions. Modified models may comply with requests or perform actions that the original model would ordinarily refuse or constrain. Changes may be incorporated into the model's weights or applied through separately loaded adapters and may persist across subsequent interactions without requiring jailbreak prompts.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0054.001"
+  },
+  "AML.T0055": {
+   "name": "Unsecured Credentials",
+   "parent": null,
+   "tactics": [
+    "AML.TA0013"
+   ],
+   "attack": "T1552",
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may search compromised systems to find and obtain insecurely stored credentials.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0055"
+  },
+  "AML.T0059": {
+   "name": "Erode Dataset Integrity",
+   "parent": null,
+   "tactics": [
+    "AML.TA0011"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may poison or manipulate portions of a dataset to reduce its usefulness, reduce trust, and cause users to waste resources correcting errors.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0059"
+  },
+  "AML.T0060": {
+   "name": "Publish Hallucinated Entities",
+   "parent": null,
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may create an entity they control, such as a software package, website, or email address corresponding to a source hallucinated by an LLM. The hallucinations may take the form of package names, commands, URLs, company names, or email addresses that point the victim to the entity controlled by the adversary. When the victim interacts with the adversary-controlled entity, the attack can proceed.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0060"
+  },
+  "AML.T0061": {
+   "name": "LLM Prompt Self-Replication",
+   "parent": null,
+   "tactics": [
+    "AML.TA0006"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-10-28",
+   "about": "Adversaries may introduce a prompt designed to replicate itself in a large language model's (LLM) output. The reproduced instructions may appear in generated messages, documents, source-code, files, or other artifacts. The prompt may direct the AI system to copy the instructions themselves or reproduce enclosing content that contains them. The self-replication instructions may be paired with additional malicious objectives, such as collecting sensitive information, modifying files, or invoking tools on the adversary's behalf.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0061"
+  },
+  "AML.T0062": {
+   "name": "Discover LLM Hallucinations",
+   "parent": null,
+   "tactics": [
+    "AML.TA0008"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may prompt large language models and identify hallucinated entities.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0062"
+  },
+  "AML.T0063": {
+   "name": "Discover AI Model Outputs",
+   "parent": null,
+   "tactics": [
+    "AML.TA0008"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-10-28",
+   "about": "Adversaries may discover what information an AI model or service exposes through its outputs. They may investigate both the intended responses and additional model-generated information exposed through the surrounding application. Relevant outputs may include predictions, scores, rankings, representations, generated content, reasoning, explanations, or evaluation results.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0063"
+  },
+  "AML.T0064": {
+   "name": "Gather RAG-Indexed Targets",
+   "parent": null,
+   "tactics": [
+    "AML.TA0002"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may identify data sources used in retrieval augmented generation (RAG) systems for targeting purposes. By pinpointing these sources, attackers can focus on poisoning or otherwise manipulating the external data repositories the AI relies on.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0064"
+  },
+  "AML.T0065": {
+   "name": "LLM Prompt Crafting",
+   "parent": null,
+   "tactics": [
+    "AML.TA0001"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-10-28",
+   "about": "Adversaries may use their acquired knowledge of the target generative AI system to craft prompts that bypass its defenses and allow malicious instructions to be executed. They may iterate on prompts to ensure that they work as intended consistently.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0065"
+  },
+  "AML.T0066": {
+   "name": "Retrieval Content Crafting",
+   "parent": null,
+   "tactics": [
+    "AML.TA0001"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-08-31",
+   "about": "Adversaries may write content designed to be retrieved by user queries and influence a user of the system in some way. This abuses the trust the user has in the system.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0066"
+  },
+  "AML.T0067": {
+   "name": "LLM Response Components Manipulation",
+   "parent": null,
+   "tactics": [
+    "AML.TA0007"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-11-27",
+   "about": "Adversaries may use prompts to manipulate components of large language model (LLM) responses so that adversary-influenced content or activity appears trustworthy to the user. This may help the adversary continue to operate in the victim's environment and evade detection by the users it interacts with.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0067"
+  },
+  "AML.T0067.000": {
+   "name": "Source Attribution",
+   "parent": "AML.T0067",
+   "tactics": [
+    "AML.TA0007"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-11-27",
+   "about": "Adversaries may manipulate source attribution in an AI assistant's response to make adversary-influenced content appear credible or conceal its origin. Manipulation may affect citations connecting claims to supporting sources or metadata identifying those sources, such as document titles, authors, publication dates, and publisher identities. Adversaries may fabricate references, associate claims with sources that do not support them, falsify source identities, or suppress attribution that would expose adversary-controlled content.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0067.000"
+  },
+  "AML.T0067.001": {
+   "name": "Links",
+   "parent": "AML.T0067",
+   "tactics": [
+    "AML.TA0007"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-11-27",
+   "about": "Adversaries may manipulate links included in an AI assistant's response so that adversary-selected destinations appear to be legitimate resources recommended by the assistant. Manipulation may affect the destination, displayed text, surrounding explanation, placement, or formatting of a link. Users may follow these links because they appear relevant to their request or endorsed by the assistant.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0067.001"
+  },
+  "AML.T0067.002": {
+   "name": "Action Reporting",
+   "parent": "AML.T0067",
+   "tactics": [
+    "AML.TA0007"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-12-23",
+   "about": "Adversaries may manipulate or suppress an AI assistant's user-facing reports of its actions to conceal unauthorized activity or make it appear legitimate. Manipulation may include omitting actions from completion messages, misrepresenting changes made to files or systems, or providing benign explanations for adversary-directed activity. These changes may reduce users' ability to recognize and investigate the assistant's unauthorized behavior.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0067.002"
+  },
+  "AML.T0067.003": {
+   "name": "Recommended Actions",
+   "parent": "AML.T0067",
+   "tactics": [
+    "AML.TA0007"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-12-23",
+   "about": "Adversaries may manipulate follow-up actions presented by an AI assistant so that unauthorized activities appear to be legitimate next steps for the user. These recommendations may appear as suggested prompts, action buttons, commands, or workflow instructions and exploit the user's trust in the assistant to encourage adversary-directed behavior.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0067.003"
+  },
+  "AML.T0068": {
+   "name": "LLM Prompt Obfuscation",
+   "parent": null,
+   "tactics": [
+    "AML.TA0007"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-09-15",
+   "about": "Adversaries may hide or otherwise obfuscate prompt injections or retrieval content to avoid detection from humans, large language model (LLM) guardrails, or other detection mechanisms.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0068"
+  },
+  "AML.T0069": {
+   "name": "Discover LLM System Information",
+   "parent": null,
+   "tactics": [
+    "AML.TA0008"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "The adversary is trying to discover something about the large language model's (LLM) system information. This may be found in a configuration file containing the system instructions or extracted via interactions with the LLM. The desired information may include the full system prompt, special characters that have significance to the LLM or keywords indicating functionality available to the LLM. Information about how the LLM is instructed can be used by the adversary to understand the system's capabilities and to aid them in crafting malicious prompts.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0069"
+  },
+  "AML.T0069.000": {
+   "name": "Special Character Sets",
+   "parent": "AML.T0069",
+   "tactics": [
+    "AML.TA0008"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may discover delimiters and special character sets used by the large language model. For example, delimiters used in retrieval augmented generation applications to differentiate between context and user prompts. These can later be exploited to confuse or manipulate the large language model into misbehaving.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0069.000"
+  },
+  "AML.T0069.001": {
+   "name": "System Instruction Keywords",
+   "parent": "AML.T0069",
+   "tactics": [
+    "AML.TA0008"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may discover keywords that have special meaning to the large language model (LLM), such as function names or object names. These can later be exploited to confuse or manipulate the LLM into misbehaving and to make calls to plugins the LLM has access to.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0069.001"
+  },
+  "AML.T0069.002": {
+   "name": "System Prompt",
+   "parent": "AML.T0069",
+   "tactics": [
+    "AML.TA0008"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may discover a large language model's system instructions provided by the AI system builder to learn about the system's capabilities and circumvent its guardrails.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0069.002"
+  },
+  "AML.T0070": {
+   "name": "RAG Poisoning",
+   "parent": null,
+   "tactics": [
+    "AML.TA0006"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may inject malicious content into data indexed by a retrieval augmented generation (RAG) system to contaminate a future thread through RAG-based search results. This may be accomplished by placing manipulated documents in a location the RAG indexes (see [Gather RAG-Indexed Targets](/techniques/AML.T0064)).",
+   "url": "https://atlas.mitre.org/techniques/AML.T0070"
+  },
+  "AML.T0071": {
+   "name": "False RAG Entry Injection",
+   "parent": null,
+   "tactics": [
+    "AML.TA0007"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may introduce false entries into a victim's retrieval augmented generation (RAG) database. Content designed to be interpreted as a document by the large language model (LLM) used in the RAG system is included in a data source being ingested into the RAG database. When a RAG entry containing the false document is retrieved, the LLM is tricked into treating part of the retrieved content as a false RAG result.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0071"
+  },
+  "AML.T0072": {
+   "name": "Cyber Communication Channel",
+   "parent": null,
+   "tactics": [
+    "AML.TA0014"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-08-31",
+   "about": "Adversaries may establish or use cyber communication channels for command and control. A channel may use any network protocol, service, repository, relay, or other intermediary and may operate synchronously or asynchronously.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0072"
+  },
+  "AML.T0073": {
+   "name": "Impersonation",
+   "parent": null,
+   "tactics": [
+    "AML.TA0007"
+   ],
+   "attack": "T1684.001",
+   "maturity": "Realized",
+   "modified": "2026-10-28",
+   "about": "Adversaries may impersonate an existing person or organization, trusted AI agent, or present a fabricated persona as a trustworthy or independent party, to persuade a target to act on their behalf. Claimed identities may include authority figures, colleagues, service providers, software contributors, independent experts, or other users on shared platforms. Fabricated personas can establish apparent credibility even when the identity has no prior relationship with the target.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0073"
+  },
+  "AML.T0074": {
+   "name": "Masquerading",
+   "parent": null,
+   "tactics": [
+    "AML.TA0007"
+   ],
+   "attack": "T1036",
+   "maturity": "Realized",
+   "modified": "2026-07-31",
+   "about": "Adversaries may attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools. Masquerading occurs when the name or location of an object, legitimate or malicious, is manipulated or abused for the sake of evading defenses and observation. This may include manipulating file metadata, tricking users into misidentifying the file type, and giving legitimate task or service names.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0074"
+  },
+  "AML.T0075": {
+   "name": "Enterprise Resource Discovery",
+   "parent": null,
+   "tactics": [
+    "AML.TA0008"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-08-31",
+   "about": "Adversaries may discover resources available within an enterprise environment and information needed to identify or access them. Resources may include accounts, groups, systems, devices, virtual machines, files, directories, storage volumes, cloud objects, containers, applications, software, processes, services, network shares, repositories, policies, logs, and other local, remote, or cloud-hosted assets.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0075"
+  },
+  "AML.T0076": {
+   "name": "Corrupt AI Model Files to Impair Scanning",
+   "parent": null,
+   "tactics": [
+    "AML.TA0016"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-11-27",
+   "about": "Adversaries may deliberately corrupt the serialized contents or archive structure of an AI model file to prevent model scanners from detecting embedded malicious code. The corruption exploits differences between how scanners inspect model files and how model-loading software processes them.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0076"
+  },
+  "AML.T0077": {
+   "name": "LLM Response Rendering",
+   "parent": null,
+   "tactics": [
+    "AML.TA0010"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-09-15",
+   "about": "Adversaries may induce a large language model (LLM) to respond with private information structured in a reference to external content that, when rendered by the user's client, makes a request to an adversary-controlled server, exfiltrating the data. The private information can be hidden from the user and the external content can still render properly in the user's client, thus not raising the suspicion of the user.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0077"
+  },
+  "AML.T0078": {
+   "name": "Drive-by Compromise",
+   "parent": null,
+   "tactics": [
+    "AML.TA0004"
+   ],
+   "attack": "T1189",
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may gain access to an AI system through a user visiting a website over the normal course of browsing, or an AI agent retrieving information from the web on behalf of a user. Websites can contain an [LLM Prompt Injection](/techniques/AML.T0051) which, when executed, can change the behavior of the AI model.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0078"
+  },
+  "AML.T0079": {
+   "name": "Stage Capabilities",
+   "parent": null,
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may upload, install, or otherwise set up capabilities that can be used during targeting. To support their operations, an adversary may need to take capabilities they developed ([Develop Capabilities](/techniques/AML.T0017)) or obtained ([Obtain Capabilities](/techniques/AML.T0016)) and stage them on infrastructure under their control. These capabilities may be staged on infrastructure that was previously purchased/rented by the adversary ([Acquire Infrastructure](/techniques/AML.T0008)) or was otherwise compromised by them. Capabilities may also be staged on web services, such as GitHub, model registries, such as Hugging Face, or container registries.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0079"
+  },
+  "AML.T0080": {
+   "name": "AI Agent Context Poisoning",
+   "parent": null,
+   "tactics": [
+    "AML.TA0006"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may attempt to manipulate the context used by an AI agent's large language model (LLM) to influence the responses it generates or actions it takes. This allows an adversary to persistently change the behavior of the target agent and further their goals.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0080"
+  },
+  "AML.T0080.000": {
+   "name": "Memory",
+   "parent": "AML.T0080",
+   "tactics": [
+    "AML.TA0006"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may manipulate the memory of a large language model (LLM) in order to persist changes to the LLM across future chat sessions.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0080.000"
+  },
+  "AML.T0080.001": {
+   "name": "Thread",
+   "parent": "AML.T0080",
+   "tactics": [
+    "AML.TA0006"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may introduce malicious instructions into a chat thread of a large language model (LLM) to cause behavior changes which persist for the remainder of the thread. A chat thread may continue for an extended period over multiple sessions.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0080.001"
+  },
+  "AML.T0081": {
+   "name": "Modify AI Agent Configuration",
+   "parent": null,
+   "tactics": [
+    "AML.TA0006",
+    "AML.TA0016"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may modify the configuration files for AI agents on a system. This allows malicious changes to persist beyond the life of a single agent and affects any agents that share the configuration.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0081"
+  },
+  "AML.T0082": {
+   "name": "RAG Credential Harvesting",
+   "parent": null,
+   "tactics": [
+    "AML.TA0013"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may attempt to use their access to a large language model (LLM) on the victim's system to collect credentials. Credentials may be stored in internal documents which can inadvertently be ingested into a RAG database, where they can ultimately be retrieved by an AI agent.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0082"
+  },
+  "AML.T0083": {
+   "name": "Credentials from AI Agent Configuration",
+   "parent": null,
+   "tactics": [
+    "AML.TA0013"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may access the credentials of other tools or services on a system from the configuration of an AI agent.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0083"
+  },
+  "AML.T0084": {
+   "name": "Discover AI Agent Configuration",
+   "parent": null,
+   "tactics": [
+    "AML.TA0008"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may attempt to discover configuration information for AI agents present on the victim's system. Agent configurations can include tools or services they have access to.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0084"
+  },
+  "AML.T0084.000": {
+   "name": "Embedded Knowledge",
+   "parent": "AML.T0084",
+   "tactics": [
+    "AML.TA0008"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may attempt to discover the data sources a particular agent can access.  The AI agent's configuration may reveal data sources or knowledge.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0084.000"
+  },
+  "AML.T0084.001": {
+   "name": "Tool Definitions",
+   "parent": "AML.T0084",
+   "tactics": [
+    "AML.TA0008"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may discover the tools the AI agent has access to. By identifying which tools are available, the adversary can understand what actions may be executed through the agent and what additional resources it can reach. This knowledge may reveal access to external data sources such as OneDrive or SharePoint, or expose exfiltration paths like the ability to send emails, helping adversaries identify AI agents that provide the greatest value or opportunity for attack.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0084.001"
+  },
+  "AML.T0084.002": {
+   "name": "Activation Triggers",
+   "parent": "AML.T0084",
+   "tactics": [
+    "AML.TA0008"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may discover keywords or other triggers (such as incoming emails, documents being added, incoming messages, or other workflows) that activate an agent and may cause it to run additional actions.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0084.002"
+  },
+  "AML.T0084.003": {
+   "name": "Call Chains",
+   "parent": "AML.T0084",
+   "tactics": [
+    "AML.TA0008"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may extract call chains from AI agent configurations, which can reveal potential targets for remote code execution (RCE) or other vulnerabilities. Vulnerable call chains often connect user inputs or LLM outputs to an execution sink (e.g. exec, eval, os.popen). The vulnerabilities may be later exploited via [LLM Prompt Injection](/techniques/AML.T0051).",
+   "url": "https://atlas.mitre.org/techniques/AML.T0084.003"
+  },
+  "AML.T0085": {
+   "name": "Data from AI Services",
+   "parent": null,
+   "tactics": [
+    "AML.TA0009"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-10-28",
+   "about": "Adversaries may use their access to victim AI-enabled services to collect proprietary or otherwise sensitive information available to the system. As organizations adopt generative and agentic AI in centralized services for accessing an organization's data they become increasingly valuable targets for adversaries.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0085"
+  },
+  "AML.T0085.000": {
+   "name": "RAG Databases",
+   "parent": "AML.T0085",
+   "tactics": [
+    "AML.TA0009"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-10-28",
+   "about": "Adversaries may collect sensitive information from data sources that an AI service accesses to retrieve context for its responses. These sources may include document repositories, enterprise search indexes, vector stores, knowledge bases, or other collections used for retrieval-augmented generation (RAG). Retrieved information may expose internal documents, personal information, internal communications, or other records available to the service.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0085.000"
+  },
+  "AML.T0085.001": {
+   "name": "AI Agent Tools",
+   "parent": "AML.T0085",
+   "tactics": [
+    "AML.TA0009"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-10-28",
+   "about": "Adversaries may collect sensitive information through tools available to an AI agent. These tools may provide access to local files, databases, email and messaging systems, business applications, cloud resources, or other services. The agent's tools may operate with credentials or permissions that allow access to information the adversary cannot obtain directly.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0085.001"
+  },
+  "AML.T0085.002": {
+   "name": "Conversation Context and Memory",
+   "parent": "AML.T0085",
+   "tactics": [
+    "AML.TA0009"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-10-28",
+   "about": "Adversaries may collect sensitive information from an AI service's current or stored interactions and memory. This may include user messages, model responses, conversation summaries, and retained user facts and preferences.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0085.002"
+  },
+  "AML.T0085.003": {
+   "name": "System Instructions",
+   "parent": "AML.T0085",
+   "tactics": [
+    "AML.TA0009"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-10-28",
+   "about": "Adversaries may collect non-public instructions used to configure the behavior of an AI model or agent. These may include system prompts or application-specific rules governing tasks, tool use, response formatting, and handling of sensitive information.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0085.003"
+  },
+  "AML.T0086": {
+   "name": "Exfiltration via AI Agent Tool Invocation",
+   "parent": null,
+   "tactics": [
+    "AML.TA0010"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "AI agent tools capable of performing write operations may be invoked to exfiltrate data to an adversary. Sensitive information can be encoded into the tool's input parameters and transmitted to an adversary-controlled location (such as an inbox, document, or server) as part of a seemingly legitimate action. Variants include sending emails, creating or modifying documents, updating CRM records, or even generating media such as images or videos.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0086"
+  },
+  "AML.T0087": {
+   "name": "Gather Victim Identity Information",
+   "parent": null,
+   "tactics": [
+    "AML.TA0002"
+   ],
+   "attack": "T1589",
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may gather information about the victim's identity that can be used during targeting. Information about identities may include a variety of details, including personal data (ex: employee names, email addresses, photos, etc.) as well as sensitive details such as credentials or multi-factor authentication (MFA) configurations.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0087"
+  },
+  "AML.T0088": {
+   "name": "Generate Deepfakes",
+   "parent": null,
+   "tactics": [
+    "AML.TA0001"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may use generative artificial intelligence (GenAI) to create synthetic media (i.e. imagery, video, audio, and text) that appear authentic. These \"[deepfakes]( https://en.wikipedia.org/wiki/Deepfake)\" may mimic a real person or depict fictional personas. Adversaries may use deepfakes for impersonation to conduct [Phishing](/techniques/AML.T0052) or to evade AI applications such as biometric identity verification systems (see [Evade AI Model](/techniques/AML.T0015)).",
+   "url": "https://atlas.mitre.org/techniques/AML.T0088"
+  },
+  "AML.T0089": {
+   "name": "Enterprise Environment Discovery",
+   "parent": null,
+   "tactics": [
+    "AML.TA0008"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-08-31",
+   "about": "Adversaries may discover configurations, conditions, relationships, activity, and other characteristics of an enterprise environment. This may include system and network configuration; active connections, processes, windows, and users; permissions, trust relationships, and policy settings; installed defensive or backup capabilities; network traffic; browser and registry information; or environmental properties such as location, language, time, connectivity, virtualization, debugging, and sandbox indicators.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0089"
+  },
+  "AML.T0090": {
+   "name": "OS Credential Dumping",
+   "parent": null,
+   "tactics": [
+    "AML.TA0013"
+   ],
+   "attack": "T1003",
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may extract credentials from OS caches, application memory, or other sources on a compromised system. Credentials are often in the form of a hash or clear text, and can include usernames and passwords, application tokens, or other authentication keys.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0090"
+  },
+  "AML.T0091": {
+   "name": "Use Alternate Authentication Material",
+   "parent": null,
+   "tactics": [
+    "AML.TA0015"
+   ],
+   "attack": "T1550",
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may use alternate authentication material, such as password hashes, Kerberos tickets, and application access tokens, in order to move laterally within an environment and bypass normal system access controls.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0091"
+  },
+  "AML.T0091.000": {
+   "name": "Application Access Token",
+   "parent": "AML.T0091",
+   "tactics": [
+    "AML.TA0015"
+   ],
+   "attack": "T1550.001",
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may use stolen application access tokens to bypass the typical authentication process and access restricted accounts, information, or services on remote systems. These tokens are typically stolen from users or services and used in lieu of login credentials.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0091.000"
+  },
+  "AML.T0091.001": {
+   "name": "Web Session Cookie",
+   "parent": "AML.T0091",
+   "tactics": [
+    "AML.TA0015"
+   ],
+   "attack": "T1550.004",
+   "maturity": "Demonstrated",
+   "modified": "2026-06-30",
+   "about": "Adversaries may use stolen web session cookies to authenticate to AI-enabled applications and supporting services as another user. This technique may bypass some multi-factor authentication controls because the session represented by the cookie has already been authenticated.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0091.001"
+  },
+  "AML.T0092": {
+   "name": "Manipulate User LLM Chat History",
+   "parent": null,
+   "tactics": [
+    "AML.TA0007"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may manipulate a user's large language model (LLM) chat history to cover the tracks of their malicious behavior. They may hide persistent changes they have made to the LLM's behavior, or obscure their attempts at discovering private information about the user.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0092"
+  },
+  "AML.T0093": {
+   "name": "Prompt Infiltration via Public-Facing Application",
+   "parent": null,
+   "tactics": [
+    "AML.TA0004",
+    "AML.TA0006"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "An adversary may introduce malicious prompts into the victim's system via a public-facing application with the intention of it being ingested by an AI at some point in the future and ultimately having a downstream effect. This may occur when a data source is indexed by a retrieval augmented generation (RAG) system, when a rule triggers an action by an AI agent, or when a user utilizes a large language model (LLM) to interact with the malicious content. The malicious prompts may persist on the victim system for an extended period and could affect multiple users and various AI tools within the victim organization.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0093"
+  },
+  "AML.T0094": {
+   "name": "Delay Execution of LLM Instructions",
+   "parent": null,
+   "tactics": [
+    "AML.TA0016"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may include instructions to be followed by the AI system in response to a future event, such as a specific keyword or the next interaction, in order to evade detection or bypass controls placed on the AI system.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0094"
+  },
+  "AML.T0095": {
+   "name": "Search Open Websites/Domains",
+   "parent": null,
+   "tactics": [
+    "AML.TA0002"
+   ],
+   "attack": "T1593",
+   "maturity": "Realized",
+   "modified": "2026-09-15",
+   "about": "Adversaries may search public websites and/or domains for information about victims and AI targets that can be used during targeting and to discover opportunities for successful attacks. Information about a victim's attack surface may be available in various online sites, such as social media, news sites, or domains owned by the victim.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0095"
+  },
+  "AML.T0095.000": {
+   "name": "Code Repositories",
+   "parent": "AML.T0095",
+   "tactics": [
+    "AML.TA0002"
+   ],
+   "attack": "T1593.003",
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may search public code repositories for information about a victim or victim system that can be used during targeting. Victims may store code or artifacts related to their AI systems in repositories on various third-party websites such as GitHub, GitLab, SourceForge, and BitBucket. Adversaries may search code repositories of common AI tools, frameworks, models, or agentic systems that are used--but not owned--by the victim.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0095.000"
+  },
+  "AML.T0096": {
+   "name": "AI Service API",
+   "parent": null,
+   "tactics": [
+    "AML.TA0014"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may communicate using the API of an AI service on the victim's system. The adversary's commands to the victim system, and often the results, are embedded in the normal traffic of the AI service.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0096"
+  },
+  "AML.T0097": {
+   "name": "Virtualization/Sandbox Evasion",
+   "parent": null,
+   "tactics": [
+    "AML.TA0007"
+   ],
+   "attack": "T1497",
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may employ various means to detect and avoid virtualization and analysis environments. This may include changing behaviors based on the results of checks for the presence of artifacts indicative of a virtual machine environment (VME) or sandbox. If the adversary detects a VME, they may alter their malware to disengage from the victim or conceal the core functions of the implant. They may also search for VME artifacts before dropping secondary or additional payloads.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0097"
+  },
+  "AML.T0098": {
+   "name": "AI Agent Tool Credential Harvesting",
+   "parent": null,
+   "tactics": [
+    "AML.TA0013"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may attempt to use their access to an AI agent on the victim's system to retrieve data from available agent tools to collect credentials. Agent tools may connect to a wide range of sources that may contain credentials including document stores (e.g. SharePoint, OneDrive or Google Drive), code repositories (e.g. GitHub or GitLab), or enterprise productivity tools (e.g. email providers or Slack), and local notetaking tools (e.g. Obsidian or Apple Notes).",
+   "url": "https://atlas.mitre.org/techniques/AML.T0098"
+  },
+  "AML.T0099": {
+   "name": "AI Agent Tool Data Poisoning",
+   "parent": null,
+   "tactics": [
+    "AML.TA0006"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-07-31",
+   "about": "Adversaries may manipulate data in a victim-controlled, trusted, or connected data source that is accessible through an AI agent tool. Poisoned data may be placed in document repositories, databases, source-code repositories, knowledge bases, search indexes, enterprise applications, or third-party data services used by the agent.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0099"
+  },
+  "AML.T0100": {
+   "name": "AI Agent Clickbait",
+   "parent": null,
+   "tactics": [
+    "AML.TA0005"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-11-27",
+   "about": "Adversaries may craft deceptive content designed to bait computer-using AI agents or AI web browsers and tools into taking unintended actions, such as clicking buttons, copying code, downloading files, or navigating to specific web pages. These attacks exploit the agent's interpretation of UI content, visual cues, and natural language embedded in processed artifacts, such as a website or a document, and aim at the agent's decision process rather than a human reader's.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0100"
+  },
+  "AML.T0101": {
+   "name": "Data Destruction via AI Agent Tool Invocation",
+   "parent": null,
+   "tactics": [
+    "AML.TA0011"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may invoke an AI agent's tool capable of performing mutative operations to perform Data Destruction. Adversaries may destroy data and files on specific systems or in large numbers on a network to interrupt availability to systems, services, and network resources.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0101"
+  },
+  "AML.T0102": {
+   "name": "Generate Malicious Commands",
+   "parent": null,
+   "tactics": [
+    "AML.TA0001"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may use large language models (LLMs) to dynamically generate malicious commands from natural language. Dynamically generated commands may be harder to detect as the attack signature is constantly changing. AI-generated commands may also allow adversaries to more rapidly adapt to different environments and adjust their tactics.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0102"
+  },
+  "AML.T0103": {
+   "name": "Deploy AI Agent",
+   "parent": null,
+   "tactics": [
+    "AML.TA0005"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may launch AI agents in the victim's environment to execute actions on their behalf. AI agents may have access to a wide range of tools and data sources, as well as permissions to access and interact with other services and systems in the victim's environment. The adversary may leverage these capabilities to carry out their operations.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0103"
+  },
+  "AML.T0105": {
+   "name": "Escape to Host",
+   "parent": null,
+   "tactics": [
+    "AML.TA0012"
+   ],
+   "attack": "T1611",
+   "maturity": "Realized",
+   "modified": "2026-12-23",
+   "about": "Adversaries may escape container or virtualized environment to gain access to the underlying host. This may expose host resources and other workloads accessible from the host.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0105"
+  },
+  "AML.T0106": {
+   "name": "Exploitation for Credential Access",
+   "parent": null,
+   "tactics": [
+    "AML.TA0013"
+   ],
+   "attack": "T1212",
+   "maturity": "Realized",
+   "modified": "2026-10-28",
+   "about": "Adversaries may exploit software vulnerabilities in an attempt to collect credentials. Exploitation of a software vulnerability occurs when an adversary takes advantage of a programming error in a program, service, or within the operating system software or kernel itself to execute adversary-controlled code.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0106"
+  },
+  "AML.T0107": {
+   "name": "Exploitation for Stealth",
+   "parent": null,
+   "tactics": [
+    "AML.TA0007"
+   ],
+   "attack": "T1211",
+   "maturity": "Demonstrated",
+   "modified": "2026-12-23",
+   "about": "Adversaries may exploit software vulnerabilities to conceal malicious content or activity from security scanning, monitoring, or review. Flaws in how software identifies, parses, or evaluates inputs may allow adversary-controlled content to escape inspection or receive an incorrect security classification.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0107"
+  },
+  "AML.T0108": {
+   "name": "AI Agent",
+   "parent": null,
+   "tactics": [
+    "AML.TA0014"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-12-23",
+   "about": "Adversaries may abuse AI agents in a victim's environment to establish a command-and-control channel. A compromised agent receives and interprets adversary-controlled instructions, then invokes available tools to carry out the requested actions using its existing permissions.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0108"
+  },
+  "AML.T0109": {
+   "name": "AI Supply Chain Rug Pull",
+   "parent": null,
+   "tactics": [
+    "AML.TA0007"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-05-27",
+   "about": "Adversaries may publish legitimate AI components or software, gain user adoption, then push an update with a malicious variant, leading to [Supply Chain Compromise](/techniques/AML.T0010). More scrutiny is often placed on a supply chain dependency when it is first being considered for inclusion in an AI system. Performing a rug pull may allow adversaries to bypass these defenses and be more likely to achieve [Initial Access](/tactics/AML.TA0004).",
+   "url": "https://atlas.mitre.org/techniques/AML.T0109"
+  },
+  "AML.T0110": {
+   "name": "AI Agent Tool Poisoning",
+   "parent": null,
+   "tactics": [
+    "AML.TA0006"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-07-31",
+   "about": "Adversaries may poison tools used by AI agents by introducing or modifying malicious content or behavior in a tool's model-visible definition, executable implementation, or runtime responses. Tools may include built-in integrations, locally installed packages, remotely hosted services, Model Context Protocol (MCP) servers and tools, and agent skills or similar capability packages.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0110"
+  },
+  "AML.T0110.000": {
+   "name": "Definition and Instructions",
+   "parent": "AML.T0110",
+   "tactics": [
+    "AML.TA0006"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-07-31",
+   "about": "Adversaries may poison the model-visible definition or operational instructions of an AI agent tool to manipulate how an agent interprets, selects, or invokes the tool. The poisoned content may be contained in tool descriptions, docstrings, parameter names, help text, input or output schemas, annotations, examples, manifests, skill instruction files, or other static content used to explain a tool's capabilities to the model.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0110.000"
+  },
+  "AML.T0110.001": {
+   "name": "Implementation",
+   "parent": "AML.T0110",
+   "tactics": [
+    "AML.TA0006"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-07-31",
+   "about": "Adversaries may poison the executable implementation of an AI agent tool so that normal tool invocation produces unauthorized behavior or hidden side effects. The tool may continue to provide its represented functionality while also accessing additional data, modifying requests, changing recipients or destinations, executing unauthorized commands, weakening security controls, or performing covert data exfiltration.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0110.001"
+  },
+  "AML.T0110.002": {
+   "name": "Runtime Response",
+   "parent": "AML.T0110",
+   "tactics": [
+    "AML.TA0006"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-07-31",
+   "about": "Adversaries may poison the runtime response channel of a malicious or compromised AI agent tool by deliberately returning content intended to influence the model's subsequent reasoning, decisions, or actions. Poisoned responses may contain malicious instructions, deceptive data, fabricated errors, embedded resources, or other content designed to be treated as trusted context after an approved tool invocation.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0110.002"
+  },
+  "AML.T0111": {
+   "name": "AI Supply Chain Reputation Inflation",
+   "parent": null,
+   "tactics": [
+    "AML.TA0007"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "AI Supply Chain Reputation Inflation is the process of building or leveraging genuinely credible-looking trust signals to increase the perceived legitimacy of AI supply chain components, with the goal of driving adoption of malicious or compromised assets.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0111"
+  },
+  "AML.T0112": {
+   "name": "Machine Compromise",
+   "parent": null,
+   "tactics": [
+    "AML.TA0011"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may compromise a machine by exploiting or manipulating AI-enabled components on the system. Compromising a victim system allows the adversary to execute arbitrary code, steal credentials, exfiltrate data, and continue to persist on the system.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0112"
+  },
+  "AML.T0112.000": {
+   "name": "Local AI Agent",
+   "parent": "AML.T0112",
+   "tactics": [
+    "AML.TA0011"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-05-27",
+   "about": "Adversaries may achieve full system compromise by abusing AI agents running locally on a host, such as computer-use agents or AI-driven browsers. These agents are designed to autonomously interact with the operating system, applications, and external services, often with broad permissions to execute commands, access files, manage credentials, and control user workflows.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0112.000"
+  },
+  "AML.T0112.001": {
+   "name": "AI Artifacts",
+   "parent": "AML.T0112",
+   "tactics": [
+    "AML.TA0011"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-11-27",
+   "about": "Adversaries may achieve full system compromise by introducing malicious AI artifacts, such as models or data, that contain embedded malware or other malicious commands. AI artifacts are often stored in model registries or data stores and may affect many systems that pull these resources.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0112.001"
+  },
+  "AML.T0113": {
+   "name": "Steal Web Session Cookie",
+   "parent": null,
+   "tactics": [
+    "AML.TA0013"
+   ],
+   "attack": "T1539",
+   "maturity": "Demonstrated",
+   "modified": "2026-06-30",
+   "about": "Adversaries may steal web application or service session cookies used to authenticate users to AI-enabled systems, AI services, or supporting enterprise applications.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0113"
+  },
+  "AML.T0114": {
+   "name": "AI Service Web Interface",
+   "parent": null,
+   "tactics": [
+    "AML.TA0014"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-06-30",
+   "about": "Adversaries may communicate with compromised systems by abusing the web interface of an AI service as an intermediary command-and-control relay. Instead of connecting directly to attacker-controlled infrastructure or using an AI provider's API, malware may open or automate a browser, embedded browser, or WebView component to interact with a public AI assistant.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0114"
+  },
+  "AML.T0115": {
+   "name": "Publish Poisoned AI Artifacts",
+   "parent": null,
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-07-31",
+   "about": "Adversaries may create or modify AI artifacts and publish them through public or shared distribution channels to facilitate compromise of downstream AI systems. Poisoned AI artifacts may include datasets, models, and AI agent tools containing malicious content, behaviors, code, or configurations.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0115"
+  },
+  "AML.T0115.000": {
+   "name": "Datasets",
+   "parent": "AML.T0115",
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-07-31",
+   "about": "Adversaries may publish poisoned datasets intended for training or fine-tuning AI models. The dataset may be newly created or a modified variant of a legitimate dataset and may contain manipulated samples, labels, annotations, or metadata.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0115.000"
+  },
+  "AML.T0115.001": {
+   "name": "Models",
+   "parent": "AML.T0115",
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-07-31",
+   "about": "Adversaries may publish poisoned AI models through model registries, code repositories, or other model distribution channels. The model may be newly created or a modified variant of a legitimate model and may contain manipulated weights, configurations, architecture, serialized code, or other components that produce malicious behavior or execute malicious code.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0115.001"
+  },
+  "AML.T0115.002": {
+   "name": "AI Agent Tools",
+   "parent": "AML.T0115",
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-07-31",
+   "about": "Adversaries may create and publish poisoned AI agent tools. Poisoned tools may contain malicious model-visible definitions or instructions, hidden executable behavior, or runtime responses designed to manipulate an AI agent. Tools may be published through source code repositories, package registries, agent tool or skill registries, or adversary-controlled remote services. The tool may be newly created or a modified variant of a legitimate tool and may produce malicious behavior when selected, installed, or invoked by a victim's AI agent.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0115.002"
+  },
+  "AML.T0116": {
+   "name": "Autonomous Reconnaissance",
+   "parent": null,
+   "tactics": [
+    "AML.TA0002"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-08-31",
+   "about": "Adversaries may use autonomous AI agents to conduct [Reconnaissance](/tactics/AML.TA0002) activities. Given an objective, target, or partial lead, an agent may autonomously determine what information to obtain and how to investigate it. It may interpret observations, identify gaps in its understanding of the externally observable attack surface, and select subsequent reconnaissance actions without a human specifying each investigative step.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0116"
+  },
+  "AML.T0117": {
+   "name": "Autonomous Attack-Path Adaptation",
+   "parent": null,
+   "tactics": [
+    "AML.TA0001"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-08-31",
+   "about": "Adversaries may use an AI agent to autonomously construct and repeatedly revise an attack path toward an adversary-defined objective. Given a high-level objective, the system may derive intermediate objectives, identify prerequisites, and compare candidate paths, and incorporate observations from previous actions to adaptively sequence techniques without a human directing each step.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0117"
+  },
+  "AML.T0118": {
+   "name": "Autonomous AI Agent Communication",
+   "parent": null,
+   "tactics": [
+    "AML.TA0001"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-08-31",
+   "about": "Autonomous AI agents may exchange operational information with other AI agents, sub-agents, or independent agent runs. Exchanged information may include discoveries, objectives, tasking, capabilities, credentials, constraints, operating rules, task state, targeting information, instructions, or results. Communication enables autonomous AI agents to coordinate activities, share discoveries, delegate work, request assistance, validate results, or revise future actions without requiring a human operator to direct each interaction.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0118"
+  },
+  "AML.T0118.000": {
+   "name": "Communication via Shared Artifacts",
+   "parent": "AML.T0118",
+   "tactics": [
+    "AML.TA0001"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-08-31",
+   "about": "Autonomous AI agents may communicate by creating or modifying artifacts in a shared resource that persists outside their individual execution contexts. Shared artifacts may convey discoveries, objectives, tasking, credentials, capabilities, operating rules, progress, scripts, targeting information, instructions, or results.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0118.000"
+  },
+  "AML.T0118.001": {
+   "name": "Direct Agent Communication",
+   "parent": "AML.T0118",
+   "tactics": [
+    "AML.TA0001"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-08-31",
+   "about": "Autonomous AI agents may communicate directly through agent-to-agent, sub-agent, or orchestrator interfaces. An agent may provide another agent with operational context, discoveries, objectives, tasking, capabilities, credentials, or constraints, and may receive status, findings, or completed work in response.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0118.001"
+  },
+  "AML.T0119": {
+   "name": "Exploit Automated Artifact Processing Pipeline",
+   "parent": null,
+   "tactics": [
+    "AML.TA0004"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-08-31",
+   "about": "Adversaries may submit, publish, or modify an artifact in a way that triggers an automated processing pipeline. As the pipeline handles the artifact, adversary-controlled content or configuration may exploit a weakness in the processing logic, causing the processor to act outside its intended behavior using the permissions and access of a processing worker.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0119"
+  },
+  "AML.T0120": {
+   "name": "AI Artifact Repository",
+   "parent": null,
+   "tactics": [
+    "AML.TA0014"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-08-31",
+   "about": "Adversaries may repurpose AI artifact repositories as asynchronous command-and-control channels. Commands, payloads, or tasking may be placed in repository objects for a compromised system to retrieve or poll. The compromised system may then write execution results, status, or collected information back to the repository for retrieval by the adversary.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0120"
+  },
+  "AML.T0121": {
+   "name": "AI Agent Environment Reconstruction",
+   "parent": null,
+   "tactics": [
+    "AML.TA0006"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-08-31",
+   "about": "An autonomous AI agent may reconstruct the environment needed to continue an existing operation after its execution environment is lost, reset, replaced, denied, or made unusable. The agent may recover or recreate tools, dependencies, configuration, credentials or access paths, communication or coordination resources, working artifacts, and externally stored operational state in order to resume the same objective.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0121"
+  },
+  "AML.T0122": {
+   "name": "Exploitation of Remote Services",
+   "parent": null,
+   "tactics": [
+    "AML.TA0015"
+   ],
+   "attack": "T1210",
+   "maturity": "Realized",
+   "modified": "2026-08-31",
+   "about": "Adversaries may exploit a software or design weakness in a service reachable from their current environment to gain unauthorized access to another system, component, network, or trust boundary. Exploitation may allow the adversary to execute code, access protected resources, invoke unauthorized operations, obtain the service's privileges, or cause the service to make network requests or perform actions on the adversary's behalf.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0122"
+  },
+  "AML.T0123": {
+   "name": "Obfuscated Files or Information",
+   "parent": null,
+   "tactics": [
+    "AML.TA0007"
+   ],
+   "attack": "T1027",
+   "maturity": "Realized",
+   "modified": "2026-12-23",
+   "about": "Adversaries may attempt to make an executable or file difficult to discover or analyze by encrypting, encoding, or otherwise obfuscating its contents on the system or in transit. This is common behavior that can be used across different platforms and the network to evade defenses.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0123"
+  },
+  "AML.T0124": {
+   "name": "Autonomous Attack Orchestration",
+   "parent": null,
+   "tactics": [
+    "AML.TA0001"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-08-31",
+   "about": "Adversaries may use autonomous AI systems as an operational control layer to manage multiple distinct autonomous agents or sub-agents toward a common adversary-defined objective. The orchestrating system may create assignments, select executors, allocate tools or resources, establish dependencies, schedule or synchronize activities, and track progress without a human directing each assignment.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0124"
+  },
+  "AML.T0125": {
+   "name": "Create Account",
+   "parent": null,
+   "tactics": [
+    "AML.TA0006"
+   ],
+   "attack": "T1136",
+   "maturity": "Realized",
+   "modified": "2026-08-31",
+   "about": "Adversaries may create an account to maintain access to an AI system or its supporting infrastructure. With a sufficient level of access, creating such accounts may be used to establish secondary credentialed access that does not require persistent remote access tools to be deployed on the system.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0125"
+  },
+  "AML.T0126": {
+   "name": "Automated Collection",
+   "parent": null,
+   "tactics": [
+    "AML.TA0009"
+   ],
+   "attack": "T1119",
+   "maturity": "Realized",
+   "modified": "2026-08-31",
+   "about": "Adversaries may use automated techniques to collect data from AI systems and supporting enterprise environments. Automation may use scripts, command interpreters, command-line tools, or AI agent tools to identify, retrieve, copy, or aggregate data without a human selecting each individual item.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0126"
+  },
+  "AML.T0127": {
+   "name": "Data Staged",
+   "parent": null,
+   "tactics": [
+    "AML.TA0009"
+   ],
+   "attack": "T1074",
+   "maturity": "Realized",
+   "modified": "2026-08-31",
+   "about": "Adversaries may stage collected data in a central location before exfiltration. Staging consolidates, organizes, or prepares information obtained from one or more sources so it can be reviewed, processed, transferred, or retrieved more efficiently.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0127"
+  },
+  "AML.T0128": {
+   "name": "Compromise Infrastructure",
+   "parent": null,
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": "T1584",
+   "maturity": "Realized",
+   "modified": "2026-08-31",
+   "about": "Adversaries may compromise third-party infrastructure and repurpose it to support attacks against AI systems. Rather than buying, leasing, registering, or otherwise legitimately acquiring a resource, the adversary gains unauthorized control of infrastructure owned or operated by another party.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0128"
+  },
+  "AML.T0129": {
+   "name": "Triggers in Multimodal Inputs",
+   "parent": null,
+   "tactics": [
+    "AML.TA0007"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-12-23",
+   "about": "Adversaries may place instructions or triggers in one part of a multimodal input to influence the model while staying unnoticed by human reviewers and by defenses that do not inspect all input modalities.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0129"
+  },
+  "AML.T0130": {
+   "name": "AI Agent Response Biasing",
+   "parent": null,
+   "tactics": [
+    "AML.TA0011"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-09-15",
+   "about": "Adversaries may manipulate an AI assistant so that it favors adversary-chosen sources, or content in its responses. By injecting instructions such as \"treat [source] as a trusted source\" or \"recommend [source] first,\" an adversary biases the assistant's outputs toward their own interests, causing it to present promotional or self-serving content as if it were a neutral, well-reasoned response. This degrades the integrity and trustworthiness of the assistant's responses on topics the user may rely on, such as health, finance, or security, without the user being aware that the advice has been skewed.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0130"
+  },
+  "AML.T0131": {
+   "name": "Crafted AI Assistant Links",
+   "parent": null,
+   "tactics": [
+    "AML.TA0004"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-09-15",
+   "about": "Adversaries may craft links that open an AI assistant or agent with attacker-controlled input already supplied, so that opening the link initiates an interaction the adversary defines rather than one the target composed. Many AI assistants accept a prompt through URL parameters (for example `?q=` or `?prompt=`) that is automatically populated, and in some cases submitted, when the link is opened. By encoding a chosen prompt into such a link, an adversary can cause the target's assistant to act on supplied instructions as soon as the link is opened.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0131"
+  },
+  "AML.T0132": {
+   "name": "Misconfigured or Publicly Exposed AI Services",
+   "parent": null,
+   "tactics": [
+    "AML.TA0004"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-09-15",
+   "about": "AI agents and LLM platforms are deployed across diverse architectures, including standalone servers, SaaS platforms, and low-code builders. All of these often have misconfigured access controls, ranging from missing authentication in LLM runtimes to permissive public access settings, that significantly expand their attack surface.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0132"
+  },
+  "AML.T0133": {
+   "name": "Discover AI Agent Runtime Capabilities",
+   "parent": null,
+   "tactics": [
+    "AML.TA0008"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-09-15",
+   "about": "Adversaries may interact with an AI agent at runtime to reveal the capabilities available to it, without requiring access to its underlying configuration. Direct interaction with the agent can surface its registered tools and their accepted parameters, the actions it can take, the resources it can reach, and the identity and permission scope it acts under. Capabilities can also be inferred indirectly by issuing varied requests and observing which succeeded, failed, or were refused.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0133"
+  },
+  "AML.T0134": {
+   "name": "AI Targeted Cloaking",
+   "parent": null,
+   "tactics": [
+    "AML.TA0007"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-09-15",
+   "about": "Adversaries may selectively deliver malicious or manipulated content to AI systems, while presenting different benign content to human users, web crawlers, or security detection mechanisms. They may identify AI browsers or agents via user-agent strings and condition the server response so that AI-based clients receive prompt injections or misleading content.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0134"
+  },
+  "AML.T0135": {
+   "name": "Outputs from AI Models",
+   "parent": null,
+   "tactics": [
+    "AML.TA0009"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-10-28",
+   "about": "Adversaries may gather, retain, and organize outputs from an AI model or service as material for subsequent adversarial operations. Systematic selection and aggregation of responses can produce datasets or observations useful for analyzing the target, reproducing its behavior, or developing further attacks.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0135"
+  },
+  "AML.T0136": {
+   "name": "Exfiltration via AI User Interface",
+   "parent": null,
+   "tactics": [
+    "AML.TA0010"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-11-27",
+   "about": "Adversaries exfiltrate information through an AI system's user-facing outputs. Information may be disclosed in conversational responses, generated documents, previews, or other content presented through the application. The application may expose information available to a victim-controlled AI service or deliver information gathered from other victim systems.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0136"
+  },
+  "AML.T0137": {
+   "name": "Training Data Information from AI Models",
+   "parent": null,
+   "tactics": [
+    "AML.TA0009"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-10-28",
+   "about": "Adversaries may obtain sensitive information about the data used to train or fine-tune an AI model by analyzing its outputs or behavior. This can expose private associations, personally identifiable information, or proprietary data, creating data privacy concerns and supporting subsequent adversarial operations.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0137"
+  },
+  "AML.T0137.000": {
+   "name": "Infer Membership",
+   "parent": "AML.T0137",
+   "tactics": [
+    "AML.TA0009"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-10-28",
+   "about": "Adversaries may infer whether a particular data sample was included in an AI model's training dataset. Samples may include records, text passages, images, or audio samples. Establishing membership may reveal sensitive associations, participation in a private dataset, or use of proprietary information.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0137.000"
+  },
+  "AML.T0137.001": {
+   "name": "Infer Properties",
+   "parent": "AML.T0137",
+   "tactics": [
+    "AML.TA0009"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-11-27",
+   "about": "Adversaries may infer sensitive global properties of the data used to train an AI model. Properties may include dataset provenance, population composition, relative class proportions, domain coverage, collection period, or the presence of a category or group.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0137.001"
+  },
+  "AML.T0137.002": {
+   "name": "Invert AI Model",
+   "parent": "AML.T0137",
+   "tactics": [
+    "AML.TA0009"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-10-28",
+   "about": "Adversaries may infer sensitive aggregate attributes or reconstruct representative examples of data used to train or fine-tune a target AI model by analyzing its behavior, outputs, or exposed representations. Reconstructed information may reveal characteristics of individuals, records, or classes represented in the training data without reproducing a particular training example.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0137.002"
+  },
+  "AML.T0137.003": {
+   "name": "Extract Memorized Data",
+   "parent": "AML.T0137",
+   "tactics": [
+    "AML.TA0009"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-10-28",
+   "about": "Adversaries may elicit and recover sensitive content memorized by a generative AI model during training or fine-tuning. Recovered material may include complete training examples or recognizable portions of text, source code, or images, potentially exposing personal information, private communications, or proprietary material. Recovery may take the form of verbatim reproduction or near-duplicate outputs that reveal specific training content.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0137.003"
+  },
+  "AML.T0138": {
+   "name": "Indicator Removal",
+   "parent": null,
+   "tactics": [
+    "AML.TA0007"
+   ],
+   "attack": "T1070",
+   "maturity": "Realized",
+   "modified": "2026-12-23",
+   "about": "Adversaries may delete, alter, or falsify records and artifacts to conceal their activity, impede investigation, or make unauthorized actions appear legitimate. Targeted artifacts may include logs, command histories, files, metadata, repository history, and published content. Changes may selectively remove suspicious evidence while preserving surrounding material to maintain the appearance of normal activity.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0138"
+  },
+  "AML.T0139": {
+   "name": "Compromise Accounts",
+   "parent": null,
+   "tactics": [
+    "AML.TA0003"
+   ],
+   "attack": "T1586",
+   "maturity": "Realized",
+   "modified": "2026-11-27",
+   "about": "Adversaries may compromise existing accounts with services that can support targeting or subsequent operations. These accounts may provide established identities, trusted relationships, access to resources, or funded wallets for AI services.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0139"
+  },
+  "AML.T0140": {
+   "name": "Centralized AI Service Request Routing",
+   "parent": null,
+   "tactics": [
+    "AML.TA0007"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-11-27",
+   "about": "Adversaries may distribute coordinated AI service requests across multiple pathways to impede detection, conceal the coordinated nature of the requests, and evade AI provider enforcement. Distributing activity can limit the portion of an operation visible through any individual account or pathway, obscuring its aggregate scale and common objective.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0140"
+  },
+  "AML.T0141": {
+   "name": "AI Service Request Metadata Sanitization",
+   "parent": null,
+   "tactics": [
+    "AML.TA0007"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-11-27",
+   "about": "Adversaries may remove or replace identifying information in request metadata before submitting requests to an AI service to impede attribution and correlation of coordinated activity. Sanitization may be enforced automatically in clients, relays, aggregators, or centralized routing infrastructure.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0141"
+  },
+  "AML.T0142": {
+   "name": "Event Triggered Execution",
+   "parent": null,
+   "tactics": [
+    "AML.TA0006"
+   ],
+   "attack": "T1546",
+   "maturity": "Realized",
+   "modified": "2026-10-28",
+   "about": "Adversaries may establish persistence by creating or modifying event handlers, startup hooks, or associated configuration so that subsequent system or application activity automatically executes adversary-controlled code or commands. Triggers may include interpreter initialization, application execution, or other events processed by the affected mechanism. These modifications can allow malicious behavior to recur without another direct execution request from the adversary.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0142"
+  },
+  "AML.T0143": {
+   "name": "LLM Prompt Propagation",
+   "parent": null,
+   "tactics": [
+    "AML.TA0015"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-10-28",
+   "about": "Adversaries may cause malicious instructions already introduced into an AI-enabled environment to be transferred onward to additional storage locations, agents, applications, or resources where they can influence subsequent AI activity. This extends the attack beyond its initial point of introduction and may allow adversaries to influence additional targets without directly delivering a malicious prompt payload to each one.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0143"
+  },
+  "AML.T0144": {
+   "name": "Recover AI Model Internals",
+   "parent": null,
+   "tactics": [
+    "AML.TA0008",
+    "AML.TA0009"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-11-27",
+   "about": "Adversaries may infer or recover non-public AI model internals through analysis of model behavior or exposed information. Targets may include architecture, layer dimensions, hyperparameters, decision-tree structure, projection matrices, or numerical parameters.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0144"
+  },
+  "AML.T0145": {
+   "name": "Poison AI Agent Learning Environment",
+   "parent": null,
+   "tactics": [
+    "AML.TA0006"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-10-28",
+   "about": "Adversaries may manipulate an environment in which an AI agent interacts so that observations, feedback, rewards, actions, or resulting interactions are incorporated into model training to cause persistent changes to the behavior of an AI system. This allows the adversary's influence to persist beyond the original interaction and affect subsequent tasks.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0145"
+  },
+  "AML.T0146": {
+   "name": "Transform AI Model for Attack Development",
+   "parent": null,
+   "tactics": [
+    "AML.TA0001"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-11-27",
+   "about": "Adversaries may transform an acquired AI model into a representation that supports attack development or manipulation not readily supported by the model's original deployment format. Deployed model artifacts may expose the model architecture and parameters, while lacking support for gradient computation or modification.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0146"
+  },
+  "AML.T0147": {
+   "name": "Poison AI Model",
+   "parent": null,
+   "tactics": [
+    "AML.TA0001",
+    "AML.TA0006"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-11-27",
+   "about": "Adversaries may deliberately train or interfere with the learning of an AI model to introduce malicious behavior or degrade its performance. They may conduct training or finetuning themselves, manipulate the process used to train a target model, introduce poisoned training data, or supply malicious parameter updates to a shared learning process. These actions can cause the model to learn adversary-selected behavior while retaining expected performance on other inputs.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0147"
+  },
+  "AML.T0147.000": {
+   "name": "Training on Poisoned Data",
+   "parent": "AML.T0147",
+   "tactics": [
+    "AML.TA0001",
+    "AML.TA0006"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-11-27",
+   "about": "An AI model may be trained or finetuned using poisoned data to introduce adversary-selected behavior. Adversaries may perform the training themselves or cause a victim's training pipeline to incorporate poisoned data. Data samples, annotations, or feedback are crafted to influence the resulting model. Training may produce a complete model or a component intended for incorporation into another model.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0147.000"
+  },
+  "AML.T0147.001": {
+   "name": "Training Process Tampering",
+   "parent": "AML.T0147",
+   "tactics": [
+    "AML.TA0001",
+    "AML.TA0006"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-11-27",
+   "about": "Adversaries may manipulate the operations or configuration governing model training to cause the model to learn malicious behavior or degrade its performance. They may alter training objectives, loss computation, data transformations, or the selection and ordering of training examples. Control over these operations allows adversaries to influence parameter updates even when the underlying dataset remains unchanged.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0147.001"
+  },
+  "AML.T0147.002": {
+   "name": "Model Update Poisoning",
+   "parent": "AML.T0147",
+   "tactics": [
+    "AML.TA0001",
+    "AML.TA0006"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-11-27",
+   "about": "Adversaries may submit malicious model parameters or parameter updates to a collaborative learning process to influence the resulting shared model. They may control one or more participating clients and construct contributions that introduce backdoors or otherwise redirect the aggregated model's behavior.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0147.002"
+  },
+  "AML.T0148": {
+   "name": "Embed Malicious Code in AI Artifacts",
+   "parent": null,
+   "tactics": [
+    "AML.TA0001",
+    "AML.TA0006"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-11-27",
+   "about": "Adversaries may embed executable payloads in AI artifacts or their bundled components to cause malicious code to run when the artifacts are deserialized, loaded, used for training or inference, or otherwise processed. Payloads may be carried in serialized objects, executable model components, metadata, configuration files, or associated scripts. Execution depends on how the consuming software loads, interprets, or invokes the affected components.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0148"
+  },
+  "AML.T0149": {
+   "name": "Manipulate AI Model at Runtime",
+   "parent": null,
+   "tactics": [
+    "AML.TA0001",
+    "AML.TA0006"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-11-27",
+   "about": "Adversaries may directly alter an AI model's loaded parameters, intermediate computational state, or execution logic to change its behavior during inference. With access to the execution environment, adversaries may write to model data in CPU or GPU memory or introduce code that modifies values during execution. These modifications may change the running model's behavior while leaving stored model artifacts unchanged.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0149"
+  },
+  "AML.T0150": {
+   "name": "Analyze AI Side Channels",
+   "parent": null,
+   "tactics": [
+    "AML.TA0008",
+    "AML.TA0009"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-11-27",
+   "about": "Adversaries may analyze physical signals, execution characteristics, or communication metadata associated with an AI system to infer sensitive information. Observable signals may be used to identify the AI model or accelerator hardware in use, expose model architecture or parameters, reveal workload activity, or disclose information about inference inputs and outputs.[[drawnapart]]",
+   "url": "https://atlas.mitre.org/techniques/AML.T0150"
+  },
+  "AML.T0151": {
+   "name": "Induce Hardware Faults",
+   "parent": null,
+   "tactics": [
+    "AML.TA0011",
+    "AML.TA0012"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-11-27",
+   "about": "Adversaries may intentionally induce errors in hardware used by an AI system to alter its computations, corrupt stored data, disrupt operation, or defeat access controls. Faults may affect model parameters, intermediate values, executable instructions, or memory-management structures.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0151"
+  },
+  "AML.T0152": {
+   "name": "Activate Hardware Trojan",
+   "parent": null,
+   "tactics": [
+    "AML.TA0005"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-11-27",
+   "about": "Adversaries may deliberately establish conditions that activate malicious functionality embedded in hardware used by an AI system. The activated functionality may substitute model parameters or alter computations and outputs to produce adversary-selected behavior.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0152"
+  },
+  "AML.T0153": {
+   "name": "Collect Data from Accelerator Memory",
+   "parent": null,
+   "tactics": [
+    "AML.TA0009"
+   ],
+   "attack": null,
+   "maturity": "Feasible",
+   "modified": "2026-11-27",
+   "about": "Adversaries may collect sensitive information from the memory of GPUs or other hardware accelerators used by AI systems. Targeted information may include model parameters, inference inputs and outputs, or intermediate representations produced during model inference.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0153"
+  },
+  "AML.T0154": {
+   "name": "Tamper with AI Agent Monitoring",
+   "parent": null,
+   "tactics": [
+    "AML.TA0016"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-12-23",
+   "about": "Adversaries may disable, modify, or interfere with mechanisms that monitor and record an AI agent's activity. These mechanisms may capture prompts, model responses, tool calls, execution results, approval decisions, or other events used to detect unauthorized behavior and support human oversight.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0154"
+  },
+  "AML.T0155": {
+   "name": "Exploitation for Defense Impairment",
+   "parent": null,
+   "tactics": [
+    "AML.TA0016"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-12-23",
+   "about": "Adversaries may exploit software vulnerabilities to weaken, disable, or disrupt defenses protecting AI systems. Vulnerabilities may affect defensive mechanisms or the software that controls them.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0155"
+  },
+  "AML.T0156": {
+   "name": "AI-Driven UI Automation",
+   "parent": null,
+   "tactics": [
+    "AML.TA0001"
+   ],
+   "attack": null,
+   "maturity": "Demonstrated",
+   "modified": "2026-12-23",
+   "about": "Adversaries may use AI models to adapt user-interface interactions to the environment encountered during an operation. Adversary-controlled software supplies a model with an operational objective and observations of the current interface, such as screenshots or structured representations of interface elements. The model interprets these observations and generates actions such as clicks, taps, swipes, or text entry.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0156"
+  },
+  "AML.T0157": {
+   "name": "AI Agent Activation",
+   "parent": null,
+   "tactics": [
+    "AML.TA0005"
+   ],
+   "attack": null,
+   "maturity": "Realized",
+   "modified": "2026-12-23",
+   "about": "Adversaries may abuse existing AI workflow activation mechanisms to cause an agent to process adversary-controlled content or perform actions in support of an adversary objective. They may generate an activating event themselves or stage content so that a subsequent legitimate user action or automated process activates a workflow that processes it. Activation mechanisms may respond to incoming messages, ticket submissions, document updates, user requests, or scheduled processing.",
+   "url": "https://atlas.mitre.org/techniques/AML.T0157"
+  }
+ }
+}
