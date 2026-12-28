@@ -11,4 +11,5 @@ site.json
 evidence/
 reputation/
 access.log
+traps.jsonl*
 /captures/
