@@ -13,8 +13,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "guard"))
 import dash  # noqa: E402
+import evidence  # noqa: E402
 import guard  # noqa: E402
 import story  # noqa: E402
+from normal import Site  # noqa: E402
 
 FULL, WATCH = ROOT / "captures/round6/full", ROOT / "captures/round6/watch"
 TRAPS = ["/staff-archive/"]
@@ -98,6 +100,98 @@ class Desk(unittest.TestCase):
                 self.assertTrue(d.full(r["id"])["story"], f.name)
 
 
+class LikeHome(unittest.TestCase):
+    """Recorded through real Caddy and Anubis, with a chat at /api/chat. See captures/like-home."""
+    LOG = ROOT / "captures/like-home/access.log"
+
+    def desk(self, normal=None):
+        p = Path(tempfile.mkdtemp()) / "site.json"
+        if normal:
+            p.write_text(json.dumps({"normal": normal}))
+        d = dash.Desk([self.LOG], site=Site(p))
+        return d, {r["source"]: d.full(r["id"]) for r in d.queue()["rows"]}
+
+    def test_chat_visitors_are_marked_as_doubtful(self):
+        c = self.desk()[1]
+        for n in range(1, 6):
+            v = c[f"198.51.100.{n}"]
+            self.assertTrue(any(x["path"] == "/api/chat" for x in v["doubts"]))
+            self.assertFalse(v["urgent"])
+
+    def test_marking_the_chat_normal_clears_them_and_only_them(self):
+        c = self.desk(["/api/chat"])[1]
+        self.assertEqual({s for s, v in c.items() if v["level"] >= 2}, {"203.0.113.1", "203.0.113.2", "203.0.113.3", "203.0.113.4"})
+        self.assertFalse(any(v["doubts"] for s, v in c.items() if s.startswith("203.0.113.")))
+
+    def test_the_button_clears_visits_already_on_screen(self):
+        d, before = self.desk()
+        self.assertEqual(sum(v["level"] >= 2 for v in before.values()), 9)
+        d.site.add("/api/chat")
+        self.assertEqual(sum(r["level"] >= 2 for r in d.queue()["rows"]), 4)
+
+    def test_same_steps_are_linked_and_others_are_not(self):
+        c = self.desk()[1]
+        self.assertEqual({x["source"] for x in c["203.0.113.1"]["linked"]}, {"203.0.113.2", "203.0.113.3"})
+        self.assertEqual([s for s, v in c.items() if v["linked"] and not s.startswith("203.0.113.")], [])
+
+    def test_challenge_page_is_not_called_a_leak(self):
+        v = self.desk()[1]["203.0.113.1"]
+        self.assertFalse(v["urgent"])
+        self.assertIn("challenge", v["check"][0]["text"])
+
+    def test_a_real_leak_is_still_urgent(self):
+        t, d = time.time(), Path(tempfile.mkdtemp())
+        (d / "a.log").write_text(self.LOG.read_text() + line(t, "/.env", 200, ip="1.1.1.1", size=311))
+        k = dash.Desk([d / "a.log"])
+        self.assertEqual([r["source"] for r in k.queue()["rows"] if r["urgent"]], ["1.1.1.1"])
+
+    def test_attacks_on_a_normal_address_still_count(self):
+        t, d = time.time(), Path(tempfile.mkdtemp())
+        (d / "a.log").write_text("".join(line(t + n, "/api/chat?q=1%27%20or%201%3D1", 200) for n in range(4)))
+        (d / "s.json").write_text('{"normal": ["/api/chat"]}')
+        self.assertGreaterEqual(dash.Desk([d / "a.log"], site=Site(d / "s.json")).queue()["rows"][0]["level"], 3)
+
+    def test_what_cannot_be_marked_normal(self):
+        s = Site(Path(tempfile.mkdtemp()) / "s.json")
+        for bad in ("/", "", "x", "/.env", "/a/.git/config", "/a?b", None, "/" + "a" * 300):
+            self.assertRaises(ValueError, s.add, bad)
+
+
+class Evidence(unittest.TestCase):
+    def setUp(self):
+        self.d = Path(tempfile.mkdtemp())
+        self.out = self.d / "e"
+        self.new = evidence.save([LikeHome.LOG], self.out)
+
+    def test_lines_are_exact_and_complete(self):
+        want = [x for x in LikeHome.LOG.read_bytes().splitlines(True) if b'"client_ip":"203.0.113.4"' in x]
+        f = next(r["file"] for r in self.new if r["source"] == "203.0.113.4")
+        self.assertEqual((self.out / f).read_bytes(), b"".join(want))
+        self.assertEqual(evidence.verify(self.out), [])
+        self.assertEqual((self.out / f).stat().st_mode & 0o077, 0)
+
+    def test_saving_twice_adds_nothing(self):
+        self.assertEqual(evidence.save([LikeHome.LOG], self.out), [])
+
+    def test_changes_are_noticed(self):
+        m, f = self.out / "manifest.jsonl", self.out / self.new[1]["file"]
+        good = f.read_bytes()
+        f.write_bytes(good.replace(b"GET", b"PUT", 1))
+        self.assertIn("was changed", evidence.verify(self.out)[0])
+        f.write_bytes(good)
+        rows = m.read_text().splitlines(True)
+        m.write_text("".join(rows[:1] + rows[2:]))
+        self.assertTrue(evidence.verify(self.out))
+        m.write_text("".join(rows))
+        (self.out / "2026-01-01").mkdir()
+        (self.out / "2026-01-01/extra.log").write_text("x")
+        self.assertIn("not in the manifest", evidence.verify(self.out)[0])
+
+    def test_forgetting_on_purpose_is_recorded(self):
+        self.assertEqual(evidence.forget(self.out, 0.0000001), len(self.new))
+        self.assertEqual(evidence.verify(self.out), [])
+
+
 class Web(unittest.TestCase):
     def setUp(self):
         self.d = Path(tempfile.mkdtemp())
@@ -148,6 +242,16 @@ class Web(unittest.TestCase):
         self.assertEqual(g.decide("203.0.113.9"), "block")
         self.ask("/api/rule", {"do": "clear", "who": "203.0.113.9"})
         self.assertEqual(g.decide("203.0.113.9"), "allow")
+
+    def test_normal_and_evidence_buttons(self):
+        d = self.srv.desk
+        d.site, d.evidence_dir = Site(self.d / "site.json"), self.d / "ev"
+        i = json.loads(self.ask("/api/queue")[1])["rows"][0]["id"]
+        self.assertEqual(json.loads(self.ask(f"/api/evidence/{i}", {})[1])["lines"], 30)
+        self.assertEqual(evidence.verify(self.d / "ev"), [])
+        self.assertEqual(self.ask("/api/normal", {"path": "/api/chat"})[0].status, 200)
+        self.assertEqual(self.ask("/api/normal", {"path": "/.env"})[0].status, 400)
+        self.assertEqual(json.loads((self.d / "site.json").read_text()), {"normal": ["/api/chat"]})
 
     def test_bad_requests(self):
         for b in ({"do": "block", "who": "0.0.0.0/0"}, {"do": "block", "who": "x; rm"}, {"do": "zap", "who": "1.1.1.1"}, {"do": "block", "who": "1.1.1.1", "hours": "nan"}, [], "x", None and {}):
