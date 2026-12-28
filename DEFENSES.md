@@ -85,6 +85,10 @@ The typical first response came after 0.4 seconds and 8 or 9 requests.
 - **Limited attacks are slowed, not stopped.** Sessions were cut off at 100 seconds, and all ten
   limited sqlmap runs hit that. Given hours, they would send more.
 - The five crawlers that ignore robots.txt were not flagged: nothing on this site led them to the trap.
+- **A real site gave more false alarms than the lab.** On a live personal site, 170 of 4,097 visits
+  over 53 days were flagged, and at least 36 of those (21%) were false alarms. 35 came from visitors
+  using a chatbot at `/api/chat`, an address attackers also look for. The lab had no chatbot. List
+  your own addresses in `site.json` before using `soft` or `full`.
 - **AI agents are not in these rates.** One hand-run session by Claude was labeled correctly. It was
   recorded before the freeze and by the tool's author, so it proves little.
 - Practice rounds came first and are not counted. The first `full` run was thrown away and repeated,
@@ -102,11 +106,12 @@ For a site served as: Cloudflare Tunnel, then Caddy, then the site.
 3. **Check that Caddy sees real visitor addresses.** Behind the tunnel, everyone looks like one
    address unless `trusted_proxies` and `client_ip_headers` are set. As a safeguard, the guard never
    acts on private addresses unless told to.
-4. Start it in `watch`:
+4. Copy `site.example.json` to `site.json` and list addresses that are normal on your site.
+5. Start it in `watch`:
    `python3 guard/guard.py --log /var/log/caddy/access.log --trap /staff-archive/`
    List the same trap path in robots.txt, and never link to it.
-5. Send `decisions.jsonl` to Loki or Splunk, and alert on level `limit` and above.
-6. Allow yourself before turning on `soft`: `python3 guard/guardctl.py allow <address> --hours 720`
+6. Send `decisions.jsonl` to Loki or Splunk, and alert on level `limit` and above.
+7. Allow yourself before turning on `soft`: `python3 guard/guardctl.py allow <address> --hours 720`
 
 If the guard stops, the site keeps working without it. That was tested with the example file.
 

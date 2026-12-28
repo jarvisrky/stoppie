@@ -46,6 +46,44 @@ Run it from the same folder as the guard, so both use the same `overrides.json` 
 
 Both are hints. The desk can't see page contents or passwords.
 
+## "This may be a false alarm"
+
+The desk says so when it has a reason, and gives the reason:
+
+- Ordinary visitors use the same address. A chatbot at `/api/chat` is the classic case.
+- The attack-shaped text is only in addresses Anubis uses for its own check.
+- Most requests go to one address that ordinary visitors also load, like a page refreshing itself.
+- The visitor loaded the site as a real browser does, and nothing was refused.
+
+These are notes. They never hide a visit or change the guard's response.
+
+**Treat as normal here** settles it for good. It adds the address to `site.json`, which the guard
+reads too, so it takes effect there within a second. Attack text and refused requests at that address
+still count. Addresses that usually hold secrets can't be added. See `site.example.json`.
+
+## Same steps from elsewhere
+
+Flagged visits are linked when they opened the same six addresses in the same order, and at least
+three of those are addresses ordinary visitors don't use. It means the same tool, and maybe the same
+person. Two people running one popular scanner will also match.
+
+Matching browser names and headers was tried on a real site and dropped: it linked 64% of flagged
+visits but also 70% of ordinary ones.
+
+## Saving evidence
+
+**Save evidence** copies the visit's original log lines into `evidence/`, exactly as written. To save
+every flagged visit, for example once a day:
+
+    python3 guard/evidence.py --log access.log
+    python3 guard/evidence.py --verify
+    python3 guard/evidence.py --forget-days 180
+
+Each file has a SHA-256, and each entry in the list includes the one before it, so a changed, missing
+or reordered file shows up. Someone who can edit the folder could rebuild the whole list, so keep the
+last checksum somewhere else too. The files hold visitor addresses: keep them private, and delete
+them when you no longer need them.
+
 ## Signs it reads the answers
 
 Four clues that something reads each answer before choosing the next step:
@@ -66,6 +104,6 @@ hostile addresses and names in a real browser. There is no sign-in, so don't exp
 
 ## Limits
 
-- It reads up to the last 80 MB of the log at startup, and keeps 14 days or 3,000 visits.
+- It reads up to the last 150 MB of the log at startup, and keeps 90 days or 10,000 visits.
 - For very long visits, it keeps the last 1,500 requests.
 - A snapshot (`--export file.html`) contains visitor addresses. Think before sharing one.

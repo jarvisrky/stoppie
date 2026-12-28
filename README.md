@@ -46,9 +46,40 @@ autonomous AI pentest platform, moves through a target. It contains no ARTEX cod
 - **The guard** ([DEFENSES.md](DEFENSES.md)): protects a real website behind Caddy. It tells
   scanners, password guessing, harvesting and adaptive intruders apart, then slows, limits, diverts
   or blocks them. In testing it cut attack requests reaching the site by 87%, and no harmless
-  request was lost.
+  request was lost. A first look at a live site did find false alarms, now explained in the guide.
 - **The triage desk** ([TRIAGE.md](TRIAGE.md)): one screen with what needs a look, what happened,
   and buttons to allow or block.
+
+## What it looks like
+
+The triage desk, showing recorded test sessions. No real visitors appear in these pictures.
+
+**What needs a look, and what happened.** A password-guessing tool, slowed down by the guard:
+
+![Triage desk showing a password guessing visit](docs/1-review.png)
+
+**A visitor that thinks between steps.** An AI agent, driven by hand, labeled as "AI agent or person":
+
+![Triage desk showing an adaptive intruder](docs/2-ai-agent.png)
+
+**When the flag may be wrong.** A visitor who only used the site's chatbot:
+
+![Triage desk explaining a possible false alarm](docs/3-false-alarm.png)
+
+**Linked visits and saved evidence.** Three addresses that took the same steps:
+
+![Triage desk showing linked visits](docs/4-linked-and-saved.png)
+
+## Results in short
+
+| Test | Attacks flagged | Harmless visits flagged |
+|---|---|---|
+| Decoy, 150 sessions | 68 of 70 (97%) | 0 of 70 |
+| Guard, 135 sessions | 56 of 60 (93%) | 0 of 70 |
+
+With responses on, 87% fewer attack requests reached the test site. On a live site it also flagged
+some visitors by mistake, mostly people using a chatbot. AI agents have no measured rate yet.
+Details: [RESULTS.md](RESULTS.md) and [DEFENSES.md](DEFENSES.md).
 
 ## Start
 
