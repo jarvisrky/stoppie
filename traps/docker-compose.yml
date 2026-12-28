@@ -1,0 +1,23 @@
+# Fake areas, locked down. From this folder:  mkdir -p data && sudo chown 1000 data && docker compose up -d
+# The network is internal, so the container can't reach the internet or your home network.
+# Only what you connect to it can talk to it:  docker network connect stoppie-traps caddy
+services:
+  traps:
+    container_name: stoppie-traps
+    image: python:3.13-slim
+    user: "1000:1000"
+    command: python3 /app/traps/traps.py --bind 0.0.0.0 --port 8098 --log /data/traps.jsonl --secret-file /data/traps.secret --trusted-proxy 172.30.10.0/28
+    environment: {PYTHONDONTWRITEBYTECODE: "1"}
+    volumes: ["../honeypot.py:/app/honeypot.py:ro", "./traps.py:/app/traps/traps.py:ro", "./data:/data"]
+    networks: [traps]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    pids_limit: 128
+    restart: unless-stopped
+networks:
+  traps:
+    name: stoppie-traps
+    internal: true
+    ipam: {config: [{subnet: 172.30.10.0/28}]}
