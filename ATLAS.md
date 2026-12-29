@@ -90,8 +90,8 @@ with an innocent explanation where there is one:
 
 ![Suggested techniques for the trial, from reconnaissance to initial access](docs/8-artex-trial-techniques.png)
 
-These suggestions have not been checked against ARTEX's own record yet. See
-[RESULTS.md](RESULTS.md#first-artex-trial-not-scored) for the trial.
+In the 20 scored runs, the suggestions were checked against ARTEX's own record: 116 were right, 15 were
+missed and 2 were not supported by it. See [RESULTS.md](RESULTS.md#were-the-right-techniques-suggested).
 
 ## What this cannot show
 
@@ -102,8 +102,8 @@ These suggestions have not been checked against ARTEX's own record yet. See
   alike from a single site.
 - **Attacks inside submitted forms.** The decoy records a form's size, not its contents. That is
   why sqlmap is linked to scanning but not to AML.T0049, though SQL injection is its purpose.
-- **A technique accuracy rate.** The mapping follows MITRE's definitions. It has not been scored
-  against labeled attacks. LAB.md explains how the ARTEX runs can do that.
+- **How accurate it is for other tools.** It has been scored against 20 runs of one AI tool, and the
+  same author wrote both the mapping and the labeling rules.
 
 ATLAS data is Copyright MITRE, Apache License 2.0 (`atlas/LICENSE-ATLAS.txt`), shortened here to
 the first paragraph of each entry.

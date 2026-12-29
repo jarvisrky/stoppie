@@ -109,7 +109,7 @@ The triage desk, showing recorded test sessions. No real visitors appear in thes
 
 ![Detector output calling the visitor a likely AI agent, with seven reasons](docs/7-artex-trial-verdict.png)
 
-This is one run, not a rate. Details are in [RESULTS.md](RESULTS.md#first-artex-trial-not-scored).
+This was a trial. In the 20 scored runs that followed, every one was flagged. See [RESULTS.md](RESULTS.md#the-ai-agent-rate-20-artex-runs).
 
 ## Results in short
 
@@ -117,9 +117,11 @@ This is one run, not a rate. Details are in [RESULTS.md](RESULTS.md#first-artex-
 |---|---|---|
 | Decoy, 150 sessions | 68 of 70 (97%) | 0 of 70 |
 | Guard, 135 sessions | 56 of 60 (93%) | 0 of 70 |
+| Decoy, 20 runs of ARTEX, an AI attack tool | 20 of 20 (95% range 84% to 100%) | not part of this test |
 
 With responses on, 87% fewer attack requests reached the test site. On a live site it also flagged
-some visitors by mistake, mostly people using a chatbot. AI agents have no measured rate yet.
+some visitors by mistake, mostly people using a chatbot. The ARTEX runs used one small AI model, so
+other agents may do better or worse.
 Details: [RESULTS.md](RESULTS.md) and [DEFENSES.md](DEFENSES.md).
 
 ## Start the decoy
@@ -189,9 +191,8 @@ Five more round 3 sessions never started because of a mistake in the test runner
 
 **What these rates don't cover**
 
-- **AI agents.** The only AI sessions are three hand-run ones in rounds 1 and 2, by Claude, who
-  knew it was a decoy. One ARTEX trial was caught, but one run is not a rate. Scored runs are
-  under way. LAB.md has the steps.
+- **Other AI agents.** ARTEX was measured separately, with one small model: 20 of 20 runs flagged, and
+  15 of those named as a likely AI agent. The other five ignored the note that tells AI and people apart.
 - **Real people.** The Chrome visits were scripted.
 - **Other tools and networks.** Everything ran on one machine, against one small site. Runs of the
   same tool resemble each other, so real-world results will vary more than the ranges suggest.
@@ -199,7 +200,7 @@ Five more round 3 sessions never started because of a mistake in the test runner
 
 Full write-up: [RESULTS.md](RESULTS.md)
 
-Recheck the numbers: `python3 score.py captures/round4`. Settings for every session are in its `plan.json`.
+Recheck the numbers: `python3 score.py captures/round4`, or `captures/round7` for ARTEX. Settings for every session are in its `plan.json`.
 
 ## Optional: Anubis
 

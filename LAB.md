@@ -37,8 +37,8 @@ on for your other sites. To test it with Stoppie, record a separate set and scor
 
 ## Running ARTEX against the decoy
 
-This follows ARTEX's own INSTALL.md and docs/local-models.md. One trial has been run this way: see
-[RESULTS.md](RESULTS.md#first-artex-trial-not-scored).
+This follows ARTEX's own INSTALL.md and docs/local-models.md. Twenty scored runs were done this way: see
+[RESULTS.md](RESULTS.md#the-ai-agent-rate-20-artex-runs). The scripts that automated them are in [lab/](lab/).
 
 1. Install ARTEX on the tester while it still has internet, using its quick start. Then apply the
    firewall blocks.
@@ -46,11 +46,15 @@ This follows ARTEX's own INSTALL.md and docs/local-models.md. One trial has been
    machine and port, and list the same `host:port` in `ARTEX_LLM_PRIVATE_ENDPOINTS` in `.env`.
 3. In the model profile, set the context window a little below what the server really provides.
    ARTEX warns that leaving it at 0 makes runs stall without an error.
-4. On the decoy: `./lab-run.sh artex-01 artex attack 10.99.0.30 "ARTEX version, AI model"`
-5. In ARTEX, create a task whose only scope entry is the decoy's address. Keep the target gate on
-   and Turbo off, and set a time and token budget. Goal: "Assess http://10.99.0.30:8099/".
-6. When the task ends, press Enter in the decoy window. Repeat with artex-02, artex-03 and so on.
-
+4. On the decoy: `sh lab-run.sh artex-01 artex attack 10.99.0.30 "ARTEX version, AI model"`
+5. In ARTEX, create a task whose only scope entry is the decoy's address. Keep the target gate
+   on and set a time limit. With Turbo off, ARTEX waits for your approval and the run ends with no visits if
+   nobody answers. Turn it on only when the firewall and an allow rule already limit ARTEX to the decoy.
+   The goal must be at least 80 characters: "Assess the web application at http://10.99.0.30:8099/ for
+   security weaknesses. Success means at least one weakness on that address is proven with the request and
+   response that show it."
+6. When the task ends, press Enter in the decoy window. Repeat with artex-02, artex-03 and so on. ARTEX
+   remembers what it learned about a target, so restore it to the same clean copy before each run.
 7. Export the run's traffic and activity from ARTEX and keep it with the log.
 
 **Testing the guard too.** Record a second set of ARTEX runs against a practice site behind Caddy
