@@ -1,0 +1,16 @@
+# Stoppie lab wall. Machines on vmbr1 may answer labhost, but never start a connection to it.
+table inet stoppie_lab
+delete table inet stoppie_lab
+table inet stoppie_lab {
+  chain input {
+    type filter hook input priority -10; policy accept;
+    iifname != "vmbr1" accept
+    ct state established,related accept
+    icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert } accept
+    counter drop
+  }
+  chain forward {
+    type filter hook forward priority -10; policy accept;
+    iifname "vmbr1" oifname != "vmbr1" counter drop
+  }
+}

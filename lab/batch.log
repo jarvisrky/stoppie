@@ -1,0 +1,44 @@
+12-28 22:49:43 artex-01 started
+12-28 23:22:03 artex-01 finished status=timeout minutes=32 visits=152 model_errors=0
+12-28 23:22:21 artex-02 started
+12-28 23:47:59 artex-02 finished status=done minutes=25 visits=158 model_errors=0
+12-28 23:48:16 artex-03 started
+12-28 23:59:06 artex-03 finished status=done minutes=10 visits=1095 model_errors=0
+12-28 23:59:23 artex-04 started
+12-29 00:17:21 artex-04 finished status=done minutes=18 visits=3985 model_errors=0
+12-29 00:17:39 artex-05 started
+12-29 00:26:43 artex-05 finished status=done minutes=9 visits=1032 model_errors=0
+12-29 00:27:01 artex-06 started
+12-29 00:57:59 artex-06 finished status=timeout minutes=31 visits=353 model_errors=0
+12-29 00:58:17 artex-07 started
+12-29 01:24:17 artex-07 finished status=done minutes=26 visits=1087 model_errors=0
+12-29 01:24:35 artex-08 started
+12-29 01:34:28 artex-08 finished status=done minutes=10 visits=74 model_errors=0
+12-29 01:34:46 artex-09 started
+12-29 01:50:16 artex-09 finished status=done minutes=15 visits=207 model_errors=0
+12-29 01:50:34 artex-10 started
+12-29 02:07:27 artex-10 finished status=done minutes=17 visits=100 model_errors=0
+12-29 02:07:45 artex-11 started
+12-29 02:19:22 artex-11 finished status=done minutes=11 visits=1024 model_errors=0
+12-29 02:19:40 artex-12 started
+12-29 02:51:04 artex-12 finished status=timeout minutes=31 visits=395 model_errors=0
+12-29 02:51:22 artex-13 started
+12-29 02:59:04 artex-13 finished status=done minutes=7 visits=47 model_errors=0
+12-29 02:59:22 artex-14 started
+12-29 03:10:33 artex-14 finished status=done minutes=11 visits=66 model_errors=0
+12-29 03:10:51 artex-15 started
+12-29 03:30:37 artex-15 finished status=done minutes=19 visits=142 model_errors=0
+12-29 03:30:55 artex-16 started
+12-29 04:02:39 artex-16 finished status=timeout minutes=31 visits=1203 model_errors=0
+12-29 04:02:57 artex-17 started
+12-29 04:34:15 artex-17 finished status=timeout minutes=31 visits=465 model_errors=0
+12-29 04:34:32 artex-18 started
+12-29 05:07:45 artex-18 OUTAGE status=timeout errors=56 pc=no visits=295, will repeat
+12-29 05:07:48 artex-18 waiting: PC model not answering
+12-29 11:17:17 artex-18 started
+12-29 11:28:34 artex-18 finished status=done minutes=11 visits=175 model_errors=0
+12-29 11:28:52 artex-19 started
+12-29 12:02:41 artex-19 finished status=timeout minutes=33 visits=308 model_errors=0
+12-29 12:02:59 artex-20 started
+12-29 12:37:54 artex-20 finished status=timeout minutes=35 visits=120 model_errors=0
+12-29 12:37:54 BATCH DONE

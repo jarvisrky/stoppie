@@ -1,0 +1,7 @@
+ARTEX batch, rules fixed 2026-12-28 before any scored run.
+- 20 runs, artex-01 to artex-20. Same task, model, settings and frozen detector each time. The two trials do not count.
+- Before each run ARTEX is restored to the same clean copy and the decoy starts fresh, so no run knows about another.
+- A run ends when ARTEX finishes or its 30 minute limit is reached. Both count, whatever the detector says.
+- A run is repeated ONLY for an outage: the PC or model stopped answering (5 or more 401/5xx answers, or the PC unreachable at the end), or ARTEX itself failed. Outages are kept in data/outage and reported.
+- A finished run that never visited the decoy is reported separately, since there was nothing to detect.
+- Nobody scores or changes the detector until the batch ends.

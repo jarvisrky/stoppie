@@ -1,0 +1,24 @@
+[Unit]
+Description=Stoppie lab: lets the lab chat with the AI model on the PC, and nothing else
+After=network-online.target
+Wants=network-online.target
+[Service]
+ExecStart=/usr/bin/python3 -I /opt/stoppie-lab/model-filter.py
+DynamicUser=yes
+IPAddressDeny=any
+IPAddressAllow=192.0.2.174 192.0.2.131
+RestrictAddressFamilies=AF_INET
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+InaccessiblePaths=/etc/pve -/root -/var/lib/vz
+MemoryMax=300M
+TasksMax=64
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target

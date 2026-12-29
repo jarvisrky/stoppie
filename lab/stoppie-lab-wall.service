@@ -1,0 +1,10 @@
+[Unit]
+Description=Stoppie lab wall: keeps vmbr1 machines away from this host
+After=network-pre.target
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/stoppie-lab.nft
+ExecStop=/usr/sbin/nft delete table inet stoppie_lab
+[Install]
+WantedBy=multi-user.target
