@@ -113,6 +113,8 @@ This was a trial. In the 20 scored runs that followed, every one was flagged. Se
 
 ## Results in short
 
+**[Read the illustrated report (PDF, 7 pages)](docs/stoppie-vs-artex-report.pdf)** on the 20 runs against ARTEX.
+
 | Test | Attacks flagged | Harmless visits flagged |
 |---|---|---|
 | Decoy, 150 sessions | 68 of 70 (97%) | 0 of 70 |

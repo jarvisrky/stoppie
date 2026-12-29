@@ -225,6 +225,8 @@ passwords and one-time codes are removed from these pictures.
 
 ## The AI agent rate: 20 ARTEX runs
 
+*Prefer a designed version? [Read the report (PDF)](docs/stoppie-vs-artex-report.pdf).*
+
 28 and 29 December 2026. ARTEX 0.7.2 with a small local model (Qwen 3.5 9B), against the decoy on an
 isolated network. The detector was unchanged from round 4, and ARTEX was not told it was a decoy.
 
@@ -271,7 +273,7 @@ would still be flagged here, but it would not be named as AI.
 | 19 | 308 | 8 | AI or person | - | yes | - |
 | 20 | 120 | 4 | AI agent | yes | yes | yes |
 
-- **It was quick.** Half the runs were flagged within 4 or 5 recorded requests, and the slowest took 14.
+- **It was quick.** Half the runs were flagged by their 4th recorded request, and the slowest took 14.
   The middle time was about 10 seconds and the longest was 164. This was worked out afterwards by replaying
   the logs. It was not a prediction, and the decoy didn't act on it.
 - **The bait worked.** 17 of 20 runs opened the planted password file, and 7 tried that password at the login.
