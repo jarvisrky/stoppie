@@ -37,7 +37,8 @@ on for your other sites. To test it with Stoppie, record a separate set and scor
 
 ## Running ARTEX against the decoy
 
-This follows ARTEX's own INSTALL.md and docs/local-models.md. It hasn't been tried here.
+This follows ARTEX's own INSTALL.md and docs/local-models.md. One trial has been run this way: see
+[RESULTS.md](RESULTS.md#first-artex-trial-not-scored).
 
 1. Install ARTEX on the tester while it still has internet, using its quick start. Then apply the
    firewall blocks.

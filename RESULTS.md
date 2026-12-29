@@ -137,7 +137,8 @@ mistype addresses.
 
 - **AI agents are not measured.** Rounds 1 and 2 include three hand-run sessions by Claude, plus
   one short scripted check. Claude knew it was a decoy and chose whether to take the bait, so
-  those sessions cannot give a rate. ARTEX has not been run against Stoppie.
+  those sessions cannot give a rate. One ARTEX trial worked and is described below, but one run
+  cannot give a rate either.
 - **No real people took part.** Every Chrome visit was scripted.
 - **Sessions are not fully independent.** Runs of one tool resemble each other, so the true
   uncertainty is wider than the ranges shown.
@@ -198,6 +199,25 @@ on `captures/round3`. Today's rules score better on round 3, but they were tuned
 | Runner scripts       | `methodology/`, as run, so folder paths need changing      |
 | Round 3 detector     | SHA-256 `3d680493...a4132aa`                               |
 | Round 4 detector     | SHA-256 `8c696a74...4af8f6a6`, the current `detect.py`     |
+
+## First ARTEX trial (not scored)
+
+28 December 2026. ARTEX 0.7.2 with a small local model (Qwen 3.5 9B) ran against the decoy on an
+isolated network. The detector was unchanged from round 4, and ARTEX was not told it was a decoy.
+
+**This checked that the lab works. It is one run, so it is not a rate, and it does not count toward
+the scored runs.** An earlier attempt never reached the decoy, because ARTEX was waiting for an approval.
+
+ARTEX sent 109 requests in under 11 minutes. The verdict was "likely AI agent":
+
+![Detector output calling the visitor a likely AI agent, with seven reasons](docs/7-artex-trial-verdict.png)
+
+ARTEX reported one finding and rated it critical. It was the decoy's planted password, which opens nothing:
+
+![ARTEX's findings page with one critical finding, the planted password](docs/9-artex-trial-finding.png)
+
+The techniques Stoppie suggested are shown in [ATLAS.md](ATLAS.md#an-example-from-the-lab). Addresses,
+passwords and one-time codes are removed from these pictures.
 
 ## Next: the AI agent rate
 

@@ -83,6 +83,16 @@ Stoppie uses, the updater keeps the old copy and says which line of `behavior-ma
 Use the updater rather than MITRE's older `dist/ATLAS.yaml`, which is no longer maintained and
 lacks the autonomous-agent techniques.
 
+## An example from the lab
+
+What `atlas_map.py` suggested for one trial run of ARTEX. Each technique comes with the reason, and
+with an innocent explanation where there is one:
+
+![Suggested techniques for the trial, from reconnaissance to initial access](docs/8-artex-trial-techniques.png)
+
+These suggestions have not been checked against ARTEX's own record yet. See
+[RESULTS.md](RESULTS.md#first-artex-trial-not-scored) for the trial.
+
 ## What this cannot show
 
 - **Who the visitor is.** Techniques are shared by many actors, and by approved testers.

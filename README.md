@@ -105,6 +105,12 @@ The triage desk, showing recorded test sessions. No real visitors appear in thes
 
 ![A visit linked to two others](docs/4-linked-and-saved.png)
 
+**Caught in the lab.** The decoy's detector on one trial run of ARTEX, an AI attack tool:
+
+![Detector output calling the visitor a likely AI agent, with seven reasons](docs/7-artex-trial-verdict.png)
+
+This is one run, not a rate. Details are in [RESULTS.md](RESULTS.md#first-artex-trial-not-scored).
+
 ## Results in short
 
 | Test | Attacks flagged | Harmless visits flagged |
@@ -184,7 +190,8 @@ Five more round 3 sessions never started because of a mistake in the test runner
 **What these rates don't cover**
 
 - **AI agents.** The only AI sessions are three hand-run ones in rounds 1 and 2, by Claude, who
-  knew it was a decoy. ARTEX has not been run against it. LAB.md has the steps.
+  knew it was a decoy. One ARTEX trial was caught, but one run is not a rate. Scored runs are
+  under way. LAB.md has the steps.
 - **Real people.** The Chrome visits were scripted.
 - **Other tools and networks.** Everything ran on one machine, against one small site. Runs of the
   same tool resemble each other, so real-world results will vary more than the ranges suggest.
