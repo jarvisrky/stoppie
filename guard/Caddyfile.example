@@ -29,8 +29,9 @@ http://example.lan {
 		}
 		reverse_proxy 127.0.0.1:3000
 	}
-	# If the guard is down, the site keeps working without it.
+	# If the guard is down, the site keeps working without it. Someone being diverted still gets nothing.
 	handle_errors 502 {
-		reverse_proxy 127.0.0.1:3000
+		@notdiverted not header X-Stoppie-Action divert
+		reverse_proxy @notdiverted 127.0.0.1:3000
 	}
 }

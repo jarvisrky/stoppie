@@ -36,9 +36,10 @@ class Visitor:
 
 
 class Guard:
-    def __init__(self, mode="watch", decoy=False, private=False, out=None, overrides=None, clock=time.time, site=None):
+    def __init__(self, mode="watch", decoy=False, private=False, out=None, overrides=None, clock=time.time, site=None, maze=False):
         self.site = site or Site()
-        self.mode, self.decoy, self.private, self.out, self.clock = mode, decoy, private, out, clock
+        self.mode, self.decoy, self.private, self.out, self.clock = mode, decoy or maze, private, out, clock
+        self.maze = maze
         self.people, self.lock = OrderedDict(), threading.RLock()
         self.over_path, self.over, self.over_time = overrides, {}, 0.0
         self.sleepers = threading.BoundedSemaphore(50)
@@ -109,6 +110,8 @@ class Guard:
     def action(self, src, v, now) -> str:
         if not self.private and not ipaddress.ip_address(src).is_global:
             return "allow"  # never punish a proxy or your own network by mistake
+        if self.maze and v.level >= 3 and max(v.until, v.block_until) > now:
+            return "divert"  # keep them busy instead of blocking them
         if v.level >= 4 and self.mode == "full" and v.block_until > now:
             return "block"
         if v.level >= 3 and v.until > now:
@@ -130,6 +133,8 @@ class Guard:
                 v.level = 0
                 v.events.clear()
             do = self.action(src, v, now)
+            if do == "divert" and self.maze:
+                v.until = now + HOLD  # held for as long as they keep asking, and 15 minutes after
             if do == "limit":
                 while v.recent and now - v.recent[0] > 60:
                     v.recent.popleft()
@@ -224,6 +229,7 @@ def main():
     p.add_argument("--port", type=int, default=9400)
     p.add_argument("--trap", action="append", default=[], metavar="/PATH", help="page that nothing links to; repeatable")
     p.add_argument("--decoy", action="store_true", help="send level 3 visitors to the decoy instead of limiting them")
+    p.add_argument("--maze", action="store_true", help="send level 3 and 4 visitors to maze.py and hold them there; never blocks")
     p.add_argument("--delay", type=float, default=2.0)
     p.add_argument("--out", type=Path, default=Path("decisions.jsonl"))
     p.add_argument("--overrides", type=Path, default=Path("overrides.json"))
@@ -243,7 +249,7 @@ def main():
         return
     if not a.log:
         p.error("give --log to watch live, or --read to look back")
-    g = Guard(a.mode, a.decoy, a.include_private, a.out, a.overrides, site=Site(a.site))
+    g = Guard(a.mode, a.decoy, a.include_private, a.out, a.overrides, site=Site(a.site), maze=a.maze)
     srv = ThreadingHTTPServer(("127.0.0.1", a.port), Ask)  # this computer only
     srv.daemon_threads, srv.guard, srv.delay = True, g, a.delay
     threading.Thread(target=srv.serve_forever, daemon=True).start()
