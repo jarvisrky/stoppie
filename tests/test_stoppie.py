@@ -82,7 +82,7 @@ class Live(unittest.TestCase):
         s.sendall(b"GET /internal/ HTTP/1.1\r\nHost: x\r\n\r\n")
         s.close()
         for _ in range(50):
-            if self.log.exists():
+            if self.log.exists() and self.log.stat().st_size:
                 break
             time.sleep(0.05)
         self.assertEqual(self.events()[0]["path"], "/internal/")

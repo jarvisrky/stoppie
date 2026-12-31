@@ -1,7 +1,21 @@
 # Stoppie
 
-A decoy website that records how visitors behave, and a detector that tells
-browsers, basic scanners and adaptive intruders apart, with reasons.
+[![Tests](https://github.com/jarvisrky/stoppie/actions/workflows/tests.yml/badge.svg)](https://github.com/jarvisrky/stoppie/actions/workflows/tests.yml)
+
+**Spots AI attack tools by how they behave, not by the name they give.**
+
+Stoppie is a decoy website that records what each visitor does, and a detector that sorts browsers,
+basic scanners and adaptive intruders apart and says why. A separate guard can protect a real site
+behind Caddy.
+
+In lab tests against one small decoy site, it flagged:
+
+- **20 of 20** runs of ARTEX, an autonomous AI attack tool (95% range 84% to 100%)
+- **68 of 70** sessions from ordinary attack tools such as Nikto and sqlmap
+- **0 of 70** harmless visits, in the same test as the ordinary tools
+
+The recordings are in this repository, so you can check the numbers yourself.
+[Results](RESULTS.md) · [Illustrated report (PDF)](docs/stoppie-vs-artex-report.pdf) · [Quick setup](#quick-setup) · [Limits](#limits)
 
 It was designed after reading how [ARTEX](https://github.com/BaaRai/ARTEX), an
 autonomous AI pentest platform, moves through a target. It contains no ARTEX code.
@@ -234,7 +248,7 @@ the decoy open so intruders reach it.
 The decoy makes no outbound connections, accepts no login and never logs submitted passwords.
 Logs do hold visitor addresses. Set it up by following [LAB.md](LAB.md).
 
-Tests: `python3 tests/test_stoppie.py`, and `CADDY=/path/to/caddy python3 tests/test_guard.py`
+Tests (run `unzip captures.zip` first): `python3 tests/test_stoppie.py`, and `CADDY=/path/to/caddy python3 tests/test_guard.py`
 `python3 tests/test_dash.py` and `python3 tests/test_reputation.py` (all start real servers and send real requests)
 
 ## License
